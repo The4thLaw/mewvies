@@ -1,8 +1,8 @@
 <template>
     
-    <div>
+    <div class="c-MovieCard">
         <img v-bind:src="movie.thumbnail" v-bind:alt="coverAlt">
-        {{movie.localTitle}}
+        <legend>{{movie.localTitle}}</legend>
     </div>
 </template>
 
@@ -20,3 +20,10 @@ export default {
   }
 }
 </script>
+
+<style lang="less">
+.c-MovieCard {
+  flex: 1;
+  padding: 2em;
+}
+</style>
