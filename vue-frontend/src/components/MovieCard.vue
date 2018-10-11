@@ -1,5 +1,5 @@
 <template>
-    
+    <!-- TODO: style this with a background in "cover" mode and title overlay -->
     <div class="c-MovieCard">
         <img v-bind:src="movie.thumbnail" v-bind:alt="coverAlt">
         <legend>{{movie.localTitle}}</legend>
