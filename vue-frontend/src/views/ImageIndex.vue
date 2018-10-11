@@ -38,7 +38,8 @@ export default {
         filteredMovieList() {
             return this.movies.filter(movie => {
                 if (this.filters.title &&
-                        !(movie.localTitle.includes(this.filters.title))) {
+                        !(movie.localTitle.search(new RegExp(this.filters.title, 'i')) >= 0 ||
+                        movie.originalTitle.search(new RegExp(this.filters.title, 'i')) >= 0 )) {
                     return false;
                 }
                 if (this.filters.year && this.filters.year != movie.year) {
