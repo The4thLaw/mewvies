@@ -13,6 +13,14 @@
                 <input type="number" v-model="filters.year">
             </div>
             <div class="v-ImageIndex__filter">
+                Durée minimale:
+                <input type="number" v-model="filters.minDuration">
+            </div>
+            <div class="v-ImageIndex__filter">
+                Durée maximale:
+                <input type="number" v-model="filters.maxDuration">
+            </div>
+            <div class="v-ImageIndex__filter">
                 <label for="filters-subs">
                     <input type="checkbox" id="filter-subs-any" v-model="filters.subtitled">
                     Sous-titré
@@ -42,6 +50,12 @@ export default {
                         movie.originalTitle.search(new RegExp(this.filters.title, 'i')) >= 0 )) {
                     return false;
                 }
+                if (this.filters.minDuration && this.filters.minDuration > movie.duration) {
+                    return false; 
+                }
+                if (this.filters.maxDuration && this.filters.maxDuration < movie.duration) {
+                    return false; 
+                }
                 if (this.filters.year && this.filters.year != movie.year) {
                     return false;
                 }
@@ -60,6 +74,8 @@ export default {
             filters: {
                 title: '',
                 year: '',
+                minDuration: '',
+                maxDuration: '',
                 subtitled: false
             },
 
