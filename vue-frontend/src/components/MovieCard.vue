@@ -1,7 +1,7 @@
 <template>
     
     <div>
-        <img v-bind:src="movie.thumbnail" v-bind:alt="movie.localTitle + ' - Couverture'">
+        <img v-bind:src="movie.thumbnail" v-bind:alt="coverAlt">
         {{movie.localTitle}}
     </div>
 </template>
@@ -12,6 +12,11 @@ export default {
   props: {
     msg: String,
     movie: Object
+  },
+  computed: {
+    coverAlt() {
+      return this.movie.localTitle + ' - Couverture2';
+    }
   }
 }
 </script>
