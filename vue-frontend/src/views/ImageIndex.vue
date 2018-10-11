@@ -1,6 +1,6 @@
 <template>
     <div class="image-card-list">
-        <MovieCard v-for="movie in movies" v-bind:key="movie.id" :movie="movie"/>
+        <MovieCard v-for="movie in movies" v-bind:key="movie.id" v-bind:movie="movie"/>
     </div>
 </template>
 
