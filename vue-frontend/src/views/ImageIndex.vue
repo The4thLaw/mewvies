@@ -8,6 +8,7 @@
 import MovieCard from '@/components/MovieCard.vue'
 
 export default {
+    name: 'ImageIndex',
     components: {
         MovieCard
     },
