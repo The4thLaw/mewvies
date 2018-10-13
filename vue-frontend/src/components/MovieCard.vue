@@ -9,8 +9,14 @@
 export default {
   name: 'MovieCard',
   props: {
-    msg: String,
-    movie: Object
+    msg: {
+      type: String,
+      required: true
+    },
+    movie: {
+      type: Object,
+      required: true
+    }
   },
   computed: {
     coverAlt() {
