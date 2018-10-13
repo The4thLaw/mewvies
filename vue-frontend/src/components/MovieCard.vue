@@ -9,10 +9,6 @@
 export default {
   name: 'MovieCard',
   props: {
-    msg: {
-      type: String,
-      required: true
-    },
     movie: {
       type: Object,
       required: true
@@ -48,6 +44,7 @@ export default {
     padding: 20px 4px 4px 4px;
     box-sizing: border-box;
     font-size: 80%;
+    /* TODO: use color-thief for the gradient */
     background: linear-gradient(to bottom, rgba(90,90,90,0) 0%,rgba(90,90,90,255) 30px);
   }
 }
