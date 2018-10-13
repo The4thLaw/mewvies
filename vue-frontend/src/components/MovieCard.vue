@@ -1,7 +1,6 @@
 <template>
-    <!-- TODO: style this with a background in "cover" mode and title overlay -->
     <div class="c-MovieCard">
-        <img v-bind:src="movie.thumbnail" v-bind:alt="coverAlt">
+        <div class="c-MovieCard__image" v-bind:style="'background-image: url(\'' + movie.thumbnail + '\')'"></div>
         <legend>{{movie.localTitle}}</legend>
     </div>
 </template>
@@ -22,8 +21,28 @@ export default {
 </script>
 
 <style lang="less">
+@c-MovieCard_width: 100px;
+
 .c-MovieCard {
   flex: 1;
   padding: 2em;
+  position: relative;
+
+  &__image {
+    background-size: cover;
+    width: @c-MovieCard_width;
+    height: 160px;
+  }
+
+  legend {
+    color: white;
+    width: @c-MovieCard_width;
+    position: absolute;
+    bottom: 20px;
+    padding: 20px 4px 4px 4px;
+    box-sizing: border-box;
+    font-size: 80%;
+    background: linear-gradient(to bottom, rgba(90,90,90,0) 0%,rgba(90,90,90,255) 30px);
+  }
 }
 </style>
