@@ -4,7 +4,8 @@
   "private": true,
   "scripts": {
     "serve": "vue-cli-service serve",
-    "build": "vue-cli-service build",
+    "serve-static": "serve -s dist",
+    "build": "vue-cli-service build --modern",
     "lint": "vue-cli-service lint"
   },
   "dependencies": {
@@ -19,6 +20,7 @@
     "@vue/eslint-config-standard": "^3.0.5",
     "less": "^3.0.4",
     "less-loader": "^4.1.0",
+    "serve": "^10.0.2",
     "vue-template-compiler": "^2.5.17"
   },
   "eslintConfig": {
