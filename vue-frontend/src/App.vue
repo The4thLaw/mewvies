@@ -1,11 +1,9 @@
 <template>
   <div id="app">
     <div id="nav">
-      <router-link to="/">Home</router-link> |
-      <router-link to="/about">About</router-link> |
       <!-- TODO: for the index pages, use child router links to that we preserve the search criteria between the two indexes -->
-      <router-link to="/text">Textual</router-link> |
-      <router-link to="/images">Images</router-link>
+      <router-link to="/">Images</router-link> |
+      <router-link to="/text">Textual</router-link>
     </div>
     <router-view/>
   </div>
