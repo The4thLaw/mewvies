@@ -1,5 +1,4 @@
 <template>
-<!-- TODO: refactor this as a MoveIndex component, using an "if" to select the right type of sub-component. This would in turn be used as a component in Text and Index views -->
     <div>
         <div class="v-MovieIndex__actions">
             <span v-on:click="showFilters =! showFilters">Toggle filters</span>
@@ -27,6 +26,7 @@
                     Sous-titré
                 </label>
             </div>
+            <!-- TODO: Add filters for type, remove for year -->
         </div>
         <div class="v-MovieIndex__card-list" v-if="type === 'image'">
             <MovieCard v-for="movie in filteredMovieList" v-bind:key="movie.id" v-bind:movie="movie" />
