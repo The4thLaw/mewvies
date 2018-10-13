@@ -61,6 +61,7 @@ export default {
 
     computed: {
         filteredMovieList() {
+            // TODO: sort this list
             return this.movies.filter(movie => {
                 if (this.filters.title &&
                         !(movie.localTitle.search(new RegExp(this.filters.title, 'i')) >= 0 ||

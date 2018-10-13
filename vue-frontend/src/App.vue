@@ -4,6 +4,7 @@
       <!-- TODO: for the index pages, use child router links to that we preserve the search criteria between the two indexes -->
       <router-link to="/">Images</router-link> |
       <router-link to="/text">Textual</router-link>
+      <!-- TODO: add/edit pages based on https://laraveldaily.com/quick-start-laravel-5-5-vue-js-simple-crud-project/  -->
     </div>
     <router-view/>
   </div>
