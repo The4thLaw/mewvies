@@ -1,26 +1,26 @@
 <template>
     <div>
-        <div class="v-MovieIndex__actions">
+        <div class="c-MovieIndex__actions">
             <span v-on:click="showFilters =! showFilters">Toggle filters</span>
         </div>
-        <div class="v-MovieIndex__filters" v-if="showFilters">
-            <div class="v-MovieIndex__filter">
+        <div class="c-MovieIndex__filters" v-if="showFilters">
+            <div class="c-MovieIndex__filter">
                 Titre:
                 <input type="text" v-model="filters.title">
             </div>
-            <div class="v-MovieIndex__filter">
+            <div class="c-MovieIndex__filter">
                 Année:
                 <input type="number" v-model="filters.year">
             </div>
-            <div class="v-MovieIndex__filter">
+            <div class="c-MovieIndex__filter">
                 Durée minimale:
                 <input type="number" v-model="filters.minDuration">
             </div>
-            <div class="v-MovieIndex__filter">
+            <div class="c-MovieIndex__filter">
                 Durée maximale:
                 <input type="number" v-model="filters.maxDuration">
             </div>
-            <div class="v-MovieIndex__filter">
+            <div class="c-MovieIndex__filter">
                 <label for="filters-subs">
                     <input type="checkbox" id="filter-subs-any" v-model="filters.subtitled">
                     Sous-titré
@@ -28,10 +28,10 @@
             </div>
             <!-- TODO: Add filters for type, remove for year -->
         </div>
-        <div class="v-MovieIndex__card-list" v-if="type === 'image'">
+        <div class="c-MovieIndex__card-list" v-if="type === 'image'">
             <MovieCard v-for="movie in filteredMovieList" v-bind:key="movie.id" v-bind:movie="movie" />
         </div>
-        <div class="v-MovieIndex__text-list" v-if="type === 'text'">
+        <div class="c-MovieIndex__text-list" v-if="type === 'text'">
             <ul>
                 <MovieListItem v-for="movie in filteredMovieList" v-bind:key="movie.id" v-bind:movie="movie" />
             </ul>
@@ -114,26 +114,26 @@ export default {
 </script>
 
 <style lang="less">
-.v-MovieIndex__filter {
+.c-MovieIndex__filter {
     input[type='number'] {
         width: 6em;
     }
 }
 
-.v-MovieIndex__actions {
+.c-MovieIndex__actions {
     span {
         cursor: pointer;
     }
 }
 
-.v-MovieIndex__card-list {
+.c-MovieIndex__card-list {
     display: flex;
     flex-wrap: wrap;
     align-items: stretch;
     justify-content: space-around;
 }
 
-.v-MovieIndex__text-list ul {
+.c-MovieIndex__text-list ul {
     list-style-type: none;
     text-align: left;
 }
