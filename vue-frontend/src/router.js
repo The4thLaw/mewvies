@@ -2,6 +2,7 @@ import Vue from 'vue'
 import Router from 'vue-router'
 import ImageIndex from '@/views/ImageIndex'
 import MovieDetails from '@/views/MovieDetails'
+import MovieEdit from '@/views/MovieEdit'
 import TextIndex from '@/views/TextIndex'
 
 Vue.use(Router)
@@ -28,6 +29,10 @@ export default new Router({
     {
       path: '/movies/:id',
       component: MovieDetails
+    },
+    {
+      path: '/movies/:id/edit',
+      component: MovieEdit
     }
   ]
 })
