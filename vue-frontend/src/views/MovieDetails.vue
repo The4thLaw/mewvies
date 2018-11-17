@@ -7,6 +7,28 @@
             </div>
         </div>
 
+        <div class="v-MovieDetails__field">
+            <label>Titre original</label>
+            <div class="v-MovieDetails__input">
+                <input v-model="movie.originalTitle">
+            </div>
+        </div>
+
+        <!-- TODO: when editing, show minutes. When viewing, show computed time -->
+        <div class="v-MovieDetails__field">
+            <label>Durée (minutes)</label>
+            <div class="v-MovieDetails__input">
+                <input type="number" v-model="movie.duration">
+            </div>
+        </div>
+
+        <div class="v-MovieDetails__field">
+            <label>Année</label>
+            <div class="v-MovieDetails__input">
+                <input type="number" v-model="movie.year">
+            </div>
+        </div>
+
         <div class="v-MovieDetails__links">
             <router-link class="v-MoviesDetails__prevLink" v-if="hasPrevious" v-bind:to="`/movies/${movie.id - 1}`">Précédent</router-link>
             <router-link class="v-MoviesDetails__nextLink" v-if="hasNext" v-bind:to="`/movies/${movie.id + 1}`">Suivant</router-link>
