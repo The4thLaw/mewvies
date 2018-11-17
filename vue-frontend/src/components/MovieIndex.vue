@@ -1,5 +1,4 @@
 <template>
-    <!-- TODO: refactor this page to use a sub-page, in order to be able to reuse the filters when going from the textual to image index -->
     <div>
         <div class="c-MovieIndex__actions">
             <span v-on:click="showFilters =! showFilters">Afficher / Masquer les filtres</span>

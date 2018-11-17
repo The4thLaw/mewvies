@@ -42,7 +42,6 @@ export default new Vuex.Store({
   actions: {
     loadMovies: (context) => {
       axios.get('http://localhost:3000/movies').then(response => {
-        // TODO: this doesn't refresh the state in MovieIndex
         context.commit('setMovies', { movies: response.data })
       })
     }
