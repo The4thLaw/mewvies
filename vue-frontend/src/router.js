@@ -1,6 +1,7 @@
 import Vue from 'vue'
 import Router from 'vue-router'
 import ImageIndex from '@/views/ImageIndex'
+import MovieDetails from '@/views/MovieDetails'
 import TextIndex from '@/views/TextIndex'
 
 Vue.use(Router)
@@ -23,6 +24,10 @@ export default new Router({
       // which is lazy-loaded when the route is visited.
       // component: () => import(/* webpackChunkName: "image-index" */ './views/ImageIndex.vue')
       component: ImageIndex
+    },
+    {
+      path: '/movies/:id',
+      component: MovieDetails
     }
   ]
 })

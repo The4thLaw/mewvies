@@ -1,8 +1,10 @@
 <template>
-    <div class="c-MovieCard">
-        <div class="c-MovieCard__image" v-bind:style="'background-image: url(\'' + movie.thumbnail + '\')'"></div>
-        <legend>{{movie.localTitle}}</legend>
-    </div>
+    <router-link :to="`/movies/${movie.id}`">
+        <div class="c-MovieCard">
+          <div class="c-MovieCard__image" v-bind:style="'background-image: url(\'' + movie.thumbnail + '\')'"></div>
+          <legend>{{movie.localTitle}}</legend>
+        </div>
+    </router-link>
 </template>
 
 <script>
