@@ -23,7 +23,7 @@ export default {
 </script>
 
 <style lang="less">
-@c-MovieCard_width: 100px;
+@c-MovieCard_width: 110px;
 
 .c-MovieCard {
   flex: 1;
