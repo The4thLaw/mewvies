@@ -16,7 +16,6 @@ export default {
     },
     computed: {
         humanDuration() {
-           
             var d = this.movie.duration;
             return Math.floor(d / 60) + 'h' + (d % 60) + 'm';
         }
