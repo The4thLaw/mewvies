@@ -65,13 +65,15 @@ export default {
         ...mapState({
             movies: state => state.movies,
             filteredMovieList(state) {
-                if (!state.movies.data) {
+                if (!state.movies) {
                     // Can happen the first time, before the store is initialized.
                     // Vuex will take care of re-running this method when the store is updated
                     return [];
                 }
                 // TODO: sort this list on the client side?
-                return state.movies.data.filter(movie => {
+                // TODO: eventually, use the indexed movies to generate a new array, in order not
+                // to keep two versions of the same data?
+                return state.movies.filter(movie => {
                     if (this.filters.title &&
                             !(movie.localTitle.search(new RegExp(this.filters.title, 'i')) >= 0 ||
                             movie.originalTitle.search(new RegExp(this.filters.title, 'i')) >= 0 )) {

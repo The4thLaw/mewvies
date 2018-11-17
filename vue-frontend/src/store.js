@@ -6,10 +6,19 @@ Vue.use(Vuex)
 
 export default new Vuex.Store({
   state: {
-    movies: []
+    movies: [],
+    indexedMovies: {}
   },
   mutations: {
     setMovies (state, payload) {
+      // Index movies by ID
+      var indexedMovies = payload.movies.reduce(function (o, movie) {
+        console.log(movie)
+        o[movie.id] = movie
+        return o
+      }, {})
+      // console.log(JSON.stringify(movies));
+
       /* We have two options here:
        * - Movies was initialized to an empty array, and it is already an observable.
        *   We can set the variable with a standard JavaScript assignment.
@@ -26,6 +35,7 @@ export default new Vuex.Store({
        * - https://stackoverflow.com/a/49122742/109813
        */
       state.movies = payload.movies
+      state.indexedMovies = indexedMovies
       // Vue.set(state, 'movies', payload.movies)
     }
   },
@@ -33,7 +43,7 @@ export default new Vuex.Store({
     loadMovies: (context) => {
       axios.get('http://localhost:3000/movies').then(response => {
         // TODO: this doesn't refresh the state in MovieIndex
-        context.commit('setMovies', { movies: response })
+        context.commit('setMovies', { movies: response.data })
       })
     }
   }
