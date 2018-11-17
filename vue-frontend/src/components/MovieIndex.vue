@@ -65,9 +65,12 @@ export default {
         ...mapState({
             movies: state => state.movies,
             filteredMovieList(state) {
-                alert('filter')
-                console.log(state);
-                // TODO: sort this list
+                if (!state.movies.data) {
+                    // Can happen the first time, before the store is initialized.
+                    // Vuex will take care of re-running this method when the store is updated
+                    return [];
+                }
+                // TODO: sort this list on the client side?
                 return state.movies.data.filter(movie => {
                     if (this.filters.title &&
                             !(movie.localTitle.search(new RegExp(this.filters.title, 'i')) >= 0 ||
@@ -93,8 +96,7 @@ export default {
     },
 
     beforeMount() {
-        alert('mount');
-        this.$store.dispatch('loadMovies')
+        this.$store.dispatch('loadMovies');
     },
 
     data() {
