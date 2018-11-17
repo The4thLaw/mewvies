@@ -1,7 +1,8 @@
 <template>
+    <!-- TODO: refactor this page to use a sub-page, in order to be able to reuse the filters when going from the textual to image index -->
     <div>
         <div class="c-MovieIndex__actions">
-            <span v-on:click="showFilters =! showFilters">Toggle filters</span>
+            <span v-on:click="showFilters =! showFilters">Afficher / Masquer les filtres</span>
         </div>
         <div class="c-MovieIndex__filters" v-if="showFilters">
             <div class="c-MovieIndex__filter">
@@ -13,12 +14,11 @@
                 <input type="number" v-model="filters.year">
             </div>
             <div class="c-MovieIndex__filter">
-                Durée minimale:
+                Durée: entre
                 <input type="number" v-model="filters.minDuration">
-            </div>
-            <div class="c-MovieIndex__filter">
-                Durée maximale:
+                et
                 <input type="number" v-model="filters.maxDuration">
+                minutes
             </div>
             <div class="c-MovieIndex__filter">
                 <label for="filters-subs">
