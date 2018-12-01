@@ -41,6 +41,29 @@
                 <input type="number" v-model="movie.year">
             </div>
         </div>
+
+        <div class="v-MovieEdit__field">
+            <label>Medium</label>
+            <div class="v-MovieEdit__input">
+                <select v-model="movie.medium">
+                    <option value="Blu-Ray">Blu-Ray</option>
+                    <option value="DVD">DVD</option>
+                    <option value="DVD Rip">DVD Rip</option>
+                    <option value="AVI">AVI</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="v-MovieEdit__field">
+            <label>Versions</label>
+            <div class="v-MovieEdit__input">
+                <ul>
+                    <li><label><input type="checkbox" v-model="movie.originalVersion">VO</label></li>
+                    <li><label><input type="checkbox" v-model="movie.translated">VF</label></li>
+                    <li><label><input type="checkbox" v-model="movie.subtitled">Sous-titré</label></li>
+                </ul>
+            </div>
+        </div>
     </div>
 </template>
 
@@ -111,6 +134,7 @@ export default {
                 const m = response.data;
                 console.log(m);
 
+                this.movie.tmdbid = m.id;
                 this.movie.localTitle = m.title;
                 this.movie.originalTitle = m.original_title;
                 this.movie.duration = m.runtime;
@@ -135,7 +159,11 @@ export default {
             width: 100%;
 
             &[type='number'] {
-                width: 10em;
+                width: 8em;
+            }
+
+             &[type='checkbox'] {
+                width: initial;
             }
         }
     }
