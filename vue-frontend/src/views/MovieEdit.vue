@@ -121,6 +121,10 @@ export default {
     methods: {
         fetchData() {
             const id = parseInt(this.$route.params.id);
+            if (!id) {
+                // We're dealing with a new item, nothing to fetch
+                return;
+            }
             axios.get('http://localhost:3000/movies/' + id).then(response => {
                 this.movie = response.data;
             })
@@ -156,11 +160,12 @@ export default {
             alert(JSON.stringify(this.movie))
             if (this.movie.id) {
                 axios.put('http://localhost:3000/movies/' + this.movie.id, this.movie).then(response => {
-                    console.log(response);
+                    this.$router.push({ path: `/movies/${this.movie.id}/view` });
                 });
             } else {
                 axios.post('http://localhost:3000/movies/', this.movie).then(response => {
-                    console.log(response);
+                    const id = response.data.id;
+                    this.$router.push({ path: `/movies/${id}/view` });
                 });
             }
 

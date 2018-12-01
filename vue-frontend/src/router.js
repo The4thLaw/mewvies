@@ -27,7 +27,11 @@ export default new Router({
       component: ImageIndex
     },
     {
-      path: '/movies/:id',
+      path: '/movies/new',
+      component: MovieEdit
+    },
+    {
+      path: '/movies/:id/view',
       component: MovieDetails
     },
     {

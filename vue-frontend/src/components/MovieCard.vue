@@ -1,5 +1,5 @@
 <template>
-    <router-link v-bind:to="`/movies/${movie.id}`">
+    <router-link v-bind:to="`/movies/${movie.id}/view`">
         <div class="c-MovieCard">
           <div class="c-MovieCard__image" v-bind:style="'background-image: url(\'' + movie.thumbnail + '\')'"></div>
           <legend>{{movie.localTitle}}</legend>
