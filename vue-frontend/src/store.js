@@ -4,7 +4,7 @@ import axios from 'axios'
 
 Vue.use(Vuex)
 
-function indexMovies(state, movies) {
+function indexMovies (state, movies) {
   // Index movies by ID
   var indexedMovies = movies.reduce(function (o, movie) {
     // console.log(movie)
@@ -44,8 +44,21 @@ export default new Vuex.Store({
 
     addMovie (state, movie) {
       console.log('Adding movie')
-      var currentMovies = state.movies
-      currentMovies.push(movie)
+      let currentMovies = state.movies
+      let found = false
+      for (let i = 0; i < currentMovies.length && !found; i++) {
+        if (currentMovies[i].id === movie.id) {
+          console.log('This movie is in the store, updating it')
+          currentMovies[i] = movie
+          found = true
+        }
+      }
+
+      if (!found) {
+        console.log('This movies is not in the store, adding it')
+        currentMovies.push(movie)
+      }
+
       indexMovies(state, currentMovies)
     }
   },
