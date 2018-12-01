@@ -40,8 +40,8 @@
         <router-link v-bind:to="`/movies/${movie.id}/edit`">Modifier</router-link>
 
         <div class="v-MovieDetails__links">
-            <router-link class="v-MoviesDetails__prevLink" v-if="hasPrevious" v-bind:to="`/movies/${movie.id - 1}`">Précédent</router-link>
-            <router-link class="v-MoviesDetails__nextLink" v-if="hasNext" v-bind:to="`/movies/${movie.id + 1}`">Suivant</router-link>
+            <router-link class="v-MoviesDetails__prevLink" v-if="hasPrevious" v-bind:to="`/movies/${movie.id - 1}/view`">Précédent</router-link>
+            <router-link class="v-MoviesDetails__nextLink" v-if="hasNext" v-bind:to="`/movies/${movie.id + 1}/view`">Suivant</router-link>
         </div>
     </div>
 </template>
