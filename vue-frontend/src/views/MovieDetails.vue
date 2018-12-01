@@ -52,7 +52,7 @@ export default {
 
     data() {
         return {
-            movie: null,
+            movie: {},
             hasPrevious: false,
             hasNext: false
         }
@@ -92,10 +92,13 @@ export default {
     methods: {
         fetchData () {
             const id = parseInt(this.$route.params.id);
-            this.movie = this.$store.state.indexedMovies[id];
-            // TODO: this is not great, as it relies on IDs being continuous
-            this.hasPrevious = !!this.$store.state.indexedMovies[(id - 1).toString()];
-            this.hasNext = !!this.$store.state.indexedMovies[(id + 1).toString()];
+            this.$store.dispatch('loadMoviesIfUnset').then(() => {
+                this.movie = this.$store.state.indexedMovies[id];
+
+                // TODO: this is not great, as it relies on IDs being continuous
+                this.hasPrevious = !!this.$store.state.indexedMovies[(id - 1).toString()];
+                this.hasNext = !!this.$store.state.indexedMovies[(id + 1).toString()];
+            });
         }
     }
 }

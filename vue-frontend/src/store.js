@@ -36,13 +36,30 @@ export default new Vuex.Store({
        */
       state.movies = payload.movies
       state.indexedMovies = indexedMovies
-      // Vue.set(state, 'movies', payload.movies)
     }
   },
   actions: {
     loadMovies: (context) => {
-      axios.get('http://localhost:3000/movies').then(response => {
-        context.commit('setMovies', { movies: response.data })
+      // We could just make the axios calls. However, returning a Promise allows chaning calls,
+      // because we can resolve the promise only when the axios call is done
+      return new Promise((resolve, reject) => {
+        axios.get('http://localhost:3000/movies').then(response => {
+          context.commit('setMovies', { movies: response.data })
+          resolve()
+        })
+      })
+    },
+
+    loadMoviesIfUnset: (context) => {
+      if (context.state.movies.length > 0) {
+        return
+      }
+
+      // Again, returning a Promise allows us to chain calls when the dispatch has been run
+      return new Promise((resolve, reject) => {
+        context.dispatch('loadMovies').then(() => {
+          resolve()
+        })
       })
     }
   }
