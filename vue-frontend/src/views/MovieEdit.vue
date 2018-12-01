@@ -148,6 +148,10 @@ export default {
                 this.movie.originalTitle = m.original_title;
                 this.movie.duration = m.runtime;
                 this.movie.year = m.release_date.substr(0, 4);
+                // TODO: we should get images and list them using https://developers.themoviedb.org/3/movies/get-movie-images
+                // The user would choose the one he wants
+                this.movie.cover = 'https://image.tmdb.org/t/p/original' + m.poster_path
+                this.movie.thumbnail = 'https://image.tmdb.org/t/p/w154' + m.poster_path
 
                 // Reset the search
                 document.getElementById('searchInput').value = '';
