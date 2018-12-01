@@ -1,6 +1,20 @@
 <template>
     <div class="v-MovieEdit">
         <div class="v-MovieEdit__field">
+            <label>Rechercher sur TMDB</label>
+            <div class="v-MovieEdit__input">
+                <input id="searchInput" @input="searchTMDB">
+            </div>
+            <ul class="v-MovieEdit__searchResults" v-if="tmdbSearchResults">
+                <li v-for="(searchResult, index) in tmdbSearchResults" :key="searchResult.id"
+                        :data-movie_id="searchResult.id" :data-movie_index="index"
+                        @click="selectMovie">
+                    {{searchResult.title}}
+                    <span class="v-MovieEdit__resultYear" v-if="searchResult.release_date">({{searchResult.release_date.substr(0, 4)}})</span>
+                </li>
+            </ul>
+        </div>
+        <div class="v-MovieEdit__field">
             <label>Titre</label>
             <div class="v-MovieEdit__input">
                 <input v-model="movie.localTitle">
@@ -31,19 +45,45 @@
 </template>
 
 <script>
+import axios from 'axios'
+import {debounce} from 'lodash'
+
 export default {
     name: 'MovieEdit',
 
     data() {
         return {
-            movie: null
+            movie: null,
+            tmdbSearchResults: null
         }
     },
 
     created () {
+        const self = this;
+
         // fetch the data when the view is created and the data is
         // already being observed
         this.fetchData()
+
+        // See https://stackoverflow.com/a/49780382/109813
+        this.searchTMDB = debounce((e) => {
+            if (!e.target.value || e.target.value.length <= 3) {
+                console.log('Value too short to search for');
+                this.tmdbSearchResults = null;
+                return;
+            }
+            
+            axios.get(process.env.VUE_APP_TMDB_API_URL + "search/movie", {
+                params: {
+                    api_key: process.env.VUE_APP_TMDB_API_KEY,
+                    language: process.env.VUE_APP_TMDB_LANGUAGE,
+                    query: e.target.value
+                }
+            }).then(response => {
+                self.tmdbSearchResults = response.data.results;
+            });
+
+        }, 500);
     },
 
     watch: {
@@ -53,8 +93,33 @@ export default {
     
     methods: {
         fetchData () {
+            // TODO: perhaps we should load from server to ensure we have the latest data
             const id = parseInt(this.$route.params.id);
             this.movie = this.$store.state.indexedMovies[id];
+        },
+
+        selectMovie (e) {
+            let tmdbid = e.target.dataset.movie_id;
+
+            // Re-fetch detailed data
+            axios.get(process.env.VUE_APP_TMDB_API_URL + "movie/" + tmdbid, {
+                params: {
+                    api_key: process.env.VUE_APP_TMDB_API_KEY,
+                    language: process.env.VUE_APP_TMDB_LANGUAGE
+                }
+            }).then(response => {
+                const m = response.data;
+                console.log(m);
+
+                this.movie.localTitle = m.title;
+                this.movie.originalTitle = m.original_title;
+                this.movie.duration = m.runtime;
+                this.movie.year = m.release_date.substr(0, 4);
+
+                // Reset the search
+                document.getElementById('searchInput').value = '';
+                this.tmdbSearchResults = null;
+            });
         }
     }
 }
