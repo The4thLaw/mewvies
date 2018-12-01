@@ -1,69 +1,73 @@
 <template>
     <div class="v-MovieEdit">
-        <div class="v-MovieEdit__field">
-            <label>Rechercher sur TMDB</label>
-            <div class="v-MovieEdit__input">
-                <input id="searchInput" @input="searchTMDB">
-            </div>
-            <ul class="v-MovieEdit__searchResults" v-if="tmdbSearchResults">
-                <li v-for="(searchResult, index) in tmdbSearchResults" :key="searchResult.id"
-                        :data-movie_id="searchResult.id" :data-movie_index="index"
-                        @click="selectMovie">
-                    {{searchResult.title}}
-                    <span class="v-MovieEdit__resultYear" v-if="searchResult.release_date">({{searchResult.release_date.substr(0, 4)}})</span>
-                </li>
-            </ul>
-        </div>
-        <div class="v-MovieEdit__field">
-            <label>Titre</label>
-            <div class="v-MovieEdit__input">
-                <input v-model="movie.localTitle">
-            </div>
-        </div>
-
-        <div class="v-MovieEdit__field">
-            <label>Titre original</label>
-            <div class="v-MovieEdit__input">
-                <input v-model="movie.originalTitle">
-            </div>
-        </div>
-
-        <div class="v-MovieEdit__field">
-            <label>Durée (minutes)</label>
-            <div class="v-MovieEdit__input">
-                <input type="number" v-model="movie.duration">
-            </div>
-        </div>
-
-        <div class="v-MovieEdit__field">
-            <label>Année</label>
-            <div class="v-MovieEdit__input">
-                <input type="number" v-model="movie.year">
-            </div>
-        </div>
-
-        <div class="v-MovieEdit__field">
-            <label>Medium</label>
-            <div class="v-MovieEdit__input">
-                <select v-model="movie.medium">
-                    <option value="Blu-Ray">Blu-Ray</option>
-                    <option value="DVD">DVD</option>
-                    <option value="DVD Rip">DVD Rip</option>
-                    <option value="AVI">AVI</option>
-                </select>
-            </div>
-        </div>
-
-        <div class="v-MovieEdit__field">
-            <label>Versions</label>
-            <div class="v-MovieEdit__input">
-                <ul>
-                    <li><label><input type="checkbox" v-model="movie.originalVersion">VO</label></li>
-                    <li><label><input type="checkbox" v-model="movie.translated">VF</label></li>
-                    <li><label><input type="checkbox" v-model="movie.subtitled">Sous-titré</label></li>
+        <form @submit.prevent="saveMovie">
+            <div class="v-MovieEdit__field">
+                <label>Rechercher sur TMDB</label>
+                <div class="v-MovieEdit__input">
+                    <input id="searchInput" @input="searchTMDB">
+                </div>
+                <ul class="v-MovieEdit__searchResults" v-if="tmdbSearchResults">
+                    <li v-for="(searchResult, index) in tmdbSearchResults" :key="searchResult.id"
+                            :data-movie_id="searchResult.id" :data-movie_index="index"
+                            @click="selectMovie">
+                        {{searchResult.title}}
+                        <span class="v-MovieEdit__resultYear" v-if="searchResult.release_date">({{searchResult.release_date.substr(0, 4)}})</span>
+                    </li>
                 </ul>
             </div>
-        </div>
+            <div class="v-MovieEdit__field">
+                <label>Titre</label>
+                <div class="v-MovieEdit__input">
+                    <input v-model="movie.localTitle">
+                </div>
+            </div>
+    
+            <div class="v-MovieEdit__field">
+                <label>Titre original</label>
+                <div class="v-MovieEdit__input">
+                    <input v-model="movie.originalTitle">
+                </div>
+            </div>
+    
+            <div class="v-MovieEdit__field">
+                <label>Durée (minutes)</label>
+                <div class="v-MovieEdit__input">
+                    <input type="number" v-model="movie.duration">
+                </div>
+            </div>
+    
+            <div class="v-MovieEdit__field">
+                <label>Année</label>
+                <div class="v-MovieEdit__input">
+                    <input type="number" v-model="movie.year">
+                </div>
+            </div>
+    
+            <div class="v-MovieEdit__field">
+                <label>Medium</label>
+                <div class="v-MovieEdit__input">
+                    <select v-model="movie.medium">
+                        <option value="Blu-Ray">Blu-Ray</option>
+                        <option value="DVD">DVD</option>
+                        <option value="DVD Rip">DVD Rip</option>
+                        <option value="AVI">AVI</option>
+                    </select>
+                </div>
+            </div>
+    
+            <div class="v-MovieEdit__field">
+                <label>Versions</label>
+                <div class="v-MovieEdit__input">
+                    <ul>
+                        <li><label><input type="checkbox" v-model="movie.originalVersion">VO</label></li>
+                        <li><label><input type="checkbox" v-model="movie.translated">VF</label></li>
+                        <li><label><input type="checkbox" v-model="movie.subtitled">Sous-titré</label></li>
+                    </ul>
+                </div>
+            </div>
+
+            <input type="submit" value="Enregistrer">
+        </form>
     </div>
 </template>
 
@@ -76,7 +80,7 @@ export default {
 
     data() {
         return {
-            movie: null,
+            movie: {},
             tmdbSearchResults: null
         }
     },
@@ -115,14 +119,14 @@ export default {
     },
     
     methods: {
-        fetchData () {
+        fetchData() {
             const id = parseInt(this.$route.params.id);
             axios.get('http://localhost:3000/movies/' + id).then(response => {
                 this.movie = response.data;
             })
         },
 
-        selectMovie (e) {
+        selectMovie(e) {
             let tmdbid = e.target.dataset.movie_id;
 
             // Re-fetch detailed data
@@ -145,6 +149,22 @@ export default {
                 document.getElementById('searchInput').value = '';
                 this.tmdbSearchResults = null;
             });
+        },
+
+        saveMovie() {
+            alert('saving');
+            alert(JSON.stringify(this.movie))
+            if (this.movie.id) {
+                axios.put('http://localhost:3000/movies/' + this.movie.id, this.movie).then(response => {
+                    console.log(response);
+                });
+            } else {
+                axios.post('http://localhost:3000/movies/', this.movie).then(response => {
+                    console.log(response);
+                });
+            }
+
+            return false;
         }
     }
 }
