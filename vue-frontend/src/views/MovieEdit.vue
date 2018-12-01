@@ -116,9 +116,10 @@ export default {
     
     methods: {
         fetchData () {
-            // TODO: perhaps we should load from server to ensure we have the latest data
             const id = parseInt(this.$route.params.id);
-            this.movie = this.$store.state.indexedMovies[id];
+            axios.get('http://localhost:3000/movies/' + id).then(response => {
+                this.movie = response.data;
+            })
         },
 
         selectMovie (e) {
