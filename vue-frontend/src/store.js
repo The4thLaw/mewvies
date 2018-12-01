@@ -4,6 +4,34 @@ import axios from 'axios'
 
 Vue.use(Vuex)
 
+function indexMovies(state, movies) {
+  // Index movies by ID
+  var indexedMovies = movies.reduce(function (o, movie) {
+    // console.log(movie)
+    o[movie.id] = movie
+    return o
+  }, {})
+  // console.log(JSON.stringify(movies));
+
+  /* We have two options here:
+  * - Movies was initialized to an empty array, and it is already an observable.
+  *   We can set the variable with a standard JavaScript assignment.
+  * - Movies was not initialized. Since Vue cannot monitor the creation of properties,
+  *   we need a special call: Vue.set
+  *
+  * In both cases, mapState will take care of updating the data in the components, meaning
+  * that we don't need special code in them to adapt to changes in the store.
+  *
+  * References:
+  * - https://vuejs.org/v2/api/#Vue-set
+  * - https://vuejs.org/v2/guide/reactivity.html
+  * - https://stackoverflow.com/a/40828211/109813
+  * - https://stackoverflow.com/a/49122742/109813
+  */
+  state.movies = movies
+  state.indexedMovies = indexedMovies
+}
+
 export default new Vuex.Store({
   state: {
     movies: [],
@@ -11,33 +39,17 @@ export default new Vuex.Store({
   },
   mutations: {
     setMovies (state, payload) {
-      // Index movies by ID
-      var indexedMovies = payload.movies.reduce(function (o, movie) {
-        console.log(movie)
-        o[movie.id] = movie
-        return o
-      }, {})
-      // console.log(JSON.stringify(movies));
+      indexMovies(state, payload.movies)
+    },
 
-      /* We have two options here:
-       * - Movies was initialized to an empty array, and it is already an observable.
-       *   We can set the variable with a standard JavaScript assignment.
-       * - Movies was not initialized. Since Vue cannot monitor the creation of properties,
-       *   we need a special call: Vue.set
-       *
-       * In both cases, mapState will take care of updating the data in the components, meaning
-       * that we don't need special code in them to adapt to changes in the store.
-       *
-       * References:
-       * - https://vuejs.org/v2/api/#Vue-set
-       * - https://vuejs.org/v2/guide/reactivity.html
-       * - https://stackoverflow.com/a/40828211/109813
-       * - https://stackoverflow.com/a/49122742/109813
-       */
-      state.movies = payload.movies
-      state.indexedMovies = indexedMovies
+    addMovie (state, movie) {
+      console.log('Adding movie')
+      var currentMovies = state.movies
+      currentMovies.push(movie)
+      indexMovies(state, currentMovies)
     }
   },
+
   actions: {
     loadMovies: (context) => {
       // We could just make the axios calls. However, returning a Promise allows chaning calls,
@@ -60,6 +72,22 @@ export default new Vuex.Store({
         context.dispatch('loadMovies').then(() => {
           resolve()
         })
+      })
+    },
+
+    saveMovie: (context, movie) => {
+      return new Promise((resolve, reject) => {
+        if (movie.id) {
+          return axios.put('http://localhost:3000/movies/' + movie.id, movie).then(response => {
+            context.commit('addMovie', response.data)
+            resolve(movie.id)
+          })
+        } else {
+          axios.post('http://localhost:3000/movies/', movie).then(response => {
+            context.commit('addMovie', response.data)
+            resolve(response.data.id)
+          })
+        }
       })
     }
   }

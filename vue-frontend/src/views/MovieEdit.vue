@@ -156,20 +156,9 @@ export default {
         },
 
         saveMovie() {
-            alert('saving');
-            alert(JSON.stringify(this.movie))
-            if (this.movie.id) {
-                axios.put('http://localhost:3000/movies/' + this.movie.id, this.movie).then(response => {
-                    this.$router.push({ path: `/movies/${this.movie.id}/view` });
-                });
-            } else {
-                axios.post('http://localhost:3000/movies/', this.movie).then(response => {
-                    const id = response.data.id;
-                    this.$router.push({ path: `/movies/${id}/view` });
-                });
-            }
-
-            return false;
+            this.$store.dispatch('saveMovie', this.movie).then(id => {
+                this.$router.push({ path: `/movies/${id}/view` });
+            })
         }
     }
 }
