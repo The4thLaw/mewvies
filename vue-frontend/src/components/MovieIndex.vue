@@ -97,6 +97,7 @@ export default {
     },
 
     beforeMount() {
+        // TODO: add a button to force reload from the server
         this.$store.dispatch('loadMoviesIfUnset');
     },
 
