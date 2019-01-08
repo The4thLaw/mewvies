@@ -40,6 +40,7 @@ export default new Vuex.Store({
   mutations: {
     setMovies (state, payload) {
       indexMovies(state, payload.movies)
+      console.log('Set the movies')
     },
 
     addMovie (state, movie) {
@@ -60,6 +61,14 @@ export default new Vuex.Store({
       }
 
       indexMovies(state, currentMovies)
+    },
+
+    removeMovie (state, movie) {
+      delete state.indexedMovies[movie.id]
+      const index = state.movies.indexOf(movie)
+      if (index > -1) {
+        state.movies.splice(index, 1)
+      }
     }
   },
 
@@ -101,6 +110,15 @@ export default new Vuex.Store({
             resolve(response.data.id)
           })
         }
+      })
+    },
+
+    deleteMovie: (context, movie) => {
+      return new Promise((resolve, reject) => {
+        return axios.delete('http://localhost:3000/movies/' + movie.id).then(response => {
+          context.commit('removeMovie', movie)
+          resolve()
+        })
       })
     }
   }

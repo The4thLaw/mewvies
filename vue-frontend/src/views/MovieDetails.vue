@@ -37,7 +37,8 @@
             <div class="v-MovieDetails__value">{{versions}}</div>
         </div>
 
-        <router-link v-bind:to="`/movies/${movie.id}/edit`">Modifier</router-link>
+        <router-link v-bind:to="`/movies/${movie.id}/edit`">Modifier</router-link> - 
+        <span class="v-MovieDetails__deleteLink" @click="deleteMovie">Supprimer</span>
 
         <div class="v-MovieDetails__links">
             <router-link class="v-MoviesDetails__prevLink" v-if="hasPrevious" v-bind:to="`/movies/${movie.id - 1}/view`">Précédent</router-link>
@@ -99,6 +100,14 @@ export default {
                 this.hasPrevious = !!this.$store.state.indexedMovies[(id - 1).toString()];
                 this.hasNext = !!this.$store.state.indexedMovies[(id + 1).toString()];
             });
+        },
+
+        deleteMovie () {
+            if (confirm('Supprimer ce film ?')) {
+                this.$store.dispatch('deleteMovie', this.movie).then(() => {
+                    this.$router.push({ path: `/` });
+                })
+            }
         }
     }
 }
@@ -123,6 +132,11 @@ export default {
                 border-color: #eee;
             }
         }
+    }
+
+    &__deleteLink {
+        text-decoration: underline;
+        cursor: pointer;
     }
 
     &__links {
