@@ -118,7 +118,7 @@ export default new Vuex.Store({
         return axios.delete('http://localhost:3000/movies/' + movie.id).then(response => {
           context.commit('removeMovie', movie)
           resolve()
-        })
+        }).catch(reject)
       })
     }
   }

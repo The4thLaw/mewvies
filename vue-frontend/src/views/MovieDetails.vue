@@ -106,6 +106,10 @@ export default {
             if (confirm('Supprimer ce film ?')) {
                 this.$store.dispatch('deleteMovie', this.movie).then(() => {
                     this.$router.push({ path: `/` });
+                }).catch((details) => {
+                    console.error('Failed to delete the movie', details);
+                    // Redirect anyway
+                    this.$router.push({ path: `/` });
                 })
             }
         }
