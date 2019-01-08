@@ -97,7 +97,7 @@ export default {
     },
 
     beforeMount() {
-        this.$store.dispatch('loadMovies');
+        this.$store.dispatch('loadMoviesIfUnset');
     },
 
     data() {
