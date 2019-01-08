@@ -1,0 +1,29 @@
+{
+  "actions.searchTMDB": "Rechercher sur TMDB",
+
+  "field.movie.localTitle": "Titre",
+  "field.movie.originalTitle": "Titre original",
+  "field.movie.duration": "Durée",
+  "field.movie.duration.edit": "Durée (minutes)",
+  "field.movie.duration.value.hm": "{hours}h{minutes}m",
+  "field.movie.duration.filter.between": "entre",
+  "field.movie.duration.filter.and": "et",
+  "field.movie.duration.filter.minutes": "minutes",
+  "field.movie.year": "Année",
+  "field.movie.medium": "Medium",
+  "field.movie.versions": "Versions",
+  "field.movie.versions.value.original": "VO",
+  "field.movie.versions.value.translated": "VF",
+  "field.movie.versions.value.subtitled": "Sous-titré",
+  "field.movie.versions.value.subtitled.alt": "VOST",
+
+  "nav.top.images": "Images",
+  "nav.top.text": "Texte",
+  "nav.top.add": "Add",
+
+  "button.movie.edit": "Modifier",
+  "button.movie.delete": "Supprimer",
+  "button.movie.save": "Enregistrer",
+  "button.nav.next": "Suivant",
+  "button.nav.previous": "Précédent"
+}

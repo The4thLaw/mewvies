@@ -5,24 +5,24 @@
         </div>
         <div class="c-MovieIndex__filters" v-if="showFilters">
             <div class="c-MovieIndex__filter">
-                Titre:
+                {{ $t('field.movie.localTitle') }}:
                 <input type="text" v-model="filters.title">
             </div>
             <div class="c-MovieIndex__filter">
-                Année:
+                {{ $t('field.movie.year') }}:
                 <input type="number" v-model="filters.year">
             </div>
             <div class="c-MovieIndex__filter">
-                Durée: entre
+                {{ $t('field.movie.duration') }}: {{ $t('field.movie.duration.filter.between') }}
                 <input type="number" v-model="filters.minDuration">
-                et
+                {{ $t('field.movie.duration.filter.and') }}
                 <input type="number" v-model="filters.maxDuration">
-                minutes
+                {{ $t('field.movie.duration.filter.minutes') }}
             </div>
             <div class="c-MovieIndex__filter">
                 <label for="filters-subs">
                     <input type="checkbox" id="filter-subs-any" v-model="filters.subtitled">
-                    Sous-titré
+                    {{ $t('field.movie.versions.value.subtitled') }}
                 </label>
             </div>
             <!-- TODO: Add filters for type, remove for year -->

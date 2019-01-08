@@ -2,9 +2,9 @@
   <div id="app">
     <div id="nav">
       <!-- TODO: for the index pages, use child router links to that we preserve the search criteria between the two indexes -->
-      <router-link to="/">Images</router-link> |
-      <router-link to="/text">Texte</router-link> |
-      <router-link to="/movies/new">Ajouter</router-link>
+      <router-link to="/">{{ $t('nav.top.images') }}</router-link> |
+      <router-link to="/text">{{ $t('nav.top.text') }}</router-link> |
+      <router-link to="/movies/new">{{ $t('nav.top.add') }}</router-link>
     </div>
     <router-view/>
   </div>

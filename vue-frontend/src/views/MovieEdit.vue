@@ -2,7 +2,7 @@
     <div class="v-MovieEdit">
         <form @submit.prevent="saveMovie">
             <div class="v-MovieEdit__field">
-                <label>Rechercher sur TMDB</label>
+                <label>{{ $t('actions.searchTMDB') }}</label>
                 <div class="v-MovieEdit__input">
                     <input id="searchInput" @input="searchTMDB">
                 </div>
@@ -16,35 +16,35 @@
                 </ul>
             </div>
             <div class="v-MovieEdit__field">
-                <label>Titre</label>
+                <label>{{ $t('field.movie.localTitle') }}</label>
                 <div class="v-MovieEdit__input">
                     <input v-model="movie.localTitle">
                 </div>
             </div>
     
             <div class="v-MovieEdit__field">
-                <label>Titre original</label>
+                <label>{{ $t('field.movie.originalTitle') }}</label>
                 <div class="v-MovieEdit__input">
                     <input v-model="movie.originalTitle">
                 </div>
             </div>
     
             <div class="v-MovieEdit__field">
-                <label>Durée (minutes)</label>
+                <label>{{ $t('field.movie.duration.edit') }}</label>
                 <div class="v-MovieEdit__input">
                     <input type="number" v-model="movie.duration">
                 </div>
             </div>
     
             <div class="v-MovieEdit__field">
-                <label>Année</label>
+                <label>{{ $t('field.movie.year') }}</label>
                 <div class="v-MovieEdit__input">
                     <input type="number" v-model="movie.year">
                 </div>
             </div>
     
             <div class="v-MovieEdit__field">
-                <label>Medium</label>
+                <label>{{ $t('field.movie.medium') }}</label>
                 <div class="v-MovieEdit__input">
                     <select v-model="movie.medium">
                         <option value="Blu-Ray">Blu-Ray</option>
@@ -56,17 +56,17 @@
             </div>
     
             <div class="v-MovieEdit__field">
-                <label>Versions</label>
+                <label>{{ $t('field.movie.versions') }}</label>
                 <div class="v-MovieEdit__input">
                     <ul>
-                        <li><label><input type="checkbox" v-model="movie.originalVersion">VO</label></li>
-                        <li><label><input type="checkbox" v-model="movie.translated">VF</label></li>
-                        <li><label><input type="checkbox" v-model="movie.subtitled">Sous-titré</label></li>
+                        <li><label><input type="checkbox" v-model="movie.originalVersion">{{ $t('field.movie.versions.value.original') }}</label></li>
+                        <li><label><input type="checkbox" v-model="movie.translated">{{ $t('field.movie.versions.value.translated') }}</label></li>
+                        <li><label><input type="checkbox" v-model="movie.subtitled">{{ $t('field.movie.versions.value.subtitled') }}</label></li>
                     </ul>
                 </div>
             </div>
 
-            <input type="submit" value="Enregistrer">
+            <input type="submit" :value="$t('button.movie.save')">
         </form>
     </div>
 </template>

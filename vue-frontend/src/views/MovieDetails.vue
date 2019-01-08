@@ -8,41 +8,41 @@
         </figure>
 
         <div class="v-MovieDetails__field">
-            <label>Titre</label>
+            <label>{{ $t('field.movie.localTitle') }}</label>
             <div class="v-MovieDetails__value">{{movie.localTitle}}</div>
         </div>
 
         <div class="v-MovieDetails__field">
-            <label>Titre original</label>
+            <label>{{ $t('field.movie.originalTitle') }}</label>
             <div class="v-MovieDetails__value">{{movie.originalTitle}}</div>
         </div>
 
         <div class="v-MovieDetails__field">
-            <label>Durée</label>
+            <label>{{ $t('field.movie.duration') }}</label>
             <div class="v-MovieDetails__value">{{humanDuration}}</div>
         </div>
 
         <div class="v-MovieDetails__field">
-            <label>Année</label>
+            <label>{{ $t('field.movie.year') }}</label>
             <div class="v-MovieDetails__value">{{movie.year}}</div>
         </div>
 
         <div class="v-MovieDetails__field">
-            <label>Medium</label>
+            <label>{{ $t('field.movie.medium') }}</label>
             <div class="v-MovieDetails__value">{{movie.medium}}</div>
         </div>
 
         <div class="v-MovieDetails__field">
-            <label>Versions</label>
+            <label>{{ $t('field.movie.versions') }}</label>
             <div class="v-MovieDetails__value">{{versions}}</div>
         </div>
 
-        <router-link v-bind:to="`/movies/${movie.id}/edit`">Modifier</router-link> - 
-        <span class="v-MovieDetails__deleteLink" @click="deleteMovie">Supprimer</span>
+        <router-link v-bind:to="`/movies/${movie.id}/edit`">{{ $t("button.movie.edit") }}</router-link> - 
+        <span class="v-MovieDetails__deleteLink" @click="deleteMovie">{{ $t("button.movie.delete") }}</span>
 
         <div class="v-MovieDetails__links">
-            <router-link class="v-MoviesDetails__prevLink" v-if="hasPrevious" v-bind:to="`/movies/${movie.id - 1}/view`">Précédent</router-link>
-            <router-link class="v-MoviesDetails__nextLink" v-if="hasNext" v-bind:to="`/movies/${movie.id + 1}/view`">Suivant</router-link>
+            <router-link class="v-MoviesDetails__prevLink" v-if="hasPrevious" v-bind:to="`/movies/${movie.id - 1}/view`">{{ $t("button.nav.previous") }}</router-link>
+            <router-link class="v-MoviesDetails__nextLink" v-if="hasNext" v-bind:to="`/movies/${movie.id + 1}/view`">{{ $t("button.nav.next") }}</router-link>
         </div>
     </div>
 </template>
@@ -61,19 +61,22 @@ export default {
 
     computed: {
         humanDuration() {
-            var d = this.movie.duration;
-            return Math.floor(d / 60) + 'h' + (d % 60) + 'm';
+            const d = this.movie.duration;
+            const hours = Math.floor(d / 60);
+            const minutes = (d % 60);
+            return this.$t('field.movie.duration.value.hm', {hours: hours, minutes: minutes});
         },
         versions() {
             const versions = [];
             if (this.movie.originalVersion) {
-                versions.push("VO");
+                versions.push(this.$t('field.movie.versions.value.original'));
+                
                 if (this.movie.subtitled) {
-                    versions.push("VOST");
+                    versions.push(this.$t('field.movie.versions.value.subtitled.alt'));
                 }
             }
             if (this.movie.translated) {
-                versions.push("VF");
+                versions.push(this.$t('field.movie.versions.value.translated'));
             }
             return versions.join(", ");
         }

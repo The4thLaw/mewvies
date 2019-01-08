@@ -16,8 +16,10 @@ export default {
     },
     computed: {
         humanDuration() {
-            var d = this.movie.duration;
-            return Math.floor(d / 60) + 'h' + (d % 60) + 'm';
+            const d = this.movie.duration;
+            const hours = Math.floor(d / 60);
+            const minutes = (d % 60);
+            return this.$t('field.movie.duration.value.hm', {hours: hours, minutes: minutes});
         }
     }
 }
