@@ -16,6 +16,13 @@
   "field.movie.versions.value.translated": "VF",
   "field.movie.versions.value.subtitled": "Sous-titré",
   "field.movie.versions.value.subtitled.alt": "VOST",
+  "field.movie.viewed": "Vu",
+  "field.movie.viewed.value.true": "Oui",
+  "field.movie.viewed.value.false": "Non",
+  "field.movie.loan": "Prêt",
+  "field.movie.loan.value": "Prêté à {loanedTo} le {loanDate}",
+  "field.movie.loanedTo": "Prêté à",
+  "field.movie.loanDate": "Prêté le",
 
   "nav.top.images": "Images",
   "nav.top.text": "Texte",

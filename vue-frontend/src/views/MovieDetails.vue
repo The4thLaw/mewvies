@@ -37,6 +37,21 @@
             <div class="v-MovieDetails__value">{{versions}}</div>
         </div>
 
+        <div class="v-MovieDetails__field">
+            <label>{{ $t('field.movie.viewed') }}</label>
+            <div class="v-MovieDetails__value">
+                <span v-if="movie.viewed">{{ $t('field.movie.viewed.value.true') }}</span>
+                <span v-if="!movie.viewed">{{ $t('field.movie.viewed.value.false') }}</span>
+            </div>
+        </div>
+
+        <div class="v-MovieDetails__field" v-if="movie.loanedTo && movie.loanDate">
+            <label>{{ $t('field.movie.loan') }}</label>
+            <div class="v-MovieDetails__value">
+                {{ $t('field.movie.loan.value', { loanedTo: movie.loanedTo, loanDate: movie.loanDate })}}
+            </div>
+        </div>
+
         <router-link v-bind:to="`/movies/${movie.id}/edit`">{{ $t("button.movie.edit") }}</router-link> - 
         <span class="v-MovieDetails__deleteLink" @click="deleteMovie">{{ $t("button.movie.delete") }}</span>
 

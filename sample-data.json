@@ -11,6 +11,9 @@
       "originalVersion": true,
       "translated": true,
       "subtitled": true,
+      "viewed": true,
+      "loanedTo": "John Doe",
+      "loanDate": "2018-01-30",
       "thumbnail": "https://images-na.ssl-images-amazon.com/images/I/51NV3A91cRL.jpg",
       "cover": "https://images-na.ssl-images-amazon.com/images/I/51NV3A91cRL.jpg"
     },
@@ -25,6 +28,9 @@
       "originalVersion": true,
       "translated": true,
       "subtitled": true,
+      "viewed": false,
+      "loanedTo": null,
+      "loanDate": null,
       "thumbnail": "https://images-na.ssl-images-amazon.com/images/I/71Fd7fmGZkL._SX569_.jpg",
       "cover": "https://images-na.ssl-images-amazon.com/images/I/71Fd7fmGZkL._SX569_.jpg"
     },
@@ -39,6 +45,9 @@
       "originalVersion": true,
       "translated": true,
       "subtitled": true,
+      "viewed": true,
+      "loanedTo": null,
+      "loanDate": null,
       "thumbnail": "https://images-na.ssl-images-amazon.com/images/I/81ozWtUQ12L._SX679_.jpg",
       "cover": "https://images-na.ssl-images-amazon.com/images/I/81ozWtUQ12L._SX679_.jpg"
     }

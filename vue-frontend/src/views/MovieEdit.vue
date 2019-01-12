@@ -66,6 +66,26 @@
                 </div>
             </div>
 
+            <div class="v-MovieEdit__field">
+                <div class="v-MovieEdit__input">
+                    <label><input type="checkbox" v-model="movie.viewed">{{ $t('field.movie.viewed') }}</label>
+                </div>
+            </div>
+
+            <div class="v-MovieEdit__field">
+                <label>{{ $t('field.movie.loanedTo') }}</label>
+                <div class="v-MovieEdit__input">
+                    <input v-model="movie.loanedTo">
+                </div>
+            </div>
+
+            <div class="v-MovieEdit__field">
+                <label>{{ $t('field.movie.loanDate') }}</label>
+                <div class="v-MovieEdit__input">
+                    <input type="date" v-model="movie.loanDate">
+                </div>
+            </div>
+
             <input type="submit" :value="$t('button.movie.save')">
         </form>
     </div>
@@ -181,7 +201,7 @@ export default {
                 width: 8em;
             }
 
-             &[type='checkbox'] {
+            &[type='checkbox'], &[type='date'] {
                 width: initial;
             }
         }
