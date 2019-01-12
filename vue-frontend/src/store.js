@@ -77,7 +77,7 @@ export default new Vuex.Store({
       // We could just make the axios calls. However, returning a Promise allows chaning calls,
       // because we can resolve the promise only when the axios call is done
       return new Promise((resolve, reject) => {
-        axios.get('http://localhost:3000/movies').then(response => {
+        axios.get(process.env.VUE_APP_API_FALLBACK_ENDPOINT + 'movies').then(response => {
           context.commit('setMovies', { movies: response.data })
           resolve()
         })
@@ -100,12 +100,12 @@ export default new Vuex.Store({
     saveMovie: (context, movie) => {
       return new Promise((resolve, reject) => {
         if (movie.id) {
-          return axios.put('http://localhost:3000/movies/' + movie.id, movie).then(response => {
+          return axios.put(process.env.VUE_APP_API_FALLBACK_ENDPOINT + 'movies/' + movie.id, movie).then(response => {
             context.commit('addMovie', response.data)
             resolve(movie.id)
           })
         } else {
-          axios.post('http://localhost:3000/movies/', movie).then(response => {
+          axios.post(process.env.VUE_APP_API_FALLBACK_ENDPOINT + 'movies/', movie).then(response => {
             context.commit('addMovie', response.data)
             resolve(response.data.id)
           })
@@ -115,7 +115,7 @@ export default new Vuex.Store({
 
     deleteMovie: (context, movie) => {
       return new Promise((resolve, reject) => {
-        return axios.delete('http://localhost:3000/movies/' + movie.id).then(response => {
+        return axios.delete(process.env.VUE_APP_API_FALLBACK_ENDPOINT + 'movies/' + movie.id).then(response => {
           context.commit('removeMovie', movie)
           resolve()
         }).catch(reject)

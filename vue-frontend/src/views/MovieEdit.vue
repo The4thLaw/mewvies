@@ -125,7 +125,7 @@ export default {
                 // We're dealing with a new item, nothing to fetch
                 return;
             }
-            axios.get('http://localhost:3000/movies/' + id).then(response => {
+            axios.get(process.env.VUE_APP_API_FALLBACK_ENDPOINT + 'movies/' + id).then(response => {
                 this.movie = response.data;
             })
         },
