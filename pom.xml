@@ -14,14 +14,15 @@
 	<version>0.0.1-SNAPSHOT</version>
 	<packaging>pom</packaging>
 
-	<name>spamoma</name>
-	<description>SPA Movie Manager</description>
+	<name>SPA Movie Manager parent POM</name>
+	<description>This is the parent POM for the SPA Movie Manager project</description>
 
 	<properties>
 		<java.version>1.8</java.version>
 	</properties>
 
 	<modules>
+		<module>vue-frontend</module>
 		<module>backend</module>
 	</modules>
 

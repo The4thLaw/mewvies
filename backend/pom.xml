@@ -11,8 +11,8 @@
 	<groupId>org.the4thlaw</groupId>
 	<artifactId>spamoma-backend</artifactId>
 
-	<name>spamoma-backend</name>
-	<description>SPA Movie Manager: Spring Boot backend</description>
+	<name>SPA Movie Manager backend</name>
+	<description>This is a Spring Boot backend for the SPA Movie Manager</description>
 
 	<dependencies>
 		<dependency>
