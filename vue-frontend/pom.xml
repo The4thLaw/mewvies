@@ -8,7 +8,6 @@
 		<version>0.0.1-SNAPSHOT</version>
 	</parent>
 
-	<groupId>org.the4thlaw</groupId>
 	<artifactId>spamoma-fontend-vue</artifactId>
 
 	<name>SPA Movie Manager: Vue.js frontend</name>
