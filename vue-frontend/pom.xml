@@ -45,6 +45,18 @@
 	</dependencies>
 
 	<build>
+		<resources>
+			<resource>
+				<directory>dist</directory>
+				<includes>
+					<include>**/*.js</include>
+					<include>**/*.css</include>
+					<include>**/*.map</include>
+				</includes>
+				<targetPath>public</targetPath>
+			</resource>
+		</resources>
+	
 		<plugins>
 			<plugin>
 				<groupId>com.github.eirslett</groupId>
@@ -85,6 +97,22 @@
 						</configuration>
 					</execution>
 				</executions>
+			</plugin>
+			
+			<plugin>
+				<artifactId>maven-clean-plugin</artifactId>
+				<configuration>
+					<verbose>false</verbose>
+					<filesets>
+						<fileset>
+							<directory>dist</directory>
+							<followSymlinks>false</followSymlinks>
+							<includes>
+								<include>**/**</include>
+							</includes>
+						</fileset>
+					</filesets>
+				</configuration>
 			</plugin>
 		</plugins>
 	</build>
