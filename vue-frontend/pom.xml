@@ -47,6 +47,11 @@
 		<resources>
 			<resource>
 				<directory>dist</directory>
+				<includes>
+					<include>**/*.js</include>
+					<include>**/*.css</include>
+					<include>**/*.map</include>
+				</includes>
 				<targetPath>public</targetPath>
 			</resource>
 		</resources>

@@ -9,6 +9,8 @@
 	</parent>
 
 	<artifactId>spamoma-backend</artifactId>
+	<!-- Must be packaged as WAR to work with JSP -->
+	<packaging>war</packaging>
 
 	<name>SPA Movie Manager backend</name>
 	<description>This is a Spring Boot backend for the SPA Movie Manager</description>
@@ -37,9 +39,18 @@
 		<dependency>
 			<groupId>org.flywaydb</groupId>
 			<artifactId>flyway-core</artifactId>
-			<version>5.2.4</version>
 		</dependency>
 
+
+        <dependency>
+            <groupId>org.apache.tomcat.embed</groupId>
+            <artifactId>tomcat-embed-jasper</artifactId>
+        </dependency>
+ 
+        <dependency>
+            <groupId>javax.servlet</groupId>
+            <artifactId>jstl</artifactId>
+        </dependency>
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-test</artifactId>
