@@ -19,6 +19,8 @@
 
 	<properties>
 		<java.version>1.8</java.version>
+		<js.frontend-maven-plugin.version>1.6</js.frontend-maven-plugin.version>
+		<js.node.version>v10.15.0</js.node.version>
 	</properties>
 
 	<modules>
