@@ -41,6 +41,13 @@
 			<artifactId>flyway-core</artifactId>
 		</dependency>
 
+		<!-- https://mvnrepository.com/artifact/org.projectlombok/lombok -->
+		<dependency>
+		    <groupId>org.projectlombok</groupId>
+		    <artifactId>lombok</artifactId>
+		    <scope>provided</scope>
+		</dependency>
+
 		<!-- The following 2 dependencies are needed for JSP processing -->
         <dependency>
             <groupId>org.apache.tomcat.embed</groupId>
