@@ -33,6 +33,6 @@ public class MovieRestControllerIT {
 				.andExpect(status().isOk())//
 				.andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_JSON))
 				.andExpect(jsonPath("$[0].id", is(1)))//
-				.andExpect(jsonPath("$[0].localTitle", is("Despicable Me")));
+				.andExpect(jsonPath("$[0].originalTitle", is("Despicable Me")));
 	}
 }

@@ -20,4 +20,7 @@ public class Movie {
 
 	@Column(name = "local_title")
 	private String localTitle;
+
+	@Column(name = "original_title")
+	private String originalTitle;
 }
