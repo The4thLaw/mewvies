@@ -94,6 +94,7 @@
 <script>
 import axios from 'axios'
 import {debounce} from 'lodash'
+import {apiRoot} from '@/myenv'
 
 export default {
     name: 'MovieEdit',
@@ -145,7 +146,7 @@ export default {
                 // We're dealing with a new item, nothing to fetch
                 return;
             }
-            axios.get(process.env.VUE_APP_API_FALLBACK_ENDPOINT + 'movies/' + id).then(response => {
+            axios.get(apiRoot + 'movies/' + id).then(response => {
                 this.movie = response.data;
             })
         },
@@ -161,7 +162,7 @@ export default {
                 }
             }).then(response => {
                 const m = response.data;
-                console.log(m);
+                // console.log(m);
 
                 this.movie.tmdbid = m.id;
                 this.movie.localTitle = m.title;

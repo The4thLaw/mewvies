@@ -13,7 +13,7 @@
     <link href="/js/${vendorJsFilename}" rel="modulepreload" as="script">
     <link href="/css/${appCssFilename}" rel="stylesheet">
 </head>
-<body>
+<body data-apiRoot="${pageContext.request.contextPath}/api/">
     <noscript>
         <strong>We're sorry but this page doesn't work properly without JavaScript enabled. Please enable it to continue.</strong>
     </noscript>

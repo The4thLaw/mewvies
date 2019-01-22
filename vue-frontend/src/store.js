@@ -1,10 +1,11 @@
 import Vue from 'vue'
 import Vuex from 'vuex'
 import axios from 'axios'
+import { apiRoot } from './myenv'
 
 Vue.use(Vuex)
 
-function indexMovies (state, movies) {
+function indexMovies(state, movies) {
   // Index movies by ID
   var indexedMovies = movies.reduce(function (o, movie) {
     // console.log(movie)
@@ -38,12 +39,12 @@ export default new Vuex.Store({
     indexedMovies: {}
   },
   mutations: {
-    setMovies (state, payload) {
+    setMovies(state, payload) {
       indexMovies(state, payload.movies)
       console.log('Set the movies')
     },
 
-    addMovie (state, movie) {
+    addMovie(state, movie) {
       console.log('Adding movie')
       let currentMovies = state.movies
       let found = false
@@ -63,7 +64,7 @@ export default new Vuex.Store({
       indexMovies(state, currentMovies)
     },
 
-    removeMovie (state, movie) {
+    removeMovie(state, movie) {
       delete state.indexedMovies[movie.id]
       const index = state.movies.indexOf(movie)
       if (index > -1) {
@@ -77,7 +78,7 @@ export default new Vuex.Store({
       // We could just make the axios calls. However, returning a Promise allows chaning calls,
       // because we can resolve the promise only when the axios call is done
       return new Promise((resolve, reject) => {
-        axios.get(process.env.VUE_APP_API_FALLBACK_ENDPOINT + 'movies').then(response => {
+        axios.get(apiRoot + 'movies').then(response => {
           context.commit('setMovies', { movies: response.data })
           resolve()
         })
@@ -100,12 +101,12 @@ export default new Vuex.Store({
     saveMovie: (context, movie) => {
       return new Promise((resolve, reject) => {
         if (movie.id) {
-          return axios.put(process.env.VUE_APP_API_FALLBACK_ENDPOINT + 'movies/' + movie.id, movie).then(response => {
+          return axios.put(apiRoot + 'movies/' + movie.id, movie).then(response => {
             context.commit('addMovie', response.data)
             resolve(movie.id)
           })
         } else {
-          axios.post(process.env.VUE_APP_API_FALLBACK_ENDPOINT + 'movies/', movie).then(response => {
+          axios.post(apiRoot + 'movies/', movie).then(response => {
             context.commit('addMovie', response.data)
             resolve(response.data.id)
           })
@@ -115,7 +116,7 @@ export default new Vuex.Store({
 
     deleteMovie: (context, movie) => {
       return new Promise((resolve, reject) => {
-        return axios.delete(process.env.VUE_APP_API_FALLBACK_ENDPOINT + 'movies/' + movie.id).then(response => {
+        return axios.delete(apiRoot + 'movies/' + movie.id).then(response => {
           context.commit('removeMovie', movie)
           resolve()
         }).catch(reject)
