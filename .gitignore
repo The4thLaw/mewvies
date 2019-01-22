@@ -8,3 +8,4 @@ target
 *.trace.db
 node
 
+backend/.factorypath
