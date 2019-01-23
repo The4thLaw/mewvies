@@ -6,6 +6,8 @@ import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
 import javax.persistence.Table;
+import javax.validation.constraints.NotBlank;
+import javax.validation.constraints.Positive;
 
 import lombok.Data;
 
@@ -15,12 +17,51 @@ import lombok.Data;
 public class Movie {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
-	@Column(name = "id")
+	@Column
 	private Long id;
 
 	@Column(name = "local_title")
 	private String localTitle;
 
 	@Column(name = "original_title")
+	@NotBlank
 	private String originalTitle;
+
+	@Column
+	@Positive
+	private Integer duration;
+
+	@Column
+	@Positive
+	private Integer year;
+
+	@Column
+	private String medium;
+
+	@Column(name = "original_version")
+	private boolean originalVersion;
+
+	@Column
+	private boolean translated;
+
+	@Column
+	private boolean subtitled;
+
+	@Column
+	private boolean viewed;
+
+	@Column(name = "loaned_to")
+	private String loanedTo;
+
+	@Column(name = "loan_date")
+	private String loanDate;
+
+	@Column(name = "tmdb_id")
+	private Long tmdbID;
+
+	@Column(name = "tmdb_thumbnail")
+	private String tmdbThumbnail;
+
+	@Column(name = "tmdb_cover")
+	private String tmdbCover;
 }
