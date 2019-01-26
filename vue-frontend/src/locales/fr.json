@@ -5,6 +5,8 @@
   "field.movie.originalTitle": "Titre original",
   "field.movie.duration": "Durée",
   "field.movie.duration.edit": "Durée (minutes)",
+  "field.movie.duration.value.h": "{hours}h",
+  "field.movie.duration.value.m": "{minutes}m",
   "field.movie.duration.value.hm": "{hours}h{minutes}m",
   "field.movie.duration.filter.between": "entre",
   "field.movie.duration.filter.and": "et",

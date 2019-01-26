@@ -63,6 +63,8 @@
 </template>
 
 <script>
+import {minutesToHM} from '@/functions'
+
 export default {
     name: 'MovieDetails',
 
@@ -76,10 +78,7 @@ export default {
 
     computed: {
         humanDuration() {
-            const d = this.movie.duration;
-            const hours = Math.floor(d / 60);
-            const minutes = (d % 60);
-            return this.$t('field.movie.duration.value.hm', {hours: hours, minutes: minutes});
+            return minutesToHM(this.movie.duration, this);
         },
         versions() {
             const versions = [];
