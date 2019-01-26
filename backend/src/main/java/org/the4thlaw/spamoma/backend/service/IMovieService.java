@@ -14,6 +14,15 @@ public interface IMovieService {
 	Movie assertMovieExists(long id);
 
 	/**
+	 * Finds a movie based on its ID.
+	 * 
+	 * @param id The movie identifier.
+	 * @return The found movie.
+	 * @throws NoSuchMovieException if the movie isn't found.
+	 */
+	Movie findById(long id);
+
+	/**
 	 * Finds all movies.
 	 * 
 	 * @return the movies.

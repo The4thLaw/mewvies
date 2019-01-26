@@ -28,6 +28,11 @@ public class MovieService implements IMovieService {
 	}
 
 	@Override
+	public Movie findById(long id) {
+		return assertMovieExists(id);
+	}
+
+	@Override
 	public Iterable<Movie> findAll() {
 		// TODO: use sort_title
 		return repo.findAll(new Sort(Direction.ASC, "localTitle"));
