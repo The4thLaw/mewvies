@@ -18,14 +18,14 @@
             <div class="v-MovieEdit__field">
                 <label>{{ $t('field.movie.localTitle') }}</label>
                 <div class="v-MovieEdit__input">
-                    <input v-model="movie.localTitle">
+                    <input v-model="movie.localTitle" required>
                 </div>
             </div>
     
             <div class="v-MovieEdit__field">
                 <label>{{ $t('field.movie.originalTitle') }}</label>
                 <div class="v-MovieEdit__input">
-                    <input v-model="movie.originalTitle">
+                    <input v-model="movie.originalTitle" required>
                 </div>
             </div>
     
@@ -46,7 +46,7 @@
             <div class="v-MovieEdit__field">
                 <label>{{ $t('field.movie.medium') }}</label>
                 <div class="v-MovieEdit__input">
-                    <select v-model="movie.medium">
+                    <select v-model="movie.medium" required>
                         <option value="Blu-Ray">Blu-Ray</option>
                         <option value="DVD">DVD</option>
                         <option value="DVD Rip">DVD Rip</option>
