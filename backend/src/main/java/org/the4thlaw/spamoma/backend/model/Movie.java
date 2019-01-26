@@ -21,6 +21,7 @@ public class Movie {
 	private Long id;
 
 	@Column(name = "local_title")
+	@NotBlank
 	private String localTitle;
 
 	@Column(name = "original_title")
