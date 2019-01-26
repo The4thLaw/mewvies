@@ -42,7 +42,9 @@ public class HomeController {
 		vendorLegacyJsFilename = assertAndGetResource(vendorLegacyJs, "chunk-vendors-legacy.*.js");
 	}
 
-	@GetMapping("/")
+	@GetMapping({ "/", // Regular root
+			"/movies/**", // View / edit / add URLs (for deep linking to pages managed by Vue, else you get a 404)
+	})
 	public String index(Model model) {
 		model.addAttribute("appJsFilename", appJsFilename);
 		model.addAttribute("appCssFilename", appCssFilename);
