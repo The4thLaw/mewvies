@@ -76,7 +76,7 @@ export default new Vuex.Store({
   actions: {
     loadMovies: (context) => {
       // We could just make the axios calls. However, returning a Promise allows chaning calls,
-      // because we can resolve the promise only when the axios call is done
+      // because we can resolve the promise only when the context is committed
       return new Promise((resolve, reject) => {
         axios.get(apiRoot + 'movies').then(response => {
           context.commit('setMovies', { movies: response.data })
@@ -91,6 +91,7 @@ export default new Vuex.Store({
       }
 
       // Again, returning a Promise allows us to chain calls when the dispatch has been run
+      // TODO: here, we can probably return the dispatch promise directly
       return new Promise((resolve, reject) => {
         context.dispatch('loadMovies').then(() => {
           resolve()
