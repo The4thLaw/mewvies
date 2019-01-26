@@ -2,6 +2,7 @@ module.exports = {
   lintOnSave: false,
 
   devServer: {
+    // Route requests to unknown URLs to the Spring Boot backend
     proxy: 'http://localhost:16073/'
   },
 
