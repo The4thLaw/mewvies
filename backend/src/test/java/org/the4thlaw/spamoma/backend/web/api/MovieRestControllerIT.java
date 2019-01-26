@@ -58,8 +58,7 @@ public class MovieRestControllerIT {
 				.contentType(MediaType.APPLICATION_JSON))//
 				.andExpect(status().isNotFound());
 
-		mvc.perform(delete("/api/movies/42")//
-				.contentType(MediaType.APPLICATION_JSON))//
+		mvc.perform(delete("/api/movies/42"))//
 				.andExpect(status().isNotFound());
 
 		mvc.perform(put("/api/movies/42").contentType(MediaType.APPLICATION_JSON).content(//
@@ -105,8 +104,7 @@ public class MovieRestControllerIT {
 
 	@Test
 	public void deleteMovie() throws Exception {
-		mvc.perform(delete("/api/movies/2")//
-				.contentType(MediaType.APPLICATION_JSON))//
+		mvc.perform(delete("/api/movies/2"))//
 				.andExpect(status().isOk());
 
 		mvc.perform(get("/api/movies/2")//

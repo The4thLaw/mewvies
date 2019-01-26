@@ -43,7 +43,7 @@ public class MovieRestController {
 		return service.save(movie);
 	}
 
-	@DeleteMapping(value = "/{id}", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
+	@DeleteMapping(value = "/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
 	public void deleteMovie(@PathVariable("id") Long id) {
 		service.delete(id);
 	}
