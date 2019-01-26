@@ -16,14 +16,15 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.MediaType;
-import org.springframework.test.annotation.Rollback;
 import org.springframework.test.context.junit4.SpringRunner;
 import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.transaction.annotation.Transactional;
 import org.the4thlaw.spamoma.backend.SpamomaBackendApplication;
 
 @RunWith(SpringRunner.class)
 @SpringBootTest(classes = SpamomaBackendApplication.class)
 @AutoConfigureMockMvc
+@Transactional
 public class MovieRestControllerIT {
 	@Autowired
 	private MockMvc mvc;
@@ -67,7 +68,6 @@ public class MovieRestControllerIT {
 	}
 
 	@Test
-	@Rollback
 	public void saveNewMovie() throws Exception {
 		mvc.perform(post("/api/movies/").contentType(MediaType.APPLICATION_JSON).content(//
 				"{ \"tmdbid\": 38050,\n" + //
@@ -104,7 +104,6 @@ public class MovieRestControllerIT {
 	}
 
 	@Test
-	@Rollback
 	public void deleteMovie() throws Exception {
 		mvc.perform(delete("/api/movies/2")//
 				.contentType(MediaType.APPLICATION_JSON))//
