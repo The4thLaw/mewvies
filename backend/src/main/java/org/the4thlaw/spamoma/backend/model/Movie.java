@@ -11,6 +11,8 @@ import javax.validation.constraints.Positive;
 
 import lombok.Data;
 
+// Warning: When changing this class, always clean and recompile from scratch.
+// Lombok seems to mess with the Jackson serialization and the POST JSON bodies cannot be deserialized.
 @Data
 @Entity
 @Table(name = "MOVIES")
