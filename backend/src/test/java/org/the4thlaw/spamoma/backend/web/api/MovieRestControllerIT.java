@@ -52,6 +52,21 @@ public class MovieRestControllerIT {
 	}
 
 	@Test
+	public void notFoundHandlers() throws Exception {
+		mvc.perform(get("/api/movies/42")//
+				.contentType(MediaType.APPLICATION_JSON))//
+				.andExpect(status().isNotFound());
+
+		mvc.perform(delete("/api/movies/42")//
+				.contentType(MediaType.APPLICATION_JSON))//
+				.andExpect(status().isNotFound());
+
+		mvc.perform(put("/api/movies/42").contentType(MediaType.APPLICATION_JSON).content(//
+				"{ \"id\": 42, \"originalTitle\": \"Abc\", \"localTitle\": \"Abc\" }"))//
+				.andExpect(status().isNotFound());
+	}
+
+	@Test
 	@Rollback
 	public void saveNewMovie() throws Exception {
 		mvc.perform(post("/api/movies/").contentType(MediaType.APPLICATION_JSON).content(//
@@ -86,7 +101,6 @@ public class MovieRestControllerIT {
 				.andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_JSON))
 				.andExpect(jsonPath("$.id", is(2)))//
 				.andExpect(jsonPath("$.originalTitle", is("Pacific Rim 2")));
-
 	}
 
 	@Test
