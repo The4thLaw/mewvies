@@ -4,6 +4,7 @@ import static org.hamcrest.CoreMatchers.is;
 import static org.hamcrest.CoreMatchers.notNullValue;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
@@ -14,6 +15,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.MediaType;
+import org.springframework.test.annotation.Rollback;
 import org.springframework.test.context.junit4.SpringRunner;
 import org.springframework.test.web.servlet.MockMvc;
 import org.the4thlaw.spamoma.backend.SpamomaBackendApplication;
@@ -27,6 +29,7 @@ public class MovieRestControllerIT {
 
 	@Test
 	public void listMovies() throws Exception {
+		// TODO: check ordering
 		mvc.perform(get("/api/movies/")//
 				.contentType(MediaType.APPLICATION_JSON))
 
@@ -37,6 +40,7 @@ public class MovieRestControllerIT {
 	}
 
 	@Test
+	@Rollback
 	public void saveNewMovie() throws Exception {
 		mvc.perform(post("/api/movies/").contentType(MediaType.APPLICATION_JSON).content(//
 				"{ \"tmdbid\": 38050,\n" + //
@@ -58,6 +62,18 @@ public class MovieRestControllerIT {
 				.andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_JSON))//
 				.andExpect(jsonPath("$.localTitle", is("L'Agence")))//
 				.andExpect(jsonPath("$.id", notNullValue()));
+
+	}
+
+	@Test
+	public void updateMovie() throws Exception {
+		mvc.perform(put("/api/movies/2").contentType(MediaType.APPLICATION_JSON).content(//
+				"{ \"id\": 2, \"originalTitle\": \"Pacific Rim 2\", \"localTitle\": \"Pacific Rim 2\" }"))
+
+				.andExpect(status().isOk())//
+				.andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_JSON))
+				.andExpect(jsonPath("$.id", is(2)))//
+				.andExpect(jsonPath("$.originalTitle", is("Pacific Rim 2")));
 
 	}
 }
