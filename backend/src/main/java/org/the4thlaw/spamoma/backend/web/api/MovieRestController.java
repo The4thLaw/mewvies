@@ -33,7 +33,7 @@ public class MovieRestController {
 	}
 
 	@GetMapping(value = "/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
-	public Movie getMovie(@PathVariable("id") Long id, @RequestBody Movie movie) {
+	public Movie getMovie(@PathVariable("id") Long id) {
 		return service.findById(id);
 	}
 

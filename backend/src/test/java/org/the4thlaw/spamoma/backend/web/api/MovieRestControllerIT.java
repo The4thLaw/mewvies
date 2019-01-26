@@ -40,6 +40,17 @@ public class MovieRestControllerIT {
 	}
 
 	@Test
+	public void getMovie() throws Exception {
+		mvc.perform(get("/api/movies/1")//
+				.contentType(MediaType.APPLICATION_JSON))
+
+				.andExpect(status().isOk())//
+				.andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_JSON))
+				.andExpect(jsonPath("$.id", is(1)))//
+				.andExpect(jsonPath("$.originalTitle", is("Despicable Me")));
+	}
+
+	@Test
 	@Rollback
 	public void saveNewMovie() throws Exception {
 		mvc.perform(post("/api/movies/").contentType(MediaType.APPLICATION_JSON).content(//
