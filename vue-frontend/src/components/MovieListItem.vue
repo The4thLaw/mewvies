@@ -1,6 +1,8 @@
 <template>
     <li class="c-MovieListItem">
-        <span class="c-MovieListItem__title">{{movie.localTitle}}</span>
+        <router-link v-bind:to="`/movies/${movie.id}/view`">
+            <span class="c-MovieListItem__title">{{movie.localTitle}}</span>
+        </router-link>
         <span class="c-MovieListItem__details" v-if="movie.year || movie.duration > 0">
             ({{movie.year}}<template v-if="movie.year && movie.duration">, </template><template v-if="movie.duration">{{humanDuration}}</template>)
         </span>
