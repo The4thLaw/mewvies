@@ -2,6 +2,7 @@ package org.the4thlaw.spamoma.backend.web.api;
 
 import static org.hamcrest.CoreMatchers.is;
 import static org.hamcrest.CoreMatchers.notNullValue;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
@@ -86,5 +87,17 @@ public class MovieRestControllerIT {
 				.andExpect(jsonPath("$.id", is(2)))//
 				.andExpect(jsonPath("$.originalTitle", is("Pacific Rim 2")));
 
+	}
+
+	@Test
+	@Rollback
+	public void deleteMovie() throws Exception {
+		mvc.perform(delete("/api/movies/2")//
+				.contentType(MediaType.APPLICATION_JSON))//
+				.andExpect(status().isOk());
+
+		mvc.perform(get("/api/movies/2")//
+				.contentType(MediaType.APPLICATION_JSON))//
+				.andExpect(status().isNotFound());
 	}
 }
