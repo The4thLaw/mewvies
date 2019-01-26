@@ -75,13 +75,10 @@ export default new Vuex.Store({
 
   actions: {
     loadMovies: (context) => {
-      // We could just make the axios calls. However, returning a Promise allows chaning calls,
+      // Returning the Promise after our 'then' clause allows chaining calls,
       // because we can resolve the promise only when the context is committed
-      return new Promise((resolve, reject) => {
-        axios.get(apiRoot + 'movies').then(response => {
-          context.commit('setMovies', { movies: response.data })
-          resolve()
-        })
+      return axios.get(apiRoot + 'movies').then(response => {
+        context.commit('setMovies', { movies: response.data })
       })
     },
 
@@ -90,37 +87,36 @@ export default new Vuex.Store({
         return
       }
 
-      // Again, returning a Promise allows us to chain calls when the dispatch has been run
-      // TODO: here, we can probably return the dispatch promise directly
-      return new Promise((resolve, reject) => {
-        context.dispatch('loadMovies').then(() => {
-          resolve()
-        })
-      })
+      // Again, returning the Promise from the dispatch allows us to chain calls
+      // when the dispatch has been run.
+      // Note that this works because the loadMovies action returns a Promise. See
+      // https://vuex.vuejs.org/guide/actions.html
+      return context.dispatch('loadMovies')
     },
 
     saveMovie: (context, movie) => {
+      // Here we don't directly return the Promise from the 'then' clause because we
+      // want to resolve it with a specific parameter: the ID of the saved movie
       return new Promise((resolve, reject) => {
         if (movie.id) {
           return axios.put(apiRoot + 'movies/' + movie.id, movie).then(response => {
             context.commit('addMovie', response.data)
             resolve(movie.id)
-          })
+          }).catch(reject)
         } else {
           axios.post(apiRoot + 'movies/', movie).then(response => {
             context.commit('addMovie', response.data)
             resolve(response.data.id)
-          })
+          }).catch(reject)
         }
       })
     },
 
     deleteMovie: (context, movie) => {
-      return new Promise((resolve, reject) => {
-        return axios.delete(apiRoot + 'movies/' + movie.id).then(response => {
-          context.commit('removeMovie', movie)
-          resolve()
-        }).catch(reject)
+      // Once again, we return the promise from after our then clause to allow chaining only
+      // when the context is committed
+      return axios.delete(apiRoot + 'movies/' + movie.id).then(response => {
+        context.commit('removeMovie', movie)
       })
     }
   }
