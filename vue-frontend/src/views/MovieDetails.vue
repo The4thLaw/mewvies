@@ -17,12 +17,12 @@
             <div class="v-MovieDetails__value">{{movie.originalTitle}}</div>
         </div>
 
-        <div class="v-MovieDetails__field">
+        <div class="v-MovieDetails__field" v-if="movie.duration">
             <label>{{ $t('field.movie.duration') }}</label>
             <div class="v-MovieDetails__value">{{humanDuration}}</div>
         </div>
 
-        <div class="v-MovieDetails__field">
+        <div class="v-MovieDetails__field" v-if="movie.year">
             <label>{{ $t('field.movie.year') }}</label>
             <div class="v-MovieDetails__value">{{movie.year}}</div>
         </div>
@@ -32,7 +32,7 @@
             <div class="v-MovieDetails__value">{{movie.medium}}</div>
         </div>
 
-        <div class="v-MovieDetails__field">
+        <div class="v-MovieDetails__field" v-if="versions">
             <label>{{ $t('field.movie.versions') }}</label>
             <div class="v-MovieDetails__value">{{versions}}</div>
         </div>
