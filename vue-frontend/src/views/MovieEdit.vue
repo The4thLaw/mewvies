@@ -171,8 +171,8 @@ export default {
                 this.movie.year = m.release_date.substr(0, 4);
                 // TODO: we should get images and list them using https://developers.themoviedb.org/3/movies/get-movie-images
                 // The user would choose the one he wants
-                this.movie.cover = 'https://image.tmdb.org/t/p/original' + m.poster_path
-                this.movie.thumbnail = 'https://image.tmdb.org/t/p/w154' + m.poster_path
+                this.movie.coverUrl = 'https://image.tmdb.org/t/p/original' + m.poster_path;
+                this.movie.backdropUrl = 'https://image.tmdb.org/t/p/original' + m.backdrop_path;
 
                 // Reset the search
                 document.getElementById('searchInput').value = '';

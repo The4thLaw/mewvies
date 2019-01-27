@@ -58,13 +58,19 @@ public class Movie {
 
 	@Column(name = "loan_date")
 	private String loanDate;
+	
+	@Column(name = "cover_url")
+	private String coverUrl;
+	
+	@Column(name = "cover_color")
+	private String coverColor;
+
+	@Column(name = "backdrop_url")
+	private String backdropUrl;
+	
+	@Column(name = "backdrop_color")
+	private String backdropColor;
 
 	@Column(name = "tmdb_id")
 	private Long tmdbID;
-
-	@Column(name = "tmdb_thumbnail")
-	private String tmdbThumbnail;
-
-	@Column(name = "tmdb_cover")
-	private String tmdbCover;
 }
