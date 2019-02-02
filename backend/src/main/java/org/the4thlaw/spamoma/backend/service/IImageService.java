@@ -10,7 +10,7 @@ public interface IImageService {
 
 	void onLoadMovie(Movie movie);
 
-	void onLoadMovies(Collection<Movie> movie);
+	void onLoadMovies(Collection<Movie> movies);
 
 	Resource getCover(long movieId);
 

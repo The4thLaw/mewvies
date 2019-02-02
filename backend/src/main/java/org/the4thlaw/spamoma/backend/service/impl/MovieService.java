@@ -10,11 +10,15 @@ import org.springframework.transaction.annotation.Transactional;
 import org.the4thlaw.spamoma.backend.exception.NoSuchMovieException;
 import org.the4thlaw.spamoma.backend.model.Movie;
 import org.the4thlaw.spamoma.backend.repo.IMovieRepo;
+import org.the4thlaw.spamoma.backend.service.IImageService;
 import org.the4thlaw.spamoma.backend.service.IMovieService;
 
 @Service
 @Transactional(readOnly = true)
 public class MovieService implements IMovieService {
+	@Autowired
+	private IImageService imageService;
+
 	@Autowired
 	private IMovieRepo repo;
 
@@ -41,8 +45,18 @@ public class MovieService implements IMovieService {
 	@Override
 	@Transactional(readOnly = false, rollbackFor = Exception.class)
 	public Movie save(Movie m) {
-		// TODO: manage the images
-		return repo.save(m);
+		boolean isNew = m.getId() == null;
+		if (!isNew) {
+			// We already have an ID so we can save the cover
+			imageService.onSaveMovie(m);
+		}
+		Movie saved = repo.save(m);
+		if (isNew) {
+			imageService.onSaveMovie(saved);
+			// Unfortunately, we must save again
+			saved = repo.save(saved);
+		}
+		return saved;
 	}
 
 	@Override
