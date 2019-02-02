@@ -11,16 +11,19 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardOpenOption;
 import java.util.Collection;
+import java.util.Optional;
 
 import javax.annotation.PostConstruct;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.core.io.FileSystemResource;
 import org.springframework.core.io.Resource;
 import org.springframework.http.MediaType;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.the4thlaw.spamoma.backend.exception.NoSuchImageException;
 import org.the4thlaw.spamoma.backend.model.Movie;
 import org.the4thlaw.spamoma.backend.service.IImageService;
 
@@ -78,7 +81,7 @@ public class ImageService implements IImageService {
 			ReadableByteChannel srcChannel = Channels.newChannel(url.openStream());
 
 			String contentType = URLConnection.guessContentTypeFromName(urlStr);
-			LOGGER.info("Content type for '{}' is '{}'", urlStr, contentType);
+			LOGGER.debug("Content type for '{}' is '{}'", urlStr, contentType);
 			String extension = ".dat";
 			switch (contentType) {
 				case MediaType.IMAGE_JPEG_VALUE:
@@ -88,6 +91,7 @@ public class ImageService implements IImageService {
 					extension = ".png";
 					break;
 				default:
+					LOGGER.warn("Unknown content type: {}", contentType);
 					extension = ".dat";
 			}
 			String fileName = movie.getId().toString() + extension;
@@ -116,15 +120,28 @@ public class ImageService implements IImageService {
 	}
 
 	@Override
-	public Resource getCover(long movieId) {
-		// TODO Auto-generated method stub
-		return null;
+	public Resource getCover(String name, Optional<Integer> width) {
+		return getImage(coverPath, name, width);
 	}
 
 	@Override
-	public Resource getBackdrop(long movieId) {
-		// TODO Auto-generated method stub
-		return null;
+	public Resource getBackdrop(String name, Optional<Integer> width) {
+		return getImage(backdropPath, name, width);
+	}
+
+	private static Resource getImage(Path directory, String name, Optional<Integer> width) {
+		Path imagePath = directory.resolve(name);
+		if (!Files.isReadable(imagePath)) {
+			LOGGER.info("No image found at {}", imagePath);
+			throw new NoSuchImageException(name);
+		}
+
+		if (width.isPresent()) {
+			// TODO: resize and return
+			return null;
+		} else {
+			return new FileSystemResource(imagePath);
+		}
 	}
 
 }
