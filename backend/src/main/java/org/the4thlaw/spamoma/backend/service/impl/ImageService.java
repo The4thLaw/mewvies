@@ -137,7 +137,31 @@ public class ImageService implements IImageService {
 		}
 
 		if (width.isPresent()) {
+			String resizedFilename = name.replaceAll("^(.+)(\\.[a-z]+)$", "$1@" + width.get() + "$2");
+			Path resizedPath = directory.resolve(resizedFilename);
+			LOGGER.debug("Looking for {}", resizedPath);
+			if (Files.isReadable(resizedPath)) {
+				return new FileSystemResource(imagePath);
+			}
 			// TODO: resize and return
+			/*
+			 * File image = getImageFile(getByIdForEdition(id));
+			long time = System.currentTimeMillis();
+			BufferedImage buffImage;
+			try {
+			buffImage = ImageIO.read(image);
+			} catch (IOException e) {
+			throw new DemyoException(DemyoErrorCode.SYS_IO_ERROR, e);
+			}
+			
+			// If the image has one dimension too small, constrain it to that
+			int desiredMaxWidth = thumbnailWidth > buffImage.getWidth() ? buffImage.getWidth() : thumbnailWidth;
+			int desiredMaxHeight = thumbnailHeight > buffImage.getHeight() ? buffImage.getHeight() : thumbnailHeight;
+			
+			// Resize
+			BufferedImage buffThumb = Scalr.resize(buffImage, Method.AUTOMATIC, Mode.AUTOMATIC, desiredMaxWidth,
+			desiredMaxHeight, Scalr.OP_ANTIALIAS);
+			 */
 			return null;
 		} else {
 			return new FileSystemResource(imagePath);
