@@ -1,5 +1,6 @@
 package org.the4thlaw.spamoma.backend.service.impl;
 
+import java.awt.image.BufferedImage;
 import java.io.IOException;
 import java.net.MalformedURLException;
 import java.net.URL;
@@ -14,7 +15,11 @@ import java.util.Collection;
 import java.util.Optional;
 
 import javax.annotation.PostConstruct;
+import javax.imageio.ImageIO;
 
+import org.imgscalr.Scalr;
+import org.imgscalr.Scalr.Method;
+import org.imgscalr.Scalr.Mode;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
@@ -26,6 +31,8 @@ import org.springframework.transaction.annotation.Transactional;
 import org.the4thlaw.spamoma.backend.exception.NoSuchImageException;
 import org.the4thlaw.spamoma.backend.model.Movie;
 import org.the4thlaw.spamoma.backend.service.IImageService;
+
+// TODO: delete all covers, backdrops on Movie delete
 
 @Service
 @Transactional(readOnly = true)
@@ -137,32 +144,47 @@ public class ImageService implements IImageService {
 		}
 
 		if (width.isPresent()) {
+			int desiredWidth = width.get();
+
 			String resizedFilename = name.replaceAll("^(.+)(\\.[a-z]+)$", "$1@" + width.get() + "$2");
 			Path resizedPath = directory.resolve(resizedFilename);
 			LOGGER.debug("Looking for {}", resizedPath);
 			if (Files.isReadable(resizedPath)) {
-				return new FileSystemResource(imagePath);
+				return new FileSystemResource(resizedPath);
 			}
-			// TODO: resize and return
-			/*
-			 * File image = getImageFile(getByIdForEdition(id));
-			long time = System.currentTimeMillis();
+
 			BufferedImage buffImage;
 			try {
-			buffImage = ImageIO.read(image);
+				buffImage = ImageIO.read(imagePath.toFile());
 			} catch (IOException e) {
-			throw new DemyoException(DemyoErrorCode.SYS_IO_ERROR, e);
+				throw new RuntimeException("Failed to load " + imagePath, e);
 			}
-			
-			// If the image has one dimension too small, constrain it to that
-			int desiredMaxWidth = thumbnailWidth > buffImage.getWidth() ? buffImage.getWidth() : thumbnailWidth;
-			int desiredMaxHeight = thumbnailHeight > buffImage.getHeight() ? buffImage.getHeight() : thumbnailHeight;
-			
-			// Resize
-			BufferedImage buffThumb = Scalr.resize(buffImage, Method.AUTOMATIC, Mode.AUTOMATIC, desiredMaxWidth,
-			desiredMaxHeight, Scalr.OP_ANTIALIAS);
-			 */
-			return null;
+
+			int originalWidth = buffImage.getWidth();
+			if (desiredWidth >= originalWidth) {
+				// Return the original image, we don't have anything larger
+				return new FileSystemResource(imagePath);
+			}
+
+			BufferedImage buffThumb = Scalr.resize(buffImage, Method.ULTRA_QUALITY, Mode.FIT_TO_WIDTH, desiredWidth, 0,
+					Scalr.OP_ANTIALIAS);
+
+			try {
+				String extension = name.substring(name.lastIndexOf('.') + 1);
+				ImageIO.write(buffThumb, extension, resizedPath.toFile());
+				return new FileSystemResource(resizedPath);
+			} catch (IOException e) {
+				// Ensure we don't store invalid contents
+				try {
+					Files.delete(resizedPath);
+				} catch (IOException e1) {
+					// Do nothing
+				}
+				throw new RuntimeException("Failed to save " + resizedPath, e);
+			} finally {
+				buffImage.flush();
+				buffThumb.flush();
+			}
 		} else {
 			return new FileSystemResource(imagePath);
 		}
