@@ -1,31 +1,62 @@
 <template>
   <div id="app">
-    <div id="nav">
+    <nav id="nav">
       <!-- TODO: for the index pages, use child router links to that we preserve the search criteria between the two indexes -->
-      <router-link to="/">{{ $t('nav.top.images') }}</router-link> |
-      <router-link to="/text">{{ $t('nav.top.text') }}</router-link> |
-      <router-link to="/movies/new">{{ $t('nav.top.add') }}</router-link>
-    </div>
-    <router-view/>
+      <router-link to="/" :title="$t('nav.top.images')">I</router-link>
+      <router-link to="/text" :title="$t('nav.top.text')">T</router-link>
+      <router-link to="/movies/new" :title="$t('nav.top.add')">+</router-link>
+    </nav>
+    <main id="main">
+      <router-view/>
+    </main>
   </div>
 </template>
 
 <style lang="less">
+html, body {
+  padding: 0;
+  margin: 0;
+}
+
 #app {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol"; 
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-align: center;
   color: #2c3e50;
+  display: flex;
+  height: 100vh;
 }
+
 #nav {
-  padding: 30px;
+  padding: 0.25em;
+  background: var(--backdrop-color, #ddd);
+  transition: background-color 1s ease;
+  display: flex;
+  flex-direction: column;
+  box-shadow: rgba(0, 0, 0, 0.5) 0 0 1em;
   a {
+    display: block;
+    padding: 0.5em;
     font-weight: bold;
-    color: #2c3e50;
-    &.router-link-exact-active {
-      color: #42b983;
-    }
+    text-decoration: none;
+
+    /* From https://css-tricks.com/methods-contrasting-text-backgrounds/ */
+    filter: invert(1) grayscale(1) contrast(100);
+    background: inherit;
+    background-clip: text;
+    color: transparent;
+
+    /*&.router-link-exact-active {
+      
+    }*/
   }
+}
+
+#main {
+  padding: 1em;
+  padding-left: 2em;
+  overflow: auto;
+  flex: 1;
 }
 </style>

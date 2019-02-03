@@ -1,13 +1,17 @@
 <template>
     <router-link v-bind:to="`/movies/${movie.id}/view`">
         <div class="c-MovieCard">
-          <div class="c-MovieCard__image" v-bind:style="'background-image: url(\'' + movie.coverUrl + '\')'"></div>
-          <legend>{{movie.localTitle}}</legend>
+          <img :src="movie.coverUrl + '?w=160'" :alt="coverAlt">
+          <legend
+            :style="'background: linear-gradient(to bottom, ' + coverColorTransparent + ' 0%, ' + coverColorOpaque + ' 20px ,' + coverColorOpaque + ' 40px);'"
+          >{{movie.localTitle}}</legend>
         </div>
     </router-link>
 </template>
 
 <script>
+import hexToRgba from 'hex-to-rgba';
+
 export default {
   name: 'MovieCard',
   props: {
@@ -17,15 +21,21 @@ export default {
     }
   },
   computed: {
+    coverColorOpaque() {
+      return hexToRgba(this.movie.coverColor, '1');
+    },
+    coverColorTransparent() {
+      return hexToRgba(this.movie.coverColor, '0');
+    },
     coverAlt() {
-      return this.movie.localTitle + ' - Couverture2';
+      return this.movie.localTitle;
     }
   }
 }
 </script>
 
 <style lang="less">
-@c-MovieCard_width: 110px;
+@c-MovieCard_width: 160px;
 
 .c-MovieCard {
   flex: 1;
@@ -41,13 +51,17 @@ export default {
   legend {
     color: white;
     width: @c-MovieCard_width;
+    /* TODO: figure out why a negative image doesn't work */
     position: absolute;
     bottom: 20px;
     padding: 20px 4px 4px 4px;
     box-sizing: border-box;
-    font-size: 80%;
-    /* TODO: use color-thief for the gradient */
-    background: linear-gradient(to bottom, rgba(90,90,90,0) 0%,rgba(90,90,90,255) 30px);
+    font-size: 90%;
+    text-shadow:
+      -1px -1px 0 #444,  
+      1px -1px 0 #444,
+      -1px 1px 0 #444,
+      1px 1px 0 #444;
   }
 }
 </style>

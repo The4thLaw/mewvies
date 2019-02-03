@@ -101,7 +101,12 @@ export default {
 
     data() {
         return {
-            movie: {},
+            movie: {
+                medium: 'Blu-Ray',
+                originalVersion: true,
+                translated: true,
+                subtitled: true
+            },
             tmdbSearchResults: null
         }
     },
