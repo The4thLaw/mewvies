@@ -28,6 +28,15 @@ html, body {
   height: 100vh;
 }
 
+a {
+  text-decoration: none;
+  text-decoration-skip: ink;
+  color: #393;
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
 #nav {
   padding: 0.25em;
   background: var(--backdrop-color, #ddd);
@@ -35,6 +44,7 @@ html, body {
   display: flex;
   flex-direction: column;
   box-shadow: rgba(0, 0, 0, 0.5) 0 0 1em;
+  font-size: 200%;
   a {
     display: block;
     padding: 0.5em;

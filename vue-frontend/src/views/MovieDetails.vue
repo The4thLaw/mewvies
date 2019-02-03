@@ -1,59 +1,65 @@
 <template>
-    <div class="v-MovieDetails">
-        <figure>
-            <a :href="movie.coverUrl">
-                <img v-bind:src="movie.coverUrl + '?w=300'"/>
-            </a>
-        </figure>
+    <div>
+        <div class="v-MovieDetails">
+            <figure>
+                <a :href="movie.coverUrl">
+                    <img v-bind:src="movie.coverUrl + '?w=300'"/>
+                </a>
+            </figure>
 
-        <div id="v-MovieDetails__backdrop"
-            :style="'background-image: url(' + movie.backdropUrl + ')'">
+            <div id="v-MovieDetails__backdrop"
+                :style="'background-image: url(' + movie.backdropUrl + ')'">
+            </div>
+
+            <section>
+                <h1 class="v-MovieDetails__title">{{movie.localTitle}}</h1>
+                <h2 class="v-MovieDetails__details" v-if="movie.year || movie.duration > 0">
+                    ({{movie.year}}<template v-if="movie.year && movie.duration">, </template><template v-if="movie.duration">{{humanDuration}}</template>)
+                </h2>
+
+                <div class="v-MovieDetails__field">
+                    <label>{{ $t('field.movie.originalTitle') }}</label>
+                    <div class="v-MovieDetails__value">{{movie.originalTitle}}</div>
+                </div>
+        
+                <div class="v-MovieDetails__field">
+                    <label>{{ $t('field.movie.medium') }}</label>
+                    <div class="v-MovieDetails__value">{{movie.medium}}</div>
+                </div>
+        
+                <div class="v-MovieDetails__field" v-if="versions">
+                    <label>{{ $t('field.movie.versions') }}</label>
+                    <div class="v-MovieDetails__value">{{versions}}</div>
+                </div>
+        
+                <div class="v-MovieDetails__field">
+                    <label>{{ $t('field.movie.viewed') }}</label>
+                    <div class="v-MovieDetails__value">
+                        <span v-if="movie.viewed">{{ $t('field.movie.viewed.value.true') }}</span>
+                        <span v-if="!movie.viewed">{{ $t('field.movie.viewed.value.false') }}</span>
+                    </div>
+                </div>
+        
+                <div class="v-MovieDetails__field" v-if="movie.loanedTo && movie.loanDate">
+                    <label>{{ $t('field.movie.loan') }}</label>
+                    <div class="v-MovieDetails__value">
+                        {{ $t('field.movie.loan.value', { loanedTo: movie.loanedTo, loanDate: movie.loanDate })}}
+                    </div>
+                </div>
+            </section>
         </div>
-
-        <section>
-            <h1 class="v-MovieDetails__title">{{movie.localTitle}}</h1>
-            <h2 class="v-MovieDetails__details" v-if="movie.year || movie.duration > 0">
-                ({{movie.year}}<template v-if="movie.year && movie.duration">, </template><template v-if="movie.duration">{{humanDuration}}</template>)
-            </h2>
-
-            <div class="v-MovieDetails__field">
-                <label>{{ $t('field.movie.originalTitle') }}</label>
-                <div class="v-MovieDetails__value">{{movie.originalTitle}}</div>
+        <div class="v-MovieDetails__navigation">
+            <div class="v-MovieDetails__previousLink">
+                <router-link v-if="hasPrevious" :to="`/movies/${movie.id - 1}/view`" :title="$t('button.nav.previous')">⏪</router-link>
             </div>
-    
-            <div class="v-MovieDetails__field">
-                <label>{{ $t('field.movie.medium') }}</label>
-                <div class="v-MovieDetails__value">{{movie.medium}}</div>
+            <div>
+                <router-link v-bind:to="`/movies/${movie.id}/edit`" :title="$t('button.movie.edit')">📝</router-link>
+                <span class="v-MovieDetails__deleteLink" @click="deleteMovie" :title="$t('button.movie.delete')">❌</span>
             </div>
-    
-            <div class="v-MovieDetails__field" v-if="versions">
-                <label>{{ $t('field.movie.versions') }}</label>
-                <div class="v-MovieDetails__value">{{versions}}</div>
+            <div class="v-MovieDetails__nextLink">
+                <router-link v-if="hasNext" :to="`/movies/${movie.id + 1}/view`" :title="$t('button.nav.next')">⏩</router-link>
             </div>
-    
-            <div class="v-MovieDetails__field">
-                <label>{{ $t('field.movie.viewed') }}</label>
-                <div class="v-MovieDetails__value">
-                    <span v-if="movie.viewed">{{ $t('field.movie.viewed.value.true') }}</span>
-                    <span v-if="!movie.viewed">{{ $t('field.movie.viewed.value.false') }}</span>
-                </div>
-            </div>
-    
-            <div class="v-MovieDetails__field" v-if="movie.loanedTo && movie.loanDate">
-                <label>{{ $t('field.movie.loan') }}</label>
-                <div class="v-MovieDetails__value">
-                    {{ $t('field.movie.loan.value', { loanedTo: movie.loanedTo, loanDate: movie.loanDate })}}
-                </div>
-            </div>
-    
-            <router-link v-bind:to="`/movies/${movie.id}/edit`">{{ $t("button.movie.edit") }}</router-link> - 
-            <span class="v-MovieDetails__deleteLink" @click="deleteMovie">{{ $t("button.movie.delete") }}</span>
-    
-            <div class="v-MovieDetails__links">
-                <router-link class="v-MoviesDetails__prevLink" v-if="hasPrevious" v-bind:to="`/movies/${movie.id - 1}/view`">{{ $t("button.nav.previous") }}</router-link>
-                <router-link class="v-MoviesDetails__nextLink" v-if="hasNext" v-bind:to="`/movies/${movie.id + 1}/view`">{{ $t("button.nav.next") }}</router-link>
-            </div>
-        </section>
+        </div>
     </div>
 </template>
 
@@ -191,18 +197,27 @@ export default {
     }
 
     &__deleteLink {
-        text-decoration: underline;
         cursor: pointer;
     }
 
-    &__links {
+    &__navigation {
+        margin-top: 1em;
         display: flex;
+        font-size: 200%;
+        
+        a:hover {
+            text-decoration: none;
+        }
 
         > * {
             flex: 1;
         }
 
-        .v-MoviesDetails__nextLink {
+        .v-MovieDetails__previousLink {
+            text-align: left;
+        }
+
+        .v-MovieDetails__nextLink {
             text-align: right;
         }
     }
