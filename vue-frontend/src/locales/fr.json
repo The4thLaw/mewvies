@@ -19,6 +19,7 @@
   "field.movie.versions.value.subtitled": "Sous-titré",
   "field.movie.versions.value.subtitled.alt": "VOST",
   "field.movie.viewed": "Vu",
+  "field.movie.viewed.negate": "Non vu",
   "field.movie.viewed.value.true": "Oui",
   "field.movie.viewed.value.false": "Non",
   "field.movie.loan": "Prêt",

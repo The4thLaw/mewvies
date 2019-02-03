@@ -9,10 +9,6 @@
                 <input type="text" v-model="filters.title">
             </div>
             <div class="c-MovieIndex__filter">
-                {{ $t('field.movie.year') }}:
-                <input type="number" v-model="filters.year">
-            </div>
-            <div class="c-MovieIndex__filter">
                 {{ $t('field.movie.duration') }}: {{ $t('field.movie.duration.filter.between') }}
                 <input type="number" v-model="filters.minDuration">
                 {{ $t('field.movie.duration.filter.and') }}
@@ -23,6 +19,10 @@
                 <label for="filters-subs">
                     <input type="checkbox" id="filter-subs-any" v-model="filters.subtitled">
                     {{ $t('field.movie.versions.value.subtitled') }}
+                </label>
+                <label for="filters-subs">
+                    <input type="checkbox" id="filter-viewed" v-model="filters.viewed">
+                    {{ $t('field.movie.viewed.negate') }}
                 </label>
             </div>
             <!-- TODO: Add filters for type, remove for year -->
@@ -84,10 +84,10 @@ export default {
                     if (this.filters.maxDuration && this.filters.maxDuration < movie.duration) {
                         return false; 
                     }
-                    if (this.filters.year && this.filters.year != movie.year) {
+                    if (this.filters.subtitled && !movie.subtitled) {
                         return false;
                     }
-                    if (this.filters.subtitled && !movie.subtitled) {
+                    if (this.filters.viewed && movie.viewed) {
                         return false;
                     }
                     return true;
@@ -107,10 +107,10 @@ export default {
 
             filters: {
                 title: '',
-                year: '',
                 minDuration: '',
                 maxDuration: '',
-                subtitled: false
+                subtitled: false,
+                viewed: false
             }
         }
     }
