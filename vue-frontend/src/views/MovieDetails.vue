@@ -102,13 +102,6 @@ export default {
         '$route': 'fetchData'
     },
 
-    beforeRouteUpdate (to, from, next) {
-        // Clear the backdrop color
-        document.querySelector('#v-MovieDetails__backdrop').style.setProperty('opacity', '0');
-        // Wait for animation to end
-        window.setTimeout(next, 500);
-    },
-
     beforeRouteLeave (to, from, next) {
         // Clear the backdrop color
         document.querySelector('#app').style.removeProperty('--backdrop-color');
@@ -127,9 +120,6 @@ export default {
 
                 // Set backdrop color
                 document.querySelector('#app').style.setProperty('--backdrop-color', this.movie.backdropColor);
-                window.setTimeout(function() {
-                    document.querySelector('#v-MovieDetails__backdrop').style.setProperty('opacity', '.3');
-                }, 500);
             });
         },
 
@@ -159,8 +149,7 @@ export default {
     right: -5px;
     background-size: cover;
     filter: blur(8px);
-    opacity: 0;
-    transition: opacity 0.5s linear;
+    opacity: 0.3;
 }
 
 .v-MovieDetails {
