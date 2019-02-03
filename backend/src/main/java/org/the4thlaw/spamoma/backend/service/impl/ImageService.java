@@ -28,9 +28,12 @@ import org.springframework.core.io.Resource;
 import org.springframework.http.MediaType;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.the4thlaw.spamoma.backend.exception.ImageProcessingException;
 import org.the4thlaw.spamoma.backend.exception.NoSuchImageException;
 import org.the4thlaw.spamoma.backend.model.Movie;
 import org.the4thlaw.spamoma.backend.service.IImageService;
+
+import de.androidpit.colorthief.ColorThief;
 
 // TODO: delete all covers, backdrops on Movie delete
 
@@ -38,6 +41,9 @@ import org.the4thlaw.spamoma.backend.service.IImageService;
 @Transactional(readOnly = true)
 public class ImageService implements IImageService {
 	private static final Logger LOGGER = LoggerFactory.getLogger(ImageService.class);
+
+	private static final int CT_QUALITY = 1;
+	private static final int CT_NUM_COLORS = 5;
 
 	@Value("${spamoma.images.path}")
 	private Path imagesRootPath;
@@ -63,10 +69,12 @@ public class ImageService implements IImageService {
 			downloadedCover = downloadImage(movie, movie.getCoverUrl(), coverPath);
 			if (downloadedCover != null) {
 				movie.setCoverUrl("/images/covers/" + downloadedCover.getFileName());
+				movie.setCoverColor(getDominantColor(downloadedCover));
 			}
-		} catch (IOException e) {
-			LOGGER.warn("Failed to download the cover at {}", movie.getCoverUrl(), e);
+		} catch (IOException | ImageProcessingException e) {
+			LOGGER.warn("Failed to download and process the cover at {}", movie.getCoverUrl(), e);
 			movie.setCoverUrl(null);
+			movie.setCoverColor(null);
 		}
 
 		try {
@@ -74,14 +82,76 @@ public class ImageService implements IImageService {
 			downloadedBackdrop = downloadImage(movie, movie.getBackdropUrl(), backdropPath);
 			if (downloadedBackdrop != null) {
 				movie.setBackdropUrl("/images/backdrops/" + downloadedBackdrop.getFileName());
+				movie.setBackdropColor(getDominantColor(downloadedBackdrop));
 			}
-		} catch (IOException e) {
-			LOGGER.warn("Failed to download the backdrop at {}", movie.getCoverUrl(), e);
-			movie.setCoverUrl(null);
+		} catch (IOException | ImageProcessingException e) {
+			LOGGER.warn("Failed to download and process the backdrop at {}", movie.getCoverUrl(), e);
+			movie.setBackdropUrl(null);
+			movie.setBackdropColor(null);
+		}
+
+	}
+
+	/**
+	 * Attempts to find a dominant color that's not too grayish.
+	 */
+	private static String getDominantColor(Path imagePath) {
+		BufferedImage img = null;
+		try {
+			img = loadImage(imagePath);
+
+			int[][] palette = ColorThief.getPalette(img, CT_NUM_COLORS, CT_QUALITY, false);
+
+			int[] dominant = getDominantFromPalette(palette, 40);
+			if (dominant == null) {
+				// Be a bit more gentle
+				dominant = getDominantFromPalette(palette, 10);
+			}
+			if (dominant == null) {
+				// Too bad, take the first one.
+				dominant = palette[0];
+			}
+
+			String dominantColorHex = createRGBHexString(dominant);
+			LOGGER.info("Dominant color for {} is {}", imagePath, dominantColorHex);
+
+			return dominantColorHex;
+		} finally {
+			if (img != null) {
+				img.flush();
+			}
 		}
 	}
 
-	private Path downloadImage(Movie movie, String urlStr, Path targetDirectory)
+	private static int[] getDominantFromPalette(int[][] palette, int tolerance) {
+		for (int[] color : palette) {
+			int min = Math.min(color[0], Math.min(color[1], color[2]));
+			int max = Math.max(color[0], Math.max(color[1], color[2]));
+			LOGGER.debug("Palette color: {}", createRGBHexString(color));
+			LOGGER.trace("min = {}, max = {}", min, max);
+			if (max - min > tolerance) {
+				LOGGER.debug("Optimal color with tolerance {} is {}", tolerance, createRGBHexString(color));
+				return color;
+			}
+		}
+		LOGGER.debug("No optimal color with tolerance {}", tolerance);
+		return null;
+	}
+
+	// Also taken from ColorThief
+	private static String createRGBHexString(int[] rgb) {
+		String rgbHex = Integer.toHexString(rgb[0] << 16 | rgb[1] << 8 | rgb[2]);
+
+		// Left-pad with 0s
+		int length = rgbHex.length();
+		if (length < 6) {
+			rgbHex = "00000".substring(0, 6 - length) + rgbHex;
+		}
+
+		return "#" + rgbHex;
+	}
+
+	private static Path downloadImage(Movie movie, String urlStr, Path targetDirectory)
 			throws MalformedURLException, IOException {
 		if (urlStr.matches("^https?://.*$")) {
 			URL url = new URL(urlStr);
@@ -136,6 +206,7 @@ public class ImageService implements IImageService {
 		return getImage(backdropPath, name, width);
 	}
 
+	// TODO: add logs
 	private static Resource getImage(Path directory, String name, Optional<Integer> width) {
 		Path imagePath = directory.resolve(name);
 		if (!Files.isReadable(imagePath)) {
@@ -153,12 +224,7 @@ public class ImageService implements IImageService {
 				return new FileSystemResource(resizedPath);
 			}
 
-			BufferedImage buffImage;
-			try {
-				buffImage = ImageIO.read(imagePath.toFile());
-			} catch (IOException e) {
-				throw new RuntimeException("Failed to load " + imagePath, e);
-			}
+			BufferedImage buffImage = loadImage(imagePath);
 
 			int originalWidth = buffImage.getWidth();
 			if (desiredWidth >= originalWidth) {
@@ -180,13 +246,21 @@ public class ImageService implements IImageService {
 				} catch (IOException e1) {
 					// Do nothing
 				}
-				throw new RuntimeException("Failed to save " + resizedPath, e);
+				throw new ImageProcessingException("Failed to save " + resizedPath, e);
 			} finally {
 				buffImage.flush();
 				buffThumb.flush();
 			}
 		} else {
 			return new FileSystemResource(imagePath);
+		}
+	}
+
+	private static BufferedImage loadImage(Path imagePath) {
+		try {
+			return ImageIO.read(imagePath.toFile());
+		} catch (IOException e) {
+			throw new ImageProcessingException("Failed to load " + imagePath, e);
 		}
 	}
 
