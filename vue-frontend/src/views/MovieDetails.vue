@@ -158,6 +158,9 @@ export default {
 
     figure {
         margin: 0;
+        img {
+            width: 300px; /* Allow the browser to reserve the space */
+        }
     }
 
     section {
