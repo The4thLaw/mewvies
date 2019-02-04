@@ -27,6 +27,10 @@
   "field.movie.loanedTo": "Prêté à",
   "field.movie.loanDate": "Prêté le",
 
+  "field.movie.actors": "Acteurs",
+  "field.movie.directing": "Réalisation",
+  "field.movie.overview": "Synopsis",
+
   "nav.top.images": "Images",
   "nav.top.text": "Texte",
   "nav.top.add": "Add",

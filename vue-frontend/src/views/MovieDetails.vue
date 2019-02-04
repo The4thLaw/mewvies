@@ -16,6 +16,8 @@
                 <h2 class="v-MovieDetails__details" v-if="movie.year || movie.duration > 0">
                     ({{movie.year}}<template v-if="movie.year && movie.duration">, </template><template v-if="movie.duration">{{humanDuration}}</template>)
                 </h2>
+                
+                <blockquote v-if="tmdbData.tagline">{{tmdbData.tagline}}</blockquote>
 
                 <div class="v-MovieDetails__field">
                     <label>{{ $t('field.movie.originalTitle') }}</label>
@@ -46,6 +48,31 @@
                         {{ $t('field.movie.loan.value', { loanedTo: movie.loanedTo, loanDate: movie.loanDate })}}
                     </div>
                 </div>
+
+                <div class="v-MovieDetails__field" v-if="topCast">
+                    <label>{{ $t('field.movie.directing') }}</label>
+                    <div class="v-MovieDetails__value">
+                        <span v-for="(director, index) in directors" :key="index">
+                            {{ director.name }}<template v-if="index != directors.length - 1">, </template>
+                        </span>
+                    </div>
+                </div>
+
+                <div class="v-MovieDetails__field" v-if="topCast">
+                    <label>{{ $t('field.movie.actors') }}</label>
+                    <div class="v-MovieDetails__value">
+                        <span v-for="(actor, index) in topCast" :key="index">
+                            {{ actor.name }} ({{ actor.character }})<template v-if="index != topCast.length - 1">, </template>
+                        </span>
+                    </div>
+                </div>
+
+                <div class="v-MovieDetails__field" v-if="tmdbData.overview">
+                    <label>{{ $t('field.movie.overview') }}</label>
+                    <div class="v-MovieDetails__value">
+                        {{tmdbData.overview}}
+                    </div>
+                </div>
             </section>
         </div>
         <div class="v-MovieDetails__navigation">
@@ -64,14 +91,17 @@
 </template>
 
 <script>
+import axios from 'axios'
 import {minutesToHM} from '@/functions'
 
+// TODO: https://api.themoviedb.org/3/movie/555?api_key=516adf1e1567058f8ecbf30bf2eb9378&append_to_response=credits
 export default {
     name: 'MovieDetails',
 
     data() {
         return {
             movie: {},
+            tmdbData: {},
             hasPrevious: false,
             hasNext: false
         }
@@ -81,6 +111,7 @@ export default {
         humanDuration() {
             return minutesToHM(this.movie.duration, this);
         },
+
         versions() {
             const versions = [];
             if (this.movie.originalVersion) {
@@ -94,6 +125,14 @@ export default {
                 versions.push(this.$t('field.movie.versions.value.translated'));
             }
             return versions.join(", ");
+        },
+
+        topCast() {
+            return this.tmdbData.credits.cast.slice(0, 5);
+        },
+
+        directors() {
+            return this.tmdbData.credits.crew.filter(person => person.job === 'Director');
         }
     },
 
@@ -120,12 +159,29 @@ export default {
             this.$store.dispatch('loadMoviesIfUnset').then(() => {
                 this.movie = this.$store.state.indexedMovies[id];
 
+                this.loadFromTMDB();
+
                 // TODO: this is not great, as it relies on IDs being continuous
                 this.hasPrevious = !!this.$store.state.indexedMovies[(id - 1).toString()];
                 this.hasNext = !!this.$store.state.indexedMovies[(id + 1).toString()];
 
                 // Set backdrop color
                 document.querySelector('#app').style.setProperty('--backdrop-color', this.movie.backdropColor);
+            });
+        },
+
+        loadFromTMDB () {
+            // Re-fetch detailed data
+            axios.get(process.env.VUE_APP_TMDB_API_URL + "movie/" + this.movie.tmdbID, {
+                params: {
+                    api_key: process.env.VUE_APP_TMDB_API_KEY,
+                    language: process.env.VUE_APP_TMDB_LANGUAGE,
+                    append_to_response: 'credits'
+                }
+            }).then(response => {
+                const m = response.data;
+                //console.log(m);
+                this.tmdbData = m;
             });
         },
 
@@ -161,6 +217,13 @@ export default {
 .v-MovieDetails {
     text-align: left;
     display: flex;
+
+    blockquote {
+        font-style: italic;
+        margin: 0 0 2em 0;
+        padding: 0 0 0 1em;
+        border-left: 3px solid var(--backdrop-color, #ddd);
+    }
 
     figure {
         margin: 0;
