@@ -57,7 +57,7 @@ export default new Vuex.Store({
       }
 
       if (!found) {
-        console.log('This movies is not in the store, adding it')
+        console.log('This movie is not in the store, adding it')
         currentMovies.push(movie)
       }
 
