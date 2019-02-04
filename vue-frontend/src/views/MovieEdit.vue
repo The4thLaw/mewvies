@@ -169,7 +169,7 @@ export default {
                 const m = response.data;
                 // console.log(m);
 
-                this.movie.tmdbid = m.id;
+                this.movie.tmdbID = m.id;
                 this.movie.localTitle = m.title;
                 this.movie.originalTitle = m.original_title;
                 this.movie.duration = m.runtime;
