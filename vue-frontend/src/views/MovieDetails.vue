@@ -128,7 +128,9 @@ export default {
         },
 
         topCast() {
-            return this.tmdbData.credits.cast.slice(0, 5);
+            if (this.tmdbData.credits && this.tmdbData.credits.cast) {
+                return this.tmdbData.credits.cast.slice(0, 5);
+            }
         },
 
         directors() {
@@ -171,6 +173,10 @@ export default {
         },
 
         loadFromTMDB () {
+            this.tmdbData = {}
+            if (!this.movie.tmdbID) {
+                return;
+            }
             // Re-fetch detailed data
             axios.get(process.env.VUE_APP_TMDB_API_URL + "movie/" + this.movie.tmdbID, {
                 params: {
@@ -179,9 +185,9 @@ export default {
                     append_to_response: 'credits'
                 }
             }).then(response => {
-                const m = response.data;
-                //console.log(m);
-                this.tmdbData = m;
+                this.tmdbData = response.data;
+            }).catch(response => {
+                console.log(response);
             });
         },
 
