@@ -2,9 +2,9 @@
   <div id="app">
     <nav id="nav">
       <!-- TODO: for the index pages, use child router links to that we preserve the search criteria between the two indexes -->
-      <router-link to="/" :title="$t('nav.top.images')">I</router-link>
-      <router-link to="/text" :title="$t('nav.top.text')">T</router-link>
-      <router-link to="/movies/new" :title="$t('nav.top.add')">+</router-link>
+      <router-link to="/" :title="$t('nav.top.images')"><font-awesome-icon icon="film" /></router-link>
+      <router-link to="/text" :title="$t('nav.top.text')"><font-awesome-icon icon="font" /></router-link>
+      <router-link to="/movies/new" :title="$t('nav.top.add')"><font-awesome-icon icon="plus" /></router-link>
     </nav>
     <main id="main">
       <router-view/>
@@ -60,6 +60,9 @@ a {
     /*&.router-link-exact-active {
       
     }*/
+    svg {
+      color: var(--backdrop-color, #ddd);
+    }
   }
 }
 

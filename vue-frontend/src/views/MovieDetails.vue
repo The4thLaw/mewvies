@@ -77,14 +77,14 @@
         </div>
         <div class="v-MovieDetails__navigation">
             <div class="v-MovieDetails__previousLink">
-                <router-link v-if="hasPrevious" :to="`/movies/${movie.id - 1}/view`" :title="$t('button.nav.previous')">⏪</router-link>
+                <router-link v-if="hasPrevious" :to="`/movies/${movie.id - 1}/view`" :title="$t('button.nav.previous')"><font-awesome-icon icon="arrow-left" /></router-link>
             </div>
-            <div>
-                <router-link v-bind:to="`/movies/${movie.id}/edit`" :title="$t('button.movie.edit')">📝</router-link>
-                <span class="v-MovieDetails__deleteLink" @click="deleteMovie" :title="$t('button.movie.delete')">❌</span>
+            <div class="v-MovieDetails__buttons">
+                <router-link v-bind:to="`/movies/${movie.id}/edit`" :title="$t('button.movie.edit')"><font-awesome-icon icon="edit" /></router-link>
+                <span class="v-MovieDetails__deleteLink" @click="deleteMovie" :title="$t('button.movie.delete')"><font-awesome-icon icon="trash" /></span>
             </div>
             <div class="v-MovieDetails__nextLink">
-                <router-link v-if="hasNext" :to="`/movies/${movie.id + 1}/view`" :title="$t('button.nav.next')">⏩</router-link>
+                <router-link v-if="hasNext" :to="`/movies/${movie.id + 1}/view`" :title="$t('button.nav.next')"><font-awesome-icon icon="arrow-right" /></router-link>
             </div>
         </div>
     </div>
@@ -268,6 +268,9 @@ export default {
         display: flex;
         font-size: 200%;
         
+        a {
+            color: inherit;
+        }
         a:hover {
             text-decoration: none;
         }
@@ -282,6 +285,10 @@ export default {
 
         .v-MovieDetails__nextLink {
             text-align: right;
+        }
+
+        .v-MovieDetails__buttons :first-child {
+            margin-right: 1em;
         }
     }
 }
