@@ -22,10 +22,10 @@ export default {
   },
   computed: {
     coverColorOpaque() {
-      return hexToRgba(this.movie.coverColor, '1');
+      return hexToRgba(this.movie.coverDominantColor, '1');
     },
     coverColorTransparent() {
-      return hexToRgba(this.movie.coverColor, '0');
+      return hexToRgba(this.movie.coverDominantColor, '0');
     },
     coverAlt() {
       return this.movie.localTitle;

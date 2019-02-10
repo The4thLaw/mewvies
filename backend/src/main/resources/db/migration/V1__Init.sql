@@ -10,9 +10,11 @@ CREATE TABLE movies (
     subtitled BOOLEAN DEFAULT 'false',
     viewed BOOLEAN DEFAULT 'false',
     cover_url VARCHAR(1023) NULL,
-    cover_color CHAR(7) NULL,
+    cover_dominant_color CHAR(7) NULL,
+    cover_significant_color CHAR(7) NULL,
     backdrop_url VARCHAR(1023) NULL,
-    backdrop_color CHAR(7) NULL,
+    backdrop_dominant_color CHAR(7) NULL,
+    backdrop_significant_color CHAR(7) NULL,
     loaned_to VARCHAR(255) NULL,
     loan_date DATE NULL,
     tmdb_id INT UNSIGNED NULL

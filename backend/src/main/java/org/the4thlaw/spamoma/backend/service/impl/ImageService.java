@@ -69,12 +69,15 @@ public class ImageService implements IImageService {
 			downloadedCover = downloadImage(movie, movie.getCoverUrl(), coverPath);
 			if (downloadedCover != null) {
 				movie.setCoverUrl("/images/covers/" + downloadedCover.getFileName());
-				movie.setCoverColor(getDominantColor(downloadedCover));
+				String[] colors = getColors(downloadedCover);
+				movie.setCoverDominantColor(colors[0]);
+				movie.setCoverSignificantColor(colors[1]);
 			}
 		} catch (IOException | ImageProcessingException e) {
 			LOGGER.warn("Failed to download and process the cover at {}", movie.getCoverUrl(), e);
 			movie.setCoverUrl(null);
-			movie.setCoverColor(null);
+			movie.setCoverDominantColor(null);
+			movie.setCoverSignificantColor(null);
 		}
 
 		try {
@@ -82,40 +85,49 @@ public class ImageService implements IImageService {
 			downloadedBackdrop = downloadImage(movie, movie.getBackdropUrl(), backdropPath);
 			if (downloadedBackdrop != null) {
 				movie.setBackdropUrl("/images/backdrops/" + downloadedBackdrop.getFileName());
-				movie.setBackdropColor(getDominantColor(downloadedBackdrop));
+				String[] colors = getColors(downloadedBackdrop);
+				movie.setBackdropDominantColor(colors[0]);
+				movie.setBackdropSignificantColor(colors[1]);
 			}
 		} catch (IOException | ImageProcessingException e) {
 			LOGGER.warn("Failed to download and process the backdrop at {}", movie.getCoverUrl(), e);
 			movie.setBackdropUrl(null);
-			movie.setBackdropColor(null);
+			movie.setBackdropDominantColor(null);
+			movie.setBackdropSignificantColor(null);
 		}
 
 	}
 
 	/**
-	 * Attempts to find a dominant color that's not too grayish.
+	 * Returns the dominant and significant colors for an image.
+	 * 
+	 * @param imagePath The image to process.
+	 * @return An array of two colors: the first one is the dominant and the second one is the significant.
 	 */
-	private static String getDominantColor(Path imagePath) {
+	private static String[] getColors(Path imagePath) {
 		BufferedImage img = null;
 		try {
 			img = loadImage(imagePath);
 
 			int[][] palette = ColorThief.getPalette(img, CT_NUM_COLORS, CT_QUALITY, false);
 
-			int[] dominant = getDominantFromPalette(palette, 40);
-			if (dominant == null) {
+			int[] significant = getSignificantFromPalette(palette, 40);
+			if (significant == null) {
 				// Be a bit more gentle
-				dominant = getDominantFromPalette(palette, 10);
+				significant = getSignificantFromPalette(palette, 10);
 			}
-			if (dominant == null) {
+			if (significant == null) {
 				// Too bad, take the first one.
-				dominant = palette[0];
+				significant = palette[0];
 			}
 
-			String dominantColorHex = createRGBHexString(dominant);
-			LOGGER.info("Dominant color for {} is {}", imagePath, dominantColorHex);
+			String significantColorHex = createRGBHexString(significant);
+			String dominantColorHex = createRGBHexString(palette[0]);
 
-			return dominantColorHex;
+			LOGGER.info("Colors for {} are: dominant={}, significant={}", imagePath, dominantColorHex,
+					significantColorHex);
+
+			return new String[] { dominantColorHex, significantColorHex };
 		} finally {
 			if (img != null) {
 				img.flush();
@@ -123,7 +135,7 @@ public class ImageService implements IImageService {
 		}
 	}
 
-	private static int[] getDominantFromPalette(int[][] palette, int tolerance) {
+	private static int[] getSignificantFromPalette(int[][] palette, int tolerance) {
 		for (int[] color : palette) {
 			int min = Math.min(color[0], Math.min(color[1], color[2]));
 			int max = Math.max(color[0], Math.max(color[1], color[2]));

@@ -11,6 +11,17 @@ import javax.validation.constraints.Positive;
 
 import lombok.Data;
 
+/**
+ * Defines an entry in the movie database.
+ * <p>
+ * Autodetected colors fall in two categories:
+ * </p>
+ * <ul>
+ * <li>The <strong>dominant</strong> color is the color which is most prominently featured in the image</li>
+ * <li>The <strong>significant</strong> color is a color which is featured in the main palette, but which isn't a shade
+ * of grey, if possible.</li>
+ * </ul>
+ */
 // Warning: When changing this class, always clean and recompile from scratch.
 // Lombok seems to mess with the Jackson serialization and the POST JSON bodies cannot be deserialized.
 @Data
@@ -58,18 +69,24 @@ public class Movie {
 
 	@Column(name = "loan_date")
 	private String loanDate;
-	
+
 	@Column(name = "cover_url")
 	private String coverUrl;
-	
-	@Column(name = "cover_color")
-	private String coverColor;
+
+	@Column(name = "cover_dominant_color")
+	private String coverDominantColor;
+
+	@Column(name = "cover_significant_color")
+	private String coverSignificantColor;
 
 	@Column(name = "backdrop_url")
 	private String backdropUrl;
-	
-	@Column(name = "backdrop_color")
-	private String backdropColor;
+
+	@Column(name = "backdrop_dominant_color")
+	private String backdropDominantColor;
+
+	@Column(name = "backdrop_significant_color")
+	private String backdropSignificantColor;
 
 	@Column(name = "tmdb_id")
 	private Long tmdbID;

@@ -168,7 +168,7 @@ export default {
                 this.hasNext = !!this.$store.state.indexedMovies[(id + 1).toString()];
 
                 // Set backdrop color
-                document.querySelector('#app').style.setProperty('--backdrop-color', this.movie.backdropColor);
+                document.querySelector('#app').style.setProperty('--backdrop-color', this.movie.backdropSignificantColor);
             });
         },
 
