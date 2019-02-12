@@ -2,6 +2,7 @@ CREATE TABLE movies (
     id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     local_title VARCHAR(255) NOT NULL,
     original_title VARCHAR(255) NULL,
+    item_type VARCHAR(31) NULL,
     duration INT UNSIGNED NULL,
     year INT UNSIGNED NULL,
     medium VARCHAR(255) NULL,

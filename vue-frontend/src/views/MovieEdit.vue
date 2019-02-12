@@ -2,6 +2,14 @@
     <div class="v-MovieEdit">
         <form @submit.prevent="saveMovie">
             <div class="v-MovieEdit__field">
+                <label>{{ $t('field.movie.type') }}</label>
+                <div class="v-MovieEdit__input">
+                    <label><input type="radio" value="MOVIE" v-model="movie.type">{{ $t('field.movie.type.movie') }}</label>
+                    <label><input type="radio" value="TV" v-model="movie.type">{{ $t('field.movie.type.tv') }}</label>
+                </div>
+            </div>
+
+            <div class="v-MovieEdit__field">
                 <label>{{ $t('actions.searchTMDB') }}</label>
                 <div class="v-MovieEdit__input">
                     <input id="searchInput" @input="searchTMDB">
@@ -10,8 +18,14 @@
                     <li v-for="(searchResult, index) in tmdbSearchResults" :key="searchResult.id"
                             :data-movie_id="searchResult.id" :data-movie_index="index"
                             @click="selectMovie">
-                        {{searchResult.title}}
-                        <span class="v-MovieEdit__resultYear" v-if="searchResult.release_date">({{searchResult.release_date.substr(0, 4)}})</span>
+                        <template v-if="movie.type === 'MOVIE'">
+                            {{searchResult.title}}
+                            <span class="v-MovieEdit__resultYear" v-if="searchResult.release_date">({{searchResult.release_date.substr(0, 4)}})</span>
+                        </template>
+                        <template v-if="movie.type === 'TV'">
+                            {{searchResult.name}}
+                            <span class="v-MovieEdit__resultYear" v-if="searchResult.first_air_date">({{searchResult.first_air_date.substr(0, 4)}})</span>
+                        </template>
                     </li>
                 </ul>
             </div>
@@ -29,7 +43,7 @@
                 </div>
             </div>
     
-            <div class="v-MovieEdit__field">
+            <div class="v-MovieEdit__field" v-if="movie.type === 'MOVIE'">
                 <label>{{ $t('field.movie.duration.edit') }}</label>
                 <div class="v-MovieEdit__input">
                     <input type="number" v-model="movie.duration">
@@ -109,6 +123,7 @@ export default {
     data() {
         return {
             movie: {
+                type: 'MOVIE',
                 medium: 'Blu-Ray',
                 originalVersion: true,
                 translated: true,
@@ -133,7 +148,7 @@ export default {
                 return;
             }
             
-            axios.get(process.env.VUE_APP_TMDB_API_URL + "search/movie", {
+            axios.get(process.env.VUE_APP_TMDB_API_URL + "search/" + self.movie.type.toLowerCase(), {
                 params: {
                     api_key: process.env.VUE_APP_TMDB_API_KEY,
                     language: process.env.VUE_APP_TMDB_LANGUAGE,
@@ -164,23 +179,26 @@ export default {
         },
 
         selectMovie(e) {
+            const self = this;
             let tmdbid = e.target.dataset.movie_id;
 
             // Re-fetch detailed data
-            axios.get(process.env.VUE_APP_TMDB_API_URL + "movie/" + tmdbid, {
+            axios.get(process.env.VUE_APP_TMDB_API_URL + this.movie.type.toLowerCase() + "/" + tmdbid, {
                 params: {
                     api_key: process.env.VUE_APP_TMDB_API_KEY,
                     language: process.env.VUE_APP_TMDB_LANGUAGE
                 }
             }).then(response => {
                 const m = response.data;
-                // console.log(m);
+                console.log(m);
+
+                const isTv = self.movie.type === 'TV';
 
                 this.movie.tmdbID = m.id;
-                this.movie.localTitle = m.title;
-                this.movie.originalTitle = m.original_title;
-                this.movie.duration = m.runtime;
-                this.movie.year = m.release_date.substr(0, 4);
+                this.movie.localTitle = isTv ? m.name : m.title;
+                this.movie.originalTitle = isTv ? m.original_name : m.original_title;
+                this.movie.duration = isTv ? null : m.runtime;
+                this.movie.year = (isTv ? m.first_air_date : m.release_date).substr(0, 4);
                 // TODO: we should get images and list them using https://developers.themoviedb.org/3/movies/get-movie-images
                 // The user would choose the one he wants
                 this.movie.coverUrl = 'https://image.tmdb.org/t/p/original' + m.poster_path;
@@ -214,7 +232,7 @@ export default {
                 width: 8em;
             }
 
-            &[type='checkbox'], &[type='date'] {
+            &[type='checkbox'], &[type='radio'], &[type='date'] {
                 width: initial;
             }
         }

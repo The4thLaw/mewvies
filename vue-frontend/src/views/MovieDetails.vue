@@ -13,8 +13,12 @@
 
             <section>
                 <h1 class="v-MovieDetails__title">{{movie.localTitle}}</h1>
-                <h2 class="v-MovieDetails__details" v-if="movie.year || movie.duration > 0">
-                    ({{movie.year}}<template v-if="movie.year && movie.duration">, </template><template v-if="movie.duration">{{humanDuration}}</template>)
+                <h2 class="v-MovieDetails__details" v-if="movie.type === 'MOVIE' && (actualYear || movie.duration > 0)">
+                    ({{actualYear}}<template v-if="actualYear && movie.duration">, </template><template v-if="movie.duration">{{humanDuration}}</template>)
+                </h2>
+                <h2 class="v-MovieDetails__details" v-if="movie.type === 'TV' && (actualYear || (tmdbData.number_of_episodes && tmdbData.number_of_seasons))">
+                    ({{actualYear}}<template v-if="actualYear && (tmdbData.number_of_episodes && tmdbData.number_of_seasons)">, </template>
+                    <template v-if="tmdbData.number_of_episodes && tmdbData.number_of_seasons">{{ $t('field.movie.episodesAndSeasons', {ep: tmdbData.number_of_episodes, se: tmdbData.number_of_seasons}) }}</template>)
                 </h2>
                 
                 <blockquote v-if="tmdbData.tagline">{{tmdbData.tagline}}</blockquote>
@@ -54,7 +58,7 @@
                     </div>
                 </div>
 
-                <div class="v-MovieDetails__field" v-if="topCast">
+                <div class="v-MovieDetails__field" v-if="directors.length > 0">
                     <label>{{ $t('field.movie.directing') }}</label>
                     <div class="v-MovieDetails__value">
                         <span v-for="(director, index) in directors" :key="index">
@@ -63,7 +67,7 @@
                     </div>
                 </div>
 
-                <div class="v-MovieDetails__field" v-if="topCast">
+                <div class="v-MovieDetails__field" v-if="topCast.length > 0">
                     <label>{{ $t('field.movie.actors') }}</label>
                     <div class="v-MovieDetails__value">
                         <span v-for="(actor, index) in topCast" :key="index">
@@ -113,6 +117,18 @@ export default {
     },
 
     computed: {
+        actualYear() {
+            if (this.movie.type === 'MOVIE' ||
+                    typeof(this.tmdbData.first_air_date) === 'undefined') {
+                return this.movie.year;
+            }
+            let range = this.tmdbData.first_air_date.substr(0, 4);
+            if (this.tmdbData.last_air_date) {
+                range += ' - ' + this.tmdbData.last_air_date.substr(0, 4);
+            }
+            return range;
+        },
+
         humanDuration() {
             return minutesToHM(this.movie.duration, this);
         },
@@ -183,7 +199,7 @@ export default {
                 return;
             }
             // Re-fetch detailed data
-            axios.get(process.env.VUE_APP_TMDB_API_URL + "movie/" + this.movie.tmdbID, {
+            axios.get(process.env.VUE_APP_TMDB_API_URL + this.movie.type.toLowerCase() + "/" + this.movie.tmdbID, {
                 params: {
                     api_key: process.env.VUE_APP_TMDB_API_KEY,
                     language: process.env.VUE_APP_TMDB_LANGUAGE,
