@@ -7,9 +7,13 @@ import TextIndex from '@/views/TextIndex'
 
 Vue.use(Router)
 
+console.log('Router base will be: ' + window.location.pathname)
+
 export default new Router({
   mode: 'history',
-  base: process.env.BASE_URL,
+  // base: process.env.BASE_URL,
+  // See https://github.com/vuejs/vue-router/issues/1497
+  base: window.location.pathname,
   routes: [
     {
       path: '/text',

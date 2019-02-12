@@ -11,7 +11,6 @@ import java.nio.channels.ReadableByteChannel;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardOpenOption;
-import java.util.Collection;
 import java.util.Optional;
 
 import javax.annotation.PostConstruct;
@@ -47,6 +46,9 @@ public class ImageService implements IImageService {
 
 	@Value("${spamoma.images.path}")
 	private Path imagesRootPath;
+
+	@Value("${server.servlet.context-path:}")
+	private String contextRoot;
 
 	private Path coverPath;
 	private Path backdropPath;
@@ -197,12 +199,12 @@ public class ImageService implements IImageService {
 
 	@Override
 	public void onLoadMovie(Movie movie) {
-		// TODO Auto-generated method stub
-
+		movie.setCoverUrl(contextRoot + movie.getCoverUrl());
+		movie.setBackdropUrl(contextRoot + movie.getBackdropUrl());
 	}
 
 	@Override
-	public void onLoadMovies(Collection<Movie> movies) {
+	public void onLoadMovies(Iterable<Movie> movies) {
 		for (Movie movie : movies) {
 			onLoadMovie(movie);
 		}

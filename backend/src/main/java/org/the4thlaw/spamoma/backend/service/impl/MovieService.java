@@ -28,7 +28,9 @@ public class MovieService implements IMovieService {
 		if (!movie.isPresent()) {
 			throw new NoSuchMovieException(id);
 		}
-		return movie.get();
+		Movie loaded = movie.get();
+		imageService.onLoadMovie(loaded);
+		return loaded;
 	}
 
 	@Override
@@ -39,7 +41,9 @@ public class MovieService implements IMovieService {
 	@Override
 	public Iterable<Movie> findAll() {
 		// TODO: use sort_title
-		return repo.findAll(new Sort(Direction.ASC, "localTitle"));
+		Iterable<Movie> loaded = repo.findAll(new Sort(Direction.ASC, "localTitle"));
+		imageService.onLoadMovies(loaded);
+		return loaded;
 	}
 
 	@Override

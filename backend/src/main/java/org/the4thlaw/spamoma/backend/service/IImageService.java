@@ -1,6 +1,5 @@
 package org.the4thlaw.spamoma.backend.service;
 
-import java.util.Collection;
 import java.util.Optional;
 
 import org.springframework.core.io.Resource;
@@ -11,7 +10,7 @@ public interface IImageService {
 
 	void onLoadMovie(Movie movie);
 
-	void onLoadMovies(Collection<Movie> movies);
+	void onLoadMovies(Iterable<Movie> movies);
 
 	Resource getCover(String name, Optional<Integer> width);
 
