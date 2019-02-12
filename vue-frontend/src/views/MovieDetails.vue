@@ -41,6 +41,11 @@
                         <span v-if="!movie.viewed">{{ $t('field.movie.viewed.value.false') }}</span>
                     </div>
                 </div>
+
+                <div class="v-MovieDetails__field" v-if="movie.comment">
+                    <label>{{ $t('field.movie.comment') }}</label>
+                    <div class="v-MovieDetails__value">{{movie.comment}}</div>
+                </div>
         
                 <div class="v-MovieDetails__field" v-if="movie.loanedTo && movie.loanDate">
                     <label>{{ $t('field.movie.loan') }}</label>

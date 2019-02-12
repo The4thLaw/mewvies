@@ -64,6 +64,9 @@ public class Movie {
 	@Column
 	private boolean viewed;
 
+	@Column
+	private String comment;
+
 	@Column(name = "loaned_to")
 	private String loanedTo;
 

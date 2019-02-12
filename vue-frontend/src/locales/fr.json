@@ -22,6 +22,7 @@
   "field.movie.viewed.negate": "Non vu",
   "field.movie.viewed.value.true": "Oui",
   "field.movie.viewed.value.false": "Non",
+  "field.movie.comment": "Commentaire",
   "field.movie.loan": "Prêt",
   "field.movie.loan.value": "Prêté à {loanedTo} le {loanDate}",
   "field.movie.loanedTo": "Prêté à",

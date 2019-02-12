@@ -73,6 +73,13 @@
             </div>
 
             <div class="v-MovieEdit__field">
+                <label>{{ $t('field.movie.comment') }}</label>
+                <div class="v-MovieEdit__input">
+                    <input v-model="movie.comment">
+                </div>
+            </div>
+
+            <div class="v-MovieEdit__field">
                 <label>{{ $t('field.movie.loanedTo') }}</label>
                 <div class="v-MovieEdit__input">
                     <input v-model="movie.loanedTo">

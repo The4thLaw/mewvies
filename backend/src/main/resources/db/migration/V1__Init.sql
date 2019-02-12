@@ -9,6 +9,7 @@ CREATE TABLE movies (
     translated BOOLEAN DEFAULT 'false',
     subtitled BOOLEAN DEFAULT 'false',
     viewed BOOLEAN DEFAULT 'false',
+    comment VARCHAR(4095) NULL,
     cover_url VARCHAR(1023) NULL,
     cover_dominant_color CHAR(7) NULL,
     cover_significant_color CHAR(7) NULL,
