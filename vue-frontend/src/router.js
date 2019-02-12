@@ -4,6 +4,7 @@ import ImageIndex from '@/views/ImageIndex'
 import MovieDetails from '@/views/MovieDetails'
 import MovieEdit from '@/views/MovieEdit'
 import TextIndex from '@/views/TextIndex'
+import { contextRoot } from '@/myenv'
 
 Vue.use(Router)
 
@@ -11,9 +12,7 @@ console.log('Router base will be: ' + window.location.pathname)
 
 export default new Router({
   mode: 'history',
-  // base: process.env.BASE_URL,
-  // See https://github.com/vuejs/vue-router/issues/1497
-  base: window.location.pathname,
+  base: contextRoot,
   routes: [
     {
       path: '/text',
