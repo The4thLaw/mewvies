@@ -85,16 +85,16 @@
             </section>
         </div>
         <div class="v-MovieDetails__navigation">
-            <div class="v-MovieDetails__previousLink">
+            <!--<div class="v-MovieDetails__previousLink">
                 <router-link v-if="hasPrevious" :to="`/movies/${movie.id - 1}/view`" :title="$t('button.nav.previous')"><font-awesome-icon icon="arrow-left" /></router-link>
-            </div>
+            </div>-->
             <div class="v-MovieDetails__buttons">
                 <router-link v-bind:to="`/movies/${movie.id}/edit`" :title="$t('button.movie.edit')"><font-awesome-icon icon="edit" /></router-link>
                 <span class="v-MovieDetails__deleteLink" @click="deleteMovie" :title="$t('button.movie.delete')"><font-awesome-icon icon="trash" /></span>
             </div>
-            <div class="v-MovieDetails__nextLink">
+            <!--<div class="v-MovieDetails__nextLink">
                 <router-link v-if="hasNext" :to="`/movies/${movie.id + 1}/view`" :title="$t('button.nav.next')"><font-awesome-icon icon="arrow-right" /></router-link>
-            </div>
+            </div>-->
         </div>
     </div>
 </template>
@@ -155,7 +155,9 @@ export default {
         },
 
         directors() {
-            return this.tmdbData.credits.crew.filter(person => person.job === 'Director');
+            if (this.tmdbData.credits && this.tmdbData.credits.crew) {
+                return this.tmdbData.credits.crew.filter(person => person.job === 'Director');
+            }
         }
     },
 
