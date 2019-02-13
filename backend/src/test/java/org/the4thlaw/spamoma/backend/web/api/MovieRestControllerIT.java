@@ -72,6 +72,7 @@ public class MovieRestControllerIT {
 				"{ \"tmdbid\": 38050,\n" + //
 						"\"localTitle\": \"L'Agence\",\n" + //
 						"\"originalTitle\": \"The Adjustment Bureau\",\n" + //
+						"\"type\": \"MOVIE\",\n" + //
 						"\"duration\": 105,\n" + //
 						"\"year\": 2011,\n" + //
 						"\"medium\": \"Blu-Ray\",\n" + //
@@ -94,7 +95,7 @@ public class MovieRestControllerIT {
 	@Test
 	public void updateMovie() throws Exception {
 		mvc.perform(put("/api/movies/2").contentType(MediaType.APPLICATION_JSON).content(//
-				"{ \"id\": 2, \"originalTitle\": \"Pacific Rim 2\", \"localTitle\": \"Pacific Rim 2\" }"))
+				"{ \"id\": 2, \"originalTitle\": \"Pacific Rim 2\", \"localTitle\": \"Pacific Rim 2\", \"type\": \"MOVIE\" }"))
 
 				.andExpect(status().isOk())//
 				.andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_JSON))
