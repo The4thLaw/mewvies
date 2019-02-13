@@ -167,7 +167,7 @@ public class ImageService implements IImageService {
 
 	private static Path downloadImage(Movie movie, String urlStr, Path targetDirectory)
 			throws MalformedURLException, IOException {
-		if (urlStr.matches("^https?://.*$")) {
+		if (urlStr != null && urlStr.matches("^https?://.*$")) {
 			URL url = new URL(urlStr);
 			ReadableByteChannel srcChannel = Channels.newChannel(url.openStream());
 
