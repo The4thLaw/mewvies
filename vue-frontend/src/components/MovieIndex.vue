@@ -91,8 +91,8 @@ export default {
                 // to keep two versions of the same data?
                 return state.movies.filter(movie => {
                     if (this.filters.title &&
-                            !(movie.localTitle.search(new RegExp(this.filters.title, 'i')) >= 0 ||
-                            movie.originalTitle.search(new RegExp(this.filters.title, 'i')) >= 0 )) {
+                            !((movie.localTitle && movie.localTitle.search(new RegExp(this.filters.title, 'i')) >= 0) ||
+                            (movie.originalTitle && movie.originalTitle.search(new RegExp(this.filters.title, 'i')) >= 0 ))) {
                         return false;
                     }
                     if (this.filters.minDuration && this.filters.minDuration > movie.duration) {
