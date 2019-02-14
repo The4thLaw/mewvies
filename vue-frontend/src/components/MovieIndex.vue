@@ -16,11 +16,18 @@
                 {{ $t('field.movie.duration.filter.minutes') }}
             </div>
             <div class="c-MovieIndex__filter">
+                {{ $t('field.movie.medium') }}:
+                <label><input type="checkbox" v-model="filters.mediumBD">Blu-Ray</label>
+                <label><input type="checkbox" v-model="filters.mediumDVD">DVD</label>
+                <label><input type="checkbox" v-model="filters.mediumDVDRip">DVD Rip</label>
+                <label><input type="checkbox" v-model="filters.mediumAVI">AVI</label>
+            </div>
+            <div class="c-MovieIndex__filter">
                 <label for="filters-subs">
-                    <input type="checkbox" id="filter-subs-any" v-model="filters.subtitled">
+                    <input type="checkbox" id="filter-subs" v-model="filters.subtitled">
                     {{ $t('field.movie.versions.value.subtitled') }}
                 </label>
-                <label for="filters-subs">
+                <label for="filters-viewed">
                     <input type="checkbox" id="filter-viewed" v-model="filters.viewed">
                     {{ $t('field.movie.viewed.negate') }}
                 </label>
@@ -60,9 +67,19 @@ export default {
     },
 
     computed: {
+        availableMedia() {
+            let media = [];
+            if (this.filters.mediumBD) media.push('Blu-Ray');
+            if (this.filters.mediumDVD) media.push('DVD');
+            if (this.filters.mediumDVDRip) media.push('DVD Rip');
+            if (this.filters.mediumAVI) media.push('AVI');
+            return media;
+        },
+
         // See https://vuex.vuejs.org/guide/state.html#object-spread-operator
         ...mapState({
             movies: state => state.movies,
+
             filteredMovieList(state) {
                 if (!state.movies) {
                     // Can happen the first time, before the store is initialized.
@@ -90,6 +107,9 @@ export default {
                     if (this.filters.viewed && movie.viewed) {
                         return false;
                     }
+                    if (!this.availableMedia.includes(movie.medium)) {
+                        return false;
+                    }
                     return true;
                 })
             },
@@ -110,7 +130,11 @@ export default {
                 minDuration: '',
                 maxDuration: '',
                 subtitled: false,
-                viewed: false
+                viewed: false,
+                mediumBD: true,
+                mediumDVD: true,
+                mediumDVDRip: false,
+                mediumAVI: false
             }
         }
     }
