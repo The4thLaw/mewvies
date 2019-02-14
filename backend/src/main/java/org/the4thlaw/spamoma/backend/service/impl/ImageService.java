@@ -198,19 +198,6 @@ public class ImageService implements IImageService {
 	}
 
 	@Override
-	public void onLoadMovie(Movie movie) {
-		movie.setCoverUrl(contextRoot + movie.getCoverUrl());
-		movie.setBackdropUrl(contextRoot + movie.getBackdropUrl());
-	}
-
-	@Override
-	public void onLoadMovies(Iterable<Movie> movies) {
-		for (Movie movie : movies) {
-			onLoadMovie(movie);
-		}
-	}
-
-	@Override
 	public Resource getCover(String name, Optional<Integer> width) {
 		return getImage(coverPath, name, width);
 	}

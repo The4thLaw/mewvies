@@ -2,13 +2,17 @@
     <div>
         <div class="v-MovieDetails">
             <figure>
-                <a :href="movie.coverUrl">
-                    <img v-bind:src="movie.coverUrl + '?w=300'"/>
+                <a :href="coverUrl" v-if="coverUrl">
+                    <img v-bind:src="coverUrl + '?w=300'"/>
                 </a>
+                <div class="v-MovieDetails__defaultCover" v-if="!coverUrl">
+                    <font-awesome-icon icon="film" />
+                </div>
             </figure>
 
             <div id="v-MovieDetails__backdrop"
-                :style="'background-image: url(' + movie.backdropUrl + ')'">
+                :style="'background-image: url(' + backdropUrl + ')'"
+                v-if="backdropUrl">
             </div>
 
             <section>
@@ -101,7 +105,8 @@
 
 <script>
 import axios from 'axios'
-import {minutesToHM} from '@/functions'
+import { minutesToHM } from '@/functions'
+import { contextRoot } from '@/myenv';
 
 // TODO: https://api.themoviedb.org/3/movie/555?api_key=516adf1e1567058f8ecbf30bf2eb9378&append_to_response=credits
 export default {
@@ -117,6 +122,20 @@ export default {
     },
 
     computed: {
+        coverUrl() {
+            if (!this.movie.coverUrl) {
+                return null;
+            }
+            return (contextRoot === '/' ? '' : contextRoot) + this.movie.coverUrl;
+        },
+
+        backdropUrl() {
+            if (!this.movie.backdropUrl) {
+                return null;
+            }
+            return (contextRoot === '/' ? '' : contextRoot) + this.movie.backdropUrl;
+        },
+
         actualYear() {
             if (this.movie.type === 'MOVIE' ||
                     typeof(this.tmdbData.first_air_date) === 'undefined') {
@@ -152,12 +171,14 @@ export default {
             if (this.tmdbData.credits && this.tmdbData.credits.cast) {
                 return this.tmdbData.credits.cast.slice(0, 5);
             }
+            return [];
         },
 
         directors() {
             if (this.tmdbData.credits && this.tmdbData.credits.crew) {
                 return this.tmdbData.credits.crew.filter(person => person.job === 'Director');
             }
+            return [];
         }
     },
 
@@ -259,6 +280,11 @@ export default {
         img {
             width: 300px; /* Allow the browser to reserve the space */
         }
+    }
+
+    &__defaultCover {
+        color: #999;
+        font-size: 500%;
     }
 
     section {

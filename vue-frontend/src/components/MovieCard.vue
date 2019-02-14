@@ -1,8 +1,8 @@
 <template>
     <router-link v-bind:to="`/movies/${movie.id}/view`">
         <div class="c-MovieCard">
-          <img :src="movie.coverUrl + '?w=160'" :alt="coverAlt" v-if="movie.coverUrl">
-          <div class="c-MovieCard__defaultCover" v-if="!movie.coverUrl">
+          <img :src="coverUrl + '?w=160'" :alt="coverAlt" v-if="coverUrl">
+          <div class="c-MovieCard__defaultCover" v-if="!coverUrl">
             <font-awesome-icon icon="film" />
           </div>
           <legend
@@ -14,6 +14,7 @@
 
 <script>
 import hexToRgba from 'hex-to-rgba';
+import { contextRoot } from '@/myenv';
 
 export default {
   name: 'MovieCard',
@@ -24,6 +25,12 @@ export default {
     }
   },
   computed: {
+    coverUrl() {
+        if (!this.movie.coverUrl) {
+            return null;
+        }
+        return (contextRoot === '/' ? '' : contextRoot) + this.movie.coverUrl;
+    },
     coverColorOpaque() {
       if (!this.movie.coverDominantColor) {
         return 'rgba(128, 128, 128, 1)'
