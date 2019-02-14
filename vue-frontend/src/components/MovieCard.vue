@@ -1,7 +1,10 @@
 <template>
     <router-link v-bind:to="`/movies/${movie.id}/view`">
         <div class="c-MovieCard">
-          <img :src="movie.coverUrl + '?w=160'" :alt="coverAlt">
+          <img :src="movie.coverUrl + '?w=160'" :alt="coverAlt" v-if="movie.coverUrl">
+          <div class="c-MovieCard__defaultCover" v-if="!movie.coverUrl">
+            <font-awesome-icon icon="film" />
+          </div>
           <legend
             :style="'background: linear-gradient(to bottom, ' + coverColorTransparent + ' 0%, ' + coverColorOpaque + ' 20px ,' + coverColorOpaque + ' 40px);'"
           >{{movie.localTitle}}</legend>
@@ -22,9 +25,15 @@ export default {
   },
   computed: {
     coverColorOpaque() {
+      if (!this.movie.coverDominantColor) {
+        return 'rgba(128, 128, 128, 1)'
+      }
       return hexToRgba(this.movie.coverDominantColor, '1');
     },
     coverColorTransparent() {
+      if (!this.movie.coverDominantColor) {
+        return 'rgba(128, 128, 128, 0)'
+      }
       return hexToRgba(this.movie.coverDominantColor, '0');
     },
     coverAlt() {
@@ -42,10 +51,12 @@ export default {
   padding: 2em;
   position: relative;
 
-  &__image {
-    background-size: cover;
+  &__defaultCover {
+    color: #999;
+    font-size: 500%;
+    text-align: center;
     width: @c-MovieCard_width;
-    height: 160px;
+    padding-bottom: 0.5em;
   }
 
   legend {
