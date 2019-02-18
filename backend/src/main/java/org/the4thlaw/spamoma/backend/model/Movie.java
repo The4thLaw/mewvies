@@ -1,5 +1,7 @@
 package org.the4thlaw.spamoma.backend.model;
 
+import java.util.Date;
+
 import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.EnumType;
@@ -79,7 +81,7 @@ public class Movie {
 	private String loanedTo;
 
 	@Column(name = "loan_date")
-	private String loanDate;
+	private Date loanDate;
 
 	@Column(name = "cover_url")
 	private String coverUrl;
