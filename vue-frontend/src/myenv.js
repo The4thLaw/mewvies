@@ -1,3 +1,5 @@
+import { version } from '../package.json'
+
 // Configure the API root
 var bodyApiRoot = document.body.dataset.apiroot
 if (bodyApiRoot === undefined) {
@@ -13,3 +15,6 @@ if (bodyContextRoot === undefined) {
 }
 console.log('Context root is', bodyContextRoot)
 export const contextRoot = bodyContextRoot
+
+console.log('Application version is', version)
+export const appVersion = version

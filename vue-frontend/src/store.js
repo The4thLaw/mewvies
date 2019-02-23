@@ -1,7 +1,7 @@
 import Vue from 'vue'
 import Vuex from 'vuex'
 import axios from 'axios'
-import { apiRoot } from './myenv'
+import { apiRoot } from '@/myenv'
 
 Vue.use(Vuex)
 

@@ -5,12 +5,26 @@
       <router-link to="/" :title="$t('nav.top.images')"><font-awesome-icon icon="film" /></router-link>
       <router-link to="/text" :title="$t('nav.top.text')"><font-awesome-icon icon="font" /></router-link>
       <router-link to="/movies/new" :title="$t('nav.top.add')"><font-awesome-icon icon="plus" /></router-link>
+      <div class="App__spacer" />
+      <span class="App__version">v{{ appVersion }}</span>
     </nav>
     <main id="main">
       <router-view/>
     </main>
   </div>
 </template>
+
+<script>
+import { appVersion } from '@/myenv';
+
+export default {
+  data() {
+    return {
+      appVersion: appVersion
+    }
+  }
+}
+</script>
 
 <style lang="less">
 html, body {
@@ -45,18 +59,13 @@ a {
   display: flex;
   flex-direction: column;
   box-shadow: rgba(0, 0, 0, 0.5) 0 0 1em;
-  font-size: 200%;
+
   a {
     display: block;
     padding: 0.5em;
     font-weight: bold;
     text-decoration: none;
-
-    /* From https://css-tricks.com/methods-contrasting-text-backgrounds/ */
-    filter: invert(1) grayscale(1) contrast(100);
-    background: inherit;
-    background-clip: text;
-    color: transparent;
+    font-size: 200%;
 
     /*&.router-link-exact-active {
       
@@ -64,6 +73,22 @@ a {
     svg {
       color: var(--backdrop-color, #ddd);
     }
+  }
+
+  a, .App__version {
+    /* From https://css-tricks.com/methods-contrasting-text-backgrounds/ */
+    filter: invert(1) grayscale(1) contrast(100);
+    background: inherit;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .App__spacer {
+    flex: 1;
+  }
+
+  .App__version {
+    font-size: 60%;
   }
 }
 
