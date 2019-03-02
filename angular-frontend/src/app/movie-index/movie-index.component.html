@@ -1,3 +1,43 @@
-<p>
-  movie-index works!
-</p>
+<div>
+  <div class="c-MovieIndex__actions">
+      <span v-on:click="showFilters =! showFilters" i18n>Show / Hide filters</span>
+  </div>
+  <div class="c-MovieIndex__filters" v-if="showFilters">
+      <div class="c-MovieIndex__filter">
+          <ng-container i18n>Title</ng-container>
+          <input type="text" v-model="filters.title">
+      </div>
+      <div class="c-MovieIndex__filter">
+          <ng-container i18n>Duration</ng-container>: <ng-container i18n>Between</ng-container> 
+          <input type="number" v-model="filters.minDuration">
+          <ng-container i18n>and</ng-container> 
+          <input type="number" v-model="filters.maxDuration">
+          <ng-container i18n>minutes</ng-container>
+      </div>
+      <div class="c-MovieIndex__filter">
+          <ng-container i18n>Medium</ng-container>:
+          <label><input type="checkbox" v-model="filters.mediumBD">Blu-Ray</label>
+          <label><input type="checkbox" v-model="filters.mediumDVD">DVD</label>
+          <label><input type="checkbox" v-model="filters.mediumDVDRip">DVD Rip</label>
+          <label><input type="checkbox" v-model="filters.mediumAVI">AVI</label>
+      </div>
+      <div class="c-MovieIndex__filter">
+          <label for="filters-subs">
+              <input type="checkbox" id="filter-subs" v-model="filters.subtitled">
+              <ng-container i18n>Subtitled</ng-container>
+          </label>
+          <label for="filters-viewed">
+              <input type="checkbox" id="filter-viewed" v-model="filters.viewed">
+              <ng-container i18n>Not yet viewed</ng-container>
+          </label>
+      </div>
+  </div>
+  <!--<div class="c-MovieIndex__card-list" v-if="type === 'image'">
+      <MovieCard v-for="movie in filteredMovieList" v-bind:key="movie.id" v-bind:movie="movie" />
+  </div>
+  <div class="c-MovieIndex__text-list" v-if="type === 'text'">
+      <ul>
+          <MovieListItem v-for="movie in filteredMovieList" v-bind:key="movie.id" v-bind:movie="movie" />
+      </ul>
+  </div>-->
+</div>

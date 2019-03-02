@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, Input } from '@angular/core';
 
 @Component({
   selector: 'app-movie-index',
@@ -6,6 +6,7 @@ import { Component, OnInit } from '@angular/core';
   styleUrls: ['./movie-index.component.less']
 })
 export class MovieIndexComponent implements OnInit {
+  @Input() type = 'image';
 
   constructor() { }
 
