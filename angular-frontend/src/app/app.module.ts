@@ -7,13 +7,15 @@ import { AppComponent } from './app.component';
 import { MovieIndexComponent } from './movie-index/movie-index.component';
 import { ImageIndexComponent } from './image-index/image-index.component';
 import { TextIndexComponent } from './text-index/text-index.component';
+import { MovieCardComponent } from './movie-card/movie-card.component';
 
 @NgModule({
   declarations: [
     AppComponent,
     MovieIndexComponent,
     ImageIndexComponent,
-    TextIndexComponent
+    TextIndexComponent,
+    MovieCardComponent
   ],
   imports: [
     BrowserModule,

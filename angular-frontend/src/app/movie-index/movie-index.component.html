@@ -32,13 +32,10 @@
           </label>
       </div>
   </div>
-  <div class="c-MovieIndex__card-list" v-if="type === 'image'">
-      <div *ngFor="let movie of movieList">{{movie.localTitle}}</div>
+  <div class="c-MovieIndex__card-list" *ngIf="type === 'image'">
+      <app-movie-card *ngFor="let movie of movieList" [movie]="movie"></app-movie-card>
   </div>
-  <!--<div class="c-MovieIndex__card-list" v-if="type === 'image'">
-      <MovieCard v-for="movie in filteredMovieList" v-bind:key="movie.id" v-bind:movie="movie" />
-  </div>
-  <div class="c-MovieIndex__text-list" v-if="type === 'text'">
+  <!--<div class="c-MovieIndex__text-list" v-if="type === 'text'">
       <ul>
           <MovieListItem v-for="movie in filteredMovieList" v-bind:key="movie.id" v-bind:movie="movie" />
       </ul>

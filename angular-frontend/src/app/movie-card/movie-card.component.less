@@ -1,0 +1,31 @@
+@c-MovieCard_width: 160px;
+
+.c-MovieCard {
+  flex: 1;
+  padding: 2em;
+  position: relative;
+
+  &__defaultCover {
+    color: #999;
+    font-size: 500%;
+    text-align: center;
+    width: @c-MovieCard_width;
+    padding-bottom: 0.5em;
+  }
+
+  legend {
+    color: white;
+    width: @c-MovieCard_width;
+    /* TODO: figure out why a negative image doesn't work */
+    position: absolute;
+    bottom: 20px;
+    padding: 20px 4px 4px 4px;
+    box-sizing: border-box;
+    font-size: 90%;
+    text-shadow:
+      -1px -1px 0 #444,  
+      1px -1px 0 #444,
+      -1px 1px 0 #444,
+      1px 1px 0 #444;
+  }
+}

@@ -1,0 +1,12 @@
+<a [routerLink]="'/movies/' + movie.id + '/view'">
+  <div class="c-MovieCard">
+    <img [src]="coverUrl + '?w=160'" [alt]="coverAlt" *ngIf="coverUrl">
+    <div class="c-MovieCard__defaultCover" *ngIf="!coverUrl">
+      <!--<font-awesome-icon icon="film" />-->
+      TODO
+    </div>
+    <legend
+      [ngStyle]="{'background': 'linear-gradient(to bottom, ' + coverColorTransparent + ' 0%, ' + coverColorOpaque + ' 20px ,' + coverColorOpaque + ' 40px )' }"
+    >{{movie.localTitle}}</legend>
+  </div>
+</a>
