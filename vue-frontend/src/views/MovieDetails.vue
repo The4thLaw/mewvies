@@ -75,7 +75,7 @@
                     <label>{{ $t('field.movie.actors') }}</label>
                     <div class="v-MovieDetails__value">
                         <span v-for="(actor, index) in topCast" :key="index">
-                            {{ actor.name }} ({{ actor.character }})<template v-if="index != topCast.length - 1">, </template>
+                            {{ actor.name }}<template v-if="actor.character"> ({{ actor.character }})</template><template v-if="index != topCast.length - 1">, </template>
                         </span>
                     </div>
                 </div>
