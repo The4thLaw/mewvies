@@ -201,8 +201,12 @@ export default {
                 this.movie.year = (isTv ? m.first_air_date : m.release_date).substr(0, 4);
                 // TODO: we should get images and list them using https://developers.themoviedb.org/3/movies/get-movie-images
                 // The user would choose the one he wants
-                this.movie.coverUrl = 'https://image.tmdb.org/t/p/original' + m.poster_path;
-                this.movie.backdropUrl = 'https://image.tmdb.org/t/p/original' + m.backdrop_path;
+                if (m.poster_path) {
+                    this.movie.coverUrl = 'https://image.tmdb.org/t/p/original' + m.poster_path;
+                }
+                if (m.backdrop_path) {
+                    this.movie.backdropUrl = 'https://image.tmdb.org/t/p/original' + m.backdrop_path;
+                }
 
                 // Reset the search
                 document.getElementById('searchInput').value = '';
