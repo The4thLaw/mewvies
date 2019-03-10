@@ -42,6 +42,7 @@
                 <MovieListItem v-for="movie in filteredMovieList" v-bind:key="movie.id" v-bind:movie="movie" />
             </ul>
         </div>
+        <div class="c-MovieIndex__count">{{ $t('index.numMatches', [filteredMovieList.length]) }}</div>
     </div>
 </template>
 

@@ -1,6 +1,8 @@
 {
   "actions.searchTMDB": "Rechercher sur TMDB",
 
+  "index.numMatches": "{0} films correspondants aux critères",
+
   "field.movie.localTitle": "Titre",
   "field.movie.originalTitle": "Titre original",
   "field.movie.type": "Type",
