@@ -30,7 +30,6 @@ export default {
 html, body {
   padding: 0;
   margin: 0;
-  overflow: hidden;
 }
 
 #app {
@@ -39,8 +38,6 @@ html, body {
   -moz-osx-font-smoothing: grayscale;
   text-align: center;
   color: #2c3e50;
-  display: flex;
-  height: 100vh;
 }
 
 a {
@@ -59,6 +56,9 @@ a {
   display: flex;
   flex-direction: column;
   box-shadow: rgba(0, 0, 0, 0.5) 0 0 1em;
+  position: fixed;
+  height: 100vh;
+  box-sizing: border-box;
 
   a {
     display: block;
@@ -95,7 +95,6 @@ a {
 #main {
   padding: 1em;
   padding-left: 2em;
-  overflow: auto;
-  flex: 1;
+  margin-left: 5em;
 }
 </style>

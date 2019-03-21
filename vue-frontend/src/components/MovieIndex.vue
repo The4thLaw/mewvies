@@ -160,10 +160,13 @@ export default {
     flex-wrap: wrap;
     align-items: stretch;
     justify-content: space-around;
+    // To counterbalance the space-around stacking with the menu margin
+    margin-left: -2em;
 }
 
 .c-MovieIndex__text-list ul {
     list-style-type: none;
     text-align: left;
+    padding-left: 0;
 }
 </style>

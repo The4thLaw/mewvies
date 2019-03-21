@@ -10,9 +10,11 @@
                 </div>
             </figure>
 
-            <div id="v-MovieDetails__backdrop"
-                :style="'background-image: url(' + backdropUrl + ')'"
-                v-if="backdropUrl">
+            <div id="v-MovieDetails__backdropWrapper">
+                <div id="v-MovieDetails__backdrop"
+                    :style="'background-image: url(' + backdropUrl + ')'"
+                    v-if="backdropUrl">
+            </div>
             </div>
 
             <section>
@@ -256,6 +258,19 @@ export default {
 </script>
 
 <style lang="less">
+body {
+    // To align the backdrop on the body
+    position: relative;
+}
+/* This wrapper prevents scrolling even though the backdrop has negative positioning */
+#v-MovieDetails__backdropWrapper {
+    position: absolute;
+    z-index: -2;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
+}
 #v-MovieDetails__backdrop {
     position: absolute;
     z-index: -1;
