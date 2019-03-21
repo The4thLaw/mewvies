@@ -212,7 +212,12 @@ export default {
                 this.hasNext = !!this.$store.state.indexedMovies[(id + 1).toString()];
 
                 // Set backdrop color
-                document.querySelector('#app').style.setProperty('--backdrop-color', this.movie.backdropSignificantColor);
+                let backdropColor = this.movie.backdropSignificantColor;
+                if (!backdropColor) {
+                    // Use the cover color as fallback
+                    backdropColor = this.movie.coverSignificantColor;
+                }
+                document.querySelector('#app').style.setProperty('--backdrop-color', backdropColor);
             });
         },
 
