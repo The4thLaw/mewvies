@@ -62,7 +62,9 @@ public class MovieService implements IMovieService {
 	@Override
 	@Transactional(readOnly = false, rollbackFor = Exception.class)
 	public void delete(long id) {
-		assertMovieExists(id);
+		Movie movie = assertMovieExists(id);
 		repo.deleteById(id);
+		// Delete the images only if the call to the DB was successful
+		imageService.onDeleteMovie(movie);
 	}
 }

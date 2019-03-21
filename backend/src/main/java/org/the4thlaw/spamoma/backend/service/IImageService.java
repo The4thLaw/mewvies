@@ -8,6 +8,8 @@ import org.the4thlaw.spamoma.backend.model.Movie;
 public interface IImageService {
 	void onSaveMovie(Movie movie);
 
+	void onDeleteMovie(Movie movie);
+
 	Resource getCover(String name, Optional<Integer> width);
 
 	Resource getBackdrop(String name, Optional<Integer> width);

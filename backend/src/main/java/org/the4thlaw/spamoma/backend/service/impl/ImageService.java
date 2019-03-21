@@ -8,8 +8,10 @@ import java.net.URLConnection;
 import java.nio.channels.Channels;
 import java.nio.channels.FileChannel;
 import java.nio.channels.ReadableByteChannel;
+import java.nio.file.FileSystems;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.PathMatcher;
 import java.nio.file.StandardOpenOption;
 import java.util.Optional;
 
@@ -74,6 +76,9 @@ public class ImageService implements IImageService {
 				String[] colors = getColors(downloadedCover);
 				movie.setCoverDominantColor(colors[0]);
 				movie.setCoverSignificantColor(colors[1]);
+			} else if (movie.getCoverUrl() == null) {
+				movie.setCoverDominantColor(null);
+				movie.setCoverSignificantColor(null);
 			}
 		} catch (IOException | ImageProcessingException e) {
 			LOGGER.warn("Failed to download and process the cover at {}", movie.getCoverUrl(), e);
@@ -90,6 +95,9 @@ public class ImageService implements IImageService {
 				String[] colors = getColors(downloadedBackdrop);
 				movie.setBackdropDominantColor(colors[0]);
 				movie.setBackdropSignificantColor(colors[1]);
+			} else if (movie.getBackdropUrl() == null) {
+				movie.setBackdropDominantColor(null);
+				movie.setBackdropSignificantColor(null);
 			}
 		} catch (IOException | ImageProcessingException e) {
 			LOGGER.warn("Failed to download and process the backdrop at {}", movie.getCoverUrl(), e);
@@ -98,6 +106,12 @@ public class ImageService implements IImageService {
 			movie.setBackdropSignificantColor(null);
 		}
 
+	}
+
+	@Override
+	public void onDeleteMovie(Movie movie) {
+		deleteImages(coverPath, movie.getId());
+		deleteImages(backdropPath, movie.getId());
 	}
 
 	/**
@@ -168,6 +182,8 @@ public class ImageService implements IImageService {
 	private static Path downloadImage(Movie movie, String urlStr, Path targetDirectory)
 			throws MalformedURLException, IOException {
 		if (urlStr != null && urlStr.matches("^https?://.*$")) {
+			deleteImages(targetDirectory, movie.getId());
+
 			URL url = new URL(urlStr);
 			ReadableByteChannel srcChannel = Channels.newChannel(url.openStream());
 
@@ -193,6 +209,9 @@ public class ImageService implements IImageService {
 			LOGGER.info("Movie image saved to {}", dstPath);
 
 			return dstPath;
+		} else if (urlStr == null) {
+			// Nothing to download, so we should clear whatever used to exist
+			deleteImages(targetDirectory, movie.getId());
 		}
 		return null;
 	}
@@ -262,6 +281,29 @@ public class ImageService implements IImageService {
 			return ImageIO.read(imagePath.toFile());
 		} catch (IOException e) {
 			throw new ImageProcessingException("Failed to load " + imagePath, e);
+		}
+	}
+
+	private static void deleteImages(Path root, long id) {
+		final PathMatcher pathMatcherRaw = FileSystems.getDefault().getPathMatcher("glob:**/" + id + ".*");
+		final PathMatcher pathMatcherTHumb = FileSystems.getDefault().getPathMatcher("glob:**/" + id + "@*.*");
+
+		try {
+			Files.list(root)//
+					.filter(path -> pathMatcherRaw.matches(path) || pathMatcherTHumb.matches(path))//
+					.forEach(path -> deleteImage(path));
+		} catch (IOException e) {
+			LOGGER.warn("Failed to delete an image or list images to delete", e);
+		}
+
+	}
+
+	private static void deleteImage(Path file) {
+		LOGGER.debug("Deleting image {}", file);
+		try {
+			Files.delete(file);
+		} catch (IOException e) {
+			LOGGER.warn("Failed to delete {}, you could have cache issues", file);
 		}
 	}
 

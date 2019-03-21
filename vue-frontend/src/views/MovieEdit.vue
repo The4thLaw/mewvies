@@ -203,9 +203,13 @@ export default {
                 // The user would choose the one he wants
                 if (m.poster_path) {
                     this.movie.coverUrl = 'https://image.tmdb.org/t/p/original' + m.poster_path;
+                } else {
+                    this.movie.coverUrl = null;
                 }
                 if (m.backdrop_path) {
                     this.movie.backdropUrl = 'https://image.tmdb.org/t/p/original' + m.backdrop_path;
+                } else {
+                    this.movie.backdropUrl = null;
                 }
 
                 // Reset the search
