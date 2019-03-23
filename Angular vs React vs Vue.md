@@ -16,7 +16,7 @@
 | SSR                        | Yes                        | Yes                      | Yes                                       |
 | Native                     | ?                          | React Native, stable     | Weex, incubator<sup>[15]</sup><sup>[14]</sup>                 |
 | Unit tests                 | Karma + Jasmine            | ?                        | Jest                                      |
-| e2e tests                  | Cypress                    | ?                        | Cyoress                                   |
+| e2e tests                  | Cypress                    | ?                        | Cypress                                   |
 | CLI Tools                  | Good                       | Medium                   | Good                                      |
 | VS Code integration        | Good                       | Good                     | Good                                      |
 | Support                    | Google                     | Facebook                 | Community                                 |
