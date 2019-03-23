@@ -28,7 +28,7 @@ module.exports = {
         'no-implied-eval': 'error',
         'no-invalid-this': 'error',
         'no-iterator': 'error',
-        'no-multiple-spaces': 'warn',
+        'no-multi-spaces': 'warn',
         'no-multi-str': 'error',
         'no-proto': 'error',
         'no-return-await': 'error',
@@ -37,7 +37,7 @@ module.exports = {
         'no-throw-literal': 'error',
         'no-unused-expressions': 'error',
         'no-useless-call': 'error',
-        'no-useless-catch': 'error',
+        // 'no-useless-catch': 'error', // v5.11
         'no-useless-concat': 'error',
         'no-useless-return': 'error',
         'radix': 'warn',
@@ -45,6 +45,22 @@ module.exports = {
         'wrap-iife': 'error',
 
         // Style
-        'indent': ['error', 'tab']
+        'indent': ['error', 'tab'],
+        'max-len': ['error', {
+            'code': 120
+        }],
+        'no-tabs': 'off',
+        'space-before-function-paren': ['error', {
+            'anonymous': 'always',
+            'named': 'never',
+            'asyncArrow': 'always'
+        }],
+
+        // Vue
+        'vue/html-indent': ['error', 'tab'],
+        'vue/max-attributes-per-line': ['error', {
+            'singleline': 3,
+            'multiline': 3
+        }]
     }
 }
