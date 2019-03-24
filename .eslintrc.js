@@ -14,8 +14,12 @@ module.exports = {
 		'plugin:vue/recommended'
 	],
 	rules: {
+		// Possible errors
+		// Logging to the console is OK in some cases
+		'no-console': 'off',
+
 		// Best practies
-		'consistent-return': 'warn',
+		'consistent-return': 'error',
 		'curly': 'error',
 		'default-case': 'warn',
 		'dot-location': ['warn', 'property'],
