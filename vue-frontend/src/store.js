@@ -84,7 +84,7 @@ export default new Vuex.Store({
 
 		loadMoviesIfUnset: (context) => {
 			if (context.state.movies.length > 0) {
-				return
+				return undefined
 			}
 
 			// Again, returning the Promise from the dispatch allows us to chain calls
@@ -104,7 +104,7 @@ export default new Vuex.Store({
 						resolve(movie.id)
 					}).catch(reject)
 				}
-				axios.post(apiRoot + 'movies/', movie).then(response => {
+				return axios.post(apiRoot + 'movies/', movie).then(response => {
 					context.commit('addMovie', response.data)
 					resolve(response.data.id)
 				}).catch(reject)
