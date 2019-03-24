@@ -1,17 +1,16 @@
 <template>
-    <div>
-        <MovieIndex type="image" />
-    </div>
+	<div>
+		<MovieIndex type="image" />
+	</div>
 </template>
 
 <script>
 import MovieIndex from '@/components/MovieIndex.vue'
 
 export default {
-    name: 'ImageIndex',
-    components: {
-        MovieIndex
-    },
+	name: 'ImageIndex',
+	components: {
+		MovieIndex
+	}
 }
 </script>
-
