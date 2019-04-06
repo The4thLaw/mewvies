@@ -10,29 +10,29 @@
     "serve-static": "serve -s dist"
   },
   "dependencies": {
-    "@fortawesome/fontawesome-svg-core": "^1.2.14",
-    "@fortawesome/free-solid-svg-icons": "^5.7.1",
-    "@fortawesome/vue-fontawesome": "^0.1.5",
+    "@fortawesome/fontawesome-svg-core": "^1.2.17",
+    "@fortawesome/free-solid-svg-icons": "^5.8.1",
+    "@fortawesome/vue-fontawesome": "^0.1.6",
     "axios": "^0.18.0",
     "hex-to-rgba": "^1.0.2",
     "lodash.debounce": "^4.0.8",
-    "npm": "^6.7.0",
-    "vue": "^2.5.17",
-    "vue-i18n": "^8.0.0",
-    "vue-router": "^3.0.1",
-    "vuex": "^3.0.1"
+    "npm": "^6.9.0",
+    "vue": "^2.6.10",
+    "vue-i18n": "^8.10.0",
+    "vue-router": "^3.0.2",
+    "vuex": "^3.1.0"
   },
   "devDependencies": {
-    "@vue/cli-plugin-babel": "^3.0.4",
-    "@vue/cli-plugin-eslint": "^3.0.4",
-    "@vue/cli-service": "^3.0.4",
-    "@vue/eslint-config-standard": "^3.0.5",
-    "json-server": "^0.14.0",
-    "less": "^3.0.4",
+    "@vue/cli-plugin-babel": "^3.5.5",
+    "@vue/cli-plugin-eslint": "^3.5.1",
+    "@vue/cli-service": "^3.5.3",
+    "@vue/eslint-config-standard": "^3.5.5",
+    "json-server": "^0.14.2",
+    "less": "^3.9.0",
     "less-loader": "^4.1.0",
-    "serve": "^10.0.2",
-    "vue-cli-plugin-i18n": "^0.5.1",
-    "vue-template-compiler": "^2.5.17"
+    "serve": "^10.1.2",
+    "vue-cli-plugin-i18n": "^0.5.2",
+    "vue-template-compiler": "^2.6.10"
   },
   "postcss": {
     "plugins": {
