@@ -43,7 +43,7 @@ html, body {
 
 a {
 	text-decoration: none;
-	text-decoration-skip: ink;
+	text-decoration-skip-ink: auto;
 	color: #393;
 	&:hover {
 		text-decoration: underline;
