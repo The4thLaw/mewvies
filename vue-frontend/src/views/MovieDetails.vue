@@ -283,6 +283,7 @@ body {
 	left: 0;
 	bottom: 0;
 	right: 0;
+	overflow: hidden;
 }
 #v-MovieDetails__backdrop {
 	position: absolute;
