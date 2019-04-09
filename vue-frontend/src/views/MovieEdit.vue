@@ -19,15 +19,24 @@
 					<input id="searchInput" @input="searchTMDB">
 				</div>
 				<ul v-if="tmdbSearchResults" class="v-MovieEdit__searchResults">
+					<!-- TODO: figure out why the click event is not propagated from the child elements -->
 					<li
 						v-for="(searchResult, index) in tmdbSearchResults" :key="searchResult.id"
 						:data-movie_id="searchResult.id" :data-movie_index="index"
 						@click="selectMovie">
 						<template v-if="movie.type === 'MOVIE'">
 							{{ searchResult.title }}
+							<span
+								v-if="searchResult.title !== searchResult.original_title"
+								class="v-MovieEdit__resultOrigTitle">
+								{{ searchResult.original_title }}
+							</span>
 							<span v-if="searchResult.release_date" class="v-MovieEdit__resultYear">
 								({{ searchResult.release_date.substr(0, 4) }})
 							</span>
+							<img
+								v-if="searchResult.poster_path"
+								:src="'http://image.tmdb.org/t/p/w92/' + searchResult.poster_path" >
 						</template>
 						<template v-if="movie.type === 'TV'">
 							{{ searchResult.name} }
@@ -175,6 +184,7 @@ export default {
 					query: e.target.value
 				}
 			}).then(response => {
+				console.log(response.data.results)
 				self.tmdbSearchResults = response.data.results
 			})
 		}, 500)
@@ -259,6 +269,11 @@ export default {
 				width: initial;
 			}
 		}
+	}
+
+	&__resultOrigTitle, &__resultYear {
+		display: block;
+		font-size: 80%;
 	}
 
 	&__links {
