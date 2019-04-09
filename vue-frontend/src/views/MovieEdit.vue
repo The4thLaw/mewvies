@@ -19,11 +19,9 @@
 					<input id="searchInput" @input="searchTMDB">
 				</div>
 				<ul v-if="tmdbSearchResults" class="v-MovieEdit__searchResults">
-					<!-- TODO: figure out why the click event is not propagated from the child elements -->
 					<li
-						v-for="(searchResult, index) in tmdbSearchResults" :key="searchResult.id"
-						:data-movie_id="searchResult.id" :data-movie_index="index"
-						@click="selectMovie">
+						v-for="searchResult in tmdbSearchResults" :key="searchResult.id"
+						@click="selectMovie(searchResult.id)">
 						<template v-if="movie.type === 'MOVIE'">
 							{{ searchResult.title }}
 							<span
@@ -202,9 +200,8 @@ export default {
 			})
 		},
 
-		selectMovie(e) {
+		selectMovie(tmdbid) {
 			const self = this
-			let tmdbid = e.target.dataset.movie_id
 
 			// Re-fetch detailed data
 			axios.get(process.env.VUE_APP_TMDB_API_URL + this.movie.type.toLowerCase() + '/' + tmdbid, {
