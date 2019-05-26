@@ -50,11 +50,13 @@ module.exports = {
 		'wrap-iife': 'error',
 
 		// Style
+		'block-spacing': 'error',
 		'indent': ['error', 'tab'],
 		'max-len': ['error', {
 			'code': 120
 		}],
 		'no-tabs': 'off',
+		'space-before-blocks': 'error',
 		'space-before-function-paren': ['error', {
 			'anonymous': 'always',
 			'named': 'never',
