@@ -3,7 +3,10 @@ module.exports = {
 
 	devServer: {
 		// Route requests to unknown URLs to the Spring Boot backend
-		proxy: 'http://localhost:16073/'
+		proxy: {
+			'/movies': { target: 'http://localhost:16073/' },
+			'/images': { target: 'http://localhost:16073/' }
+		}
 	},
 
 	pluginOptions: {
