@@ -9,9 +9,11 @@
     <link rel="icon" href="${pageContext.request.contextPath}/favicon.ico">
     <title>Movies</title>
     <link href="${pageContext.request.contextPath}/css/${appCssFilename}" rel="preload" as="style">
+    <link href="${pageContext.request.contextPath}/css/${vendorCssFilename}" rel="preload" as="style">
     <link href="${pageContext.request.contextPath}/js/${appJsFilename}" rel="modulepreload" as="script">
     <link href="${pageContext.request.contextPath}/js/${vendorJsFilename}" rel="modulepreload" as="script">
     <link href="${pageContext.request.contextPath}/css/${appCssFilename}" rel="stylesheet">
+    <link href="${pageContext.request.contextPath}/css/${vendorCssFilename}" rel="stylesheet">
 </head>
 <body data-contextRoot="${pageContext.request.contextPath}/" data-apiRoot="${pageContext.request.contextPath}/api/">
     <noscript>

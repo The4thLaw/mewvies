@@ -33,6 +33,10 @@ public class HomeController {
 	private Resource[] vendorLegacyJs;
 	private String vendorLegacyJsFilename;
 
+	@Value("classpath*:public/css/chunk-vendors.*.css")
+	private Resource[] vendorCss;
+	private String vendorCssFilename;
+
 	@PostConstruct
 	private void init() {
 		appJsFilename = assertAndGetResource(appJs, "app.*.js");
@@ -40,6 +44,7 @@ public class HomeController {
 		vendorJsFilename = assertAndGetResource(vendorJs, "chunk-vendors.*.js");
 		appLegacyJsFilename = assertAndGetResource(appLegacyJs, "app-legacy.*.js");
 		vendorLegacyJsFilename = assertAndGetResource(vendorLegacyJs, "chunk-vendors-legacy.*.js");
+		vendorCssFilename = assertAndGetResource(vendorCss, "chunk-vendors.*.css");
 	}
 
 	@GetMapping({ "/", // Regular root
@@ -51,6 +56,7 @@ public class HomeController {
 		model.addAttribute("vendorJsFilename", vendorJsFilename);
 		model.addAttribute("appLegacyJsFilename", appLegacyJsFilename);
 		model.addAttribute("vendorLegacyJsFilename", vendorLegacyJsFilename);
+		model.addAttribute("vendorCssFilename", vendorCssFilename);
 		return "index";
 	}
 
