@@ -1,14 +1,16 @@
 <template>
 	<div class="v-MovieEdit">
 		<form @submit.prevent="saveMovie">
-			<div class="v-MovieEdit__field">
+			<div id="v-MovieEdit__typeField" class="v-MovieEdit__field">
 				<label>{{ $t('field.movie.type') }}</label>
 				<div class="v-MovieEdit__input">
 					<label>
-						<input v-model="movie.type" type="radio" value="MOVIE">{{ $t('field.movie.type.movie') }}
+						<input v-model="movie.type" type="radio" value="MOVIE">
+						{{ $t('field.movie.type.movie') }}
 					</label>
 					<label>
-						<input v-model="movie.type" type="radio" value="TV">{{ $t('field.movie.type.tv') }}
+						<input v-model="movie.type" type="radio" value="TV">
+						{{ $t('field.movie.type.tv') }}
 					</label>
 				</div>
 			</div>
@@ -104,7 +106,9 @@
 
 			<div class="v-MovieEdit__field">
 				<div class="v-MovieEdit__input">
-					<label><input v-model="movie.viewed" type="checkbox">{{ $t('field.movie.viewed') }}</label>
+					<label><input v-model="movie.viewed" type="checkbox">
+						{{ $t('field.movie.viewed') }}
+					</label>
 				</div>
 			</div>
 
@@ -257,6 +261,7 @@ export default {
 		input {
 			font-size: 100%;
 			width: 100%;
+			max-width: 40em;
 
 			&[type='number'] {
 				width: 8em;
@@ -266,7 +271,33 @@ export default {
 			&[type='radio'],
 			&[type='date'] {
 				width: initial;
+				margin-right: 0.25em;
 			}
+		}
+	}
+
+	&__field {
+		margin-bottom: 0.75em;
+
+		ul {
+			list-style-type: none;
+			padding: 0;
+			margin: 0;
+		}
+	}
+
+	&__searchResults {
+		display: flex;
+		flex-flow: row wrap;
+		margin-top: 0.5em !important;
+		padding: 0.5em !important;
+		border: 1px dashed #512da8;
+
+		li {
+			width: 12em;
+			margin-bottom: 1em;
+			margin-right: 1em;
+			cursor: pointer;
 		}
 	}
 
@@ -287,5 +318,9 @@ export default {
 			text-align: right;
 		}
 	}
+}
+
+#v-MovieEdit__typeField label {
+	margin-right: 1em;
 }
 </style>

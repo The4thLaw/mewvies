@@ -28,6 +28,10 @@ export default {
 </script>
 
 <style lang="less">
+@defaultColor: #512da8;
+@defaultContrast: #fff;
+@defaultRadius: 3px;
+
 #app {
 	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
 		Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
@@ -69,7 +73,7 @@ a {
 
 		}*/
 		svg {
-			color: var(--backdrop-color, #512da8);
+			color: var(--backdrop-color, @defaultColor);
 		}
 	}
 
@@ -94,5 +98,56 @@ a {
 	padding: 1em;
 	padding-left: 2em;
 	margin-left: 5em;
+}
+
+/*
+ * Generic styles for forms
+ */
+button,
+[type="button"],
+[type="reset"],
+[type="submit"] {
+	background: linear-gradient(to right, @defaultColor, lighten(@defaultColor, 30%)) border-box;
+	color: @defaultContrast;
+	border: 0;
+	padding: 0.5em 1em;
+	border-radius: @defaultRadius;
+	margin: 0.5em 0;
+	font-size: 80%;
+	font-weight: bold;
+	outline: none;
+	background-size: 200% 100%;
+	cursor: pointer;
+
+	&:hover {
+		animation: BackgroundPanning 5s ease infinite;
+	}
+}
+
+input {
+	padding: 0.25em;
+	outline: none;
+
+	/* border-width defines the width the blue gradient background (3) */
+	border: 1px solid transparent;
+	border-radius: 0.25em;
+
+	background:
+		/* inside color */
+		linear-gradient(to bottom, #fff, #fff) padding-box,
+		/* border gradient */
+		linear-gradient(to right, @defaultColor, lighten(@defaultColor, 30%)) border-box;
+
+	&:focus {
+		background-size: 400% 100%;
+		animation: BackgroundPanning 5s ease infinite;
+	}
+}
+
+/* Inspired from https://www.stefanjudis.com/today-i-learned/background-clip-is-configurable-for-every-background-gradient-separately/ */
+@keyframes BackgroundPanning {
+	0% { background-position: 0% 50%; }
+	50% { background-position: 100% 50%; }
+	100% { background-position: 0% 50%; }
 }
 </style>
