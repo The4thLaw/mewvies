@@ -29,8 +29,8 @@ export default {
 
 <style lang="less">
 #app {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-    Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+		Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
 	-webkit-font-smoothing: antialiased;
 	-moz-osx-font-smoothing: grayscale;
 	text-align: center;
@@ -41,6 +41,7 @@ a {
 	text-decoration: none;
 	text-decoration-skip-ink: auto;
 	color: #393;
+
 	&:hover {
 		text-decoration: underline;
 	}
@@ -48,7 +49,7 @@ a {
 
 #nav {
 	padding: 0.25em;
-	background: var(--backdrop-color, #ddd);
+	background: var(--backdrop-color, #512da8);
 	transition: background-color 1s ease;
 	display: flex;
 	flex-direction: column;
@@ -68,7 +69,7 @@ a {
 
 		}*/
 		svg {
-			color: var(--backdrop-color, #ddd);
+			color: var(--backdrop-color, #512da8);
 		}
 	}
 

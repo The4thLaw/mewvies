@@ -306,7 +306,7 @@ body {
 		font-style: italic;
 		margin: 0 0 2em 0;
 		padding: 0 0 0 1em;
-		border-left: 3px solid var(--backdrop-color, #ddd);
+		border-left: 3px solid var(--backdrop-color, #512da8);
 	}
 
 	figure {
