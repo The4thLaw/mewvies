@@ -15,7 +15,7 @@
 </template>
 
 <script>
-import { appVersion } from '@/myenv';
+import { appVersion } from '@/myenv'
 
 export default {
 	data() {
