@@ -13,6 +13,12 @@
 				"language": "vue"
 			}
 		],
+
+		"stylelint.enable": true,
+		"css.validate": false,
+		"scss.validate": false,
+		"less.validate": false,
+
 		"editor.tabSize": 4
 	}
 }

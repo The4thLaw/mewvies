@@ -31,6 +31,8 @@
     "less": "^3.9.0",
     "less-loader": "^4.1.0",
     "serve": "^10.1.2",
+    "stylelint": "^10.0.1",
+    "stylelint-config-standard": "^18.3.0",
     "vue-cli-plugin-i18n": "^0.5.2",
     "vue-template-compiler": "^2.6.10"
   },

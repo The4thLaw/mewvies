@@ -262,13 +262,16 @@ export default {
 				width: 8em;
 			}
 
-			&[type='checkbox'], &[type='radio'], &[type='date'] {
+			&[type='checkbox'],
+			&[type='radio'],
+			&[type='date'] {
 				width: initial;
 			}
 		}
 	}
 
-	&__resultOrigTitle, &__resultYear {
+	&__resultOrigTitle,
+	&__resultYear {
 		display: block;
 		font-size: 80%;
 	}
