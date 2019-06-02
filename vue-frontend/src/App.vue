@@ -16,6 +16,7 @@
 
 <script>
 import { appVersion } from '@/myenv'
+import 'normalize.css'
 
 export default {
 	data() {
@@ -27,11 +28,6 @@ export default {
 </script>
 
 <style lang="less">
-html, body {
-	padding: 0;
-	margin: 0;
-}
-
 #app {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
     Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";

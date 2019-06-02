@@ -328,8 +328,6 @@ body {
 
 	&__title {
 		margin: 0;
-		padding: 0;
-		font-size: 200%;
 	}
 
 	&__details {
