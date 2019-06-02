@@ -6,6 +6,7 @@
     "serve": "vue-cli-service serve",
     "build": "vue-cli-service build --modern",
     "lint": "vue-cli-service lint",
+    "lint:css": "stylelint 'src/**/*.vue'",
     "fake-api": "json-server --watch ../sample-data.json --routes ../routes.json",
     "serve-static": "serve -s dist"
   },
