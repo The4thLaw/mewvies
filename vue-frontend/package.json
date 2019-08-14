@@ -17,6 +17,7 @@
     "@fortawesome/vue-fontawesome": "^0.1.6",
     "axios": "^0.18.0",
     "hex-to-rgba": "^1.0.2",
+    "is-dark-color": "^1.2.0",
     "lodash.debounce": "^4.0.8",
     "normalize.css": "^8.0.1",
     "npm": "^6.9.0",

@@ -53,7 +53,7 @@ a {
 
 #nav {
 	padding: 0.25em;
-	background: var(--backdrop-color, #512da8);
+	background: var(--backdrop-color, @defaultColor);
 	transition: background-color 1s ease;
 	display: flex;
 	flex-direction: column;
@@ -69,20 +69,19 @@ a {
 		text-decoration: none;
 		font-size: 200%;
 
-		/*&.router-link-exact-active {
+		/* &.router-link-exact-active {
 
-		}*/
+		} */
 		svg {
-			color: var(--backdrop-color, @defaultColor);
+			color: var(--backdrop-contrast-color, @defaultContrast);
+			transition: color 1s ease;
 		}
 	}
 
-	a, .App__version {
-		/* From https://css-tricks.com/methods-contrasting-text-backgrounds/ */
-		filter: invert(1) grayscale(1) contrast(100);
-		background: inherit;
-		background-clip: text;
-		color: transparent;
+	a,
+	.App__version {
+		color: var(--backdrop-contrast-color, @defaultContrast);
+		transition: color 1s ease;
 	}
 
 	.App__spacer {

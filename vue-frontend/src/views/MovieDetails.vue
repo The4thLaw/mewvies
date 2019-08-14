@@ -120,6 +120,7 @@
 
 <script>
 import axios from 'axios'
+import isDarkColor from 'is-dark-color'
 import { minutesToHM } from '@/functions'
 import { contextRoot } from '@/myenv'
 
@@ -211,6 +212,7 @@ export default {
 	beforeRouteLeave(to, from, next) {
 		// Clear the backdrop color
 		document.querySelector('#app').style.removeProperty('--backdrop-color')
+		document.querySelector('#app').style.removeProperty('--backdrop-contrast-color')
 		next()
 	},
 
@@ -232,7 +234,9 @@ export default {
 					// Use the cover color as fallback
 					backdropColor = this.movie.coverSignificantColor
 				}
+				let backdropContrast = isDarkColor(backdropColor) ? '#fff' : '#000'
 				document.querySelector('#app').style.setProperty('--backdrop-color', backdropColor)
+				document.querySelector('#app').style.setProperty('--backdrop-contrast-color', backdropContrast)
 			})
 		},
 
