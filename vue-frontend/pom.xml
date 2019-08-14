@@ -74,7 +74,7 @@
 							<nodeVersion>${js.node.version}</nodeVersion>
 						</configuration>
 					</execution>
-					
+
 					<!-- Install all project dependencies -->
 					<execution>
 						<id>npm install</id>
@@ -83,6 +83,17 @@
 						</goals>
 						<configuration>
 							<arguments>install</arguments>
+						</configuration>
+					</execution>
+
+					<!-- Sync the version from the POM to the package.json automatically -->
+					<execution>
+						<id>sync version to package.json</id>
+						<goals>
+							<goal>npm</goal>
+						</goals>
+						<configuration>
+							<arguments>run sync-pom-version</arguments>
 						</configuration>
 					</execution>
 					
