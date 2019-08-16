@@ -1,4 +1,6 @@
 {
+	"app.titleTemplate": "%s — Films",
+
 	"actions.searchTMDB": "Rechercher sur TMDB",
 
 	"index.numMatches": "{0} films correspondants aux critères",
@@ -38,9 +40,10 @@
 	"field.movie.directing": "Réalisation",
 	"field.movie.overview": "Synopsis",
 
-	"nav.top.images": "Images",
-	"nav.top.text": "Texte",
-	"nav.top.add": "Add",
+	"nav.top.home": "Accueil",
+	"nav.top.images": "Index des couvertures",
+	"nav.top.text": "Index textuel",
+	"nav.top.add": "Ajouter un film",
 
 	"button.movie.edit": "Modifier",
 	"button.movie.delete": "Supprimer",

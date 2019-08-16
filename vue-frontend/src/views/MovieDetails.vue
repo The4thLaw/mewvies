@@ -128,6 +128,12 @@ import { contextRoot } from '@/myenv'
 export default {
 	name: 'MovieDetails',
 
+	metaInfo() {
+		return {
+			title: this.movie.localTitle
+		}
+	},
+
 	data() {
 		return {
 			movie: {},

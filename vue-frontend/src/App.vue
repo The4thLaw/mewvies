@@ -19,6 +19,15 @@ import { appVersion } from '@/myenv'
 import 'normalize.css'
 
 export default {
+	name: 'App',
+
+	metaInfo() {
+		return {
+			title: this.$t('nav.top.home'),
+			titleTemplate: this.$t('app.titleTemplate')
+		}
+	},
+
 	data() {
 		return {
 			appVersion: appVersion

@@ -1,4 +1,5 @@
 import Vue from 'vue'
+import VueMeta from 'vue-meta'
 import Router from 'vue-router'
 import ImageIndex from '@/views/ImageIndex'
 import MovieDetails from '@/views/MovieDetails'
@@ -7,6 +8,7 @@ import TextIndex from '@/views/TextIndex'
 import { contextRoot } from '@/myenv'
 
 Vue.use(Router)
+Vue.use(VueMeta)
 
 console.log('Router base will be: ' + window.location.pathname)
 

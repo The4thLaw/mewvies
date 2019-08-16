@@ -146,6 +146,14 @@ import { apiRoot } from '@/myenv'
 export default {
 	name: 'MovieEdit',
 
+	metaInfo() {
+		return {
+			title: this.movie.id
+				? this.movie.localTitle
+				: this.$t('nav.top.add')
+		}
+	},
+
 	data() {
 		return {
 			movie: {
