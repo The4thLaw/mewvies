@@ -19,6 +19,7 @@
 	<scm>
 		<url>https://github.com/The4thLaw/spa-movie-manager</url>
 		<connection>scm:git:ssh://git@github.com:The4thLaw/spa-movie-manager.git</connection>
+		<developerConnection>scm:git:ssh://git@github.com:The4thLaw/spa-movie-manager.git</developerConnection>
 	</scm>
 
 	<properties>
