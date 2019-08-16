@@ -18,7 +18,7 @@
 	<description>This is the parent POM for the SPA Movie Manager project</description>
 	<scm>
 		<url>https://github.com/The4thLaw/spa-movie-manager</url>
-		<connection>scm:git:https://github.com/The4thLaw/spa-movie-manager.git</connection>
+		<connection>scm:git:ssh://git@github.com:The4thLaw/spa-movie-manager.git</connection>
 	</scm>
 
 	<properties>
