@@ -17,6 +17,12 @@
 					{{ $t('field.movie.duration.filter.minutes') }}
 				</div>
 				<div class="c-MovieIndex__filter">
+					{{ $t('field.movie.year') }}: {{ $t('field.movie.year.filter.between') }}
+					<input v-model="filters.minYear" type="number">
+					{{ $t('field.movie.year.filter.and') }}
+					<input v-model="filters.maxYear" type="number">
+				</div>
+				<div class="c-MovieIndex__filter">
 					{{ $t('field.movie.medium') }}:
 					<label><input v-model="filters.mediumBD" type="checkbox">Blu-Ray</label>
 					<label><input v-model="filters.mediumDVD" type="checkbox">DVD</label>
@@ -48,7 +54,6 @@
 						{{ $t('field.movie.viewed.negate') }}
 					</label>
 				</div>
-				<!-- TODO: Add filters for type, remove for year -->
 			</div>
 		</transition>
 		<div v-if="type === 'image'" class="c-MovieIndex__card-list">
@@ -86,12 +91,14 @@ export default {
 
 	data() {
 		return {
-			showFilters: true,
+			showFilters: false,
 
 			filters: {
 				title: '',
 				minDuration: '',
 				maxDuration: '',
+				minYear: '',
+				maxYear: '',
 				subtitled: false,
 				viewed: false,
 				mediumBD: true,
@@ -147,6 +154,12 @@ export default {
 						return false
 					}
 					if (this.filters.maxDuration && this.filters.maxDuration < movie.duration) {
+						return false
+					}
+					if (this.filters.minYear && this.filters.minYear > movie.year) {
+						return false
+					}
+					if (this.filters.maxYear && this.filters.maxYear < movie.year) {
 						return false
 					}
 					if (this.filters.subtitled && !movie.subtitled) {
