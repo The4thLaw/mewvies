@@ -152,10 +152,38 @@ input {
 	}
 }
 
-/* Inspired from https://www.stefanjudis.com/today-i-learned/background-clip-is-configurable-for-every-background-gradient-separately/ */
+/* Inspired from
+https://www.stefanjudis.com/today-i-learned/background-clip-is-configurable-for-every-background-gradient-separately/ */
 @keyframes BackgroundPanning {
 	0% { background-position: 0% 50%; }
 	50% { background-position: 100% 50%; }
 	100% { background-position: 0% 50%; }
+}
+
+/* Transition to slide things in or out of view
+ * Inspired from https://codepen.io/kdydesign/pen/VrQZqx
+ */
+.slideIn-enter-active {
+	transition-duration: 0.2s;
+	transition-timing-function: ease-in;
+}
+
+.slideIn-leave-active {
+	transition-duration: 0.2s;
+	transition-timing-function: cubic-bezier(0, 1, 0.5, 1);
+}
+
+.slideIn-enter-to,
+.slideIn-leave {
+	opacity: 1;
+	max-height: 100px;
+	overflow: hidden;
+}
+
+.slideIn-enter,
+.slideIn-leave-to {
+	opacity: 0;
+	overflow: hidden;
+	max-height: 0;
 }
 </style>

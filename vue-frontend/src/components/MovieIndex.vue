@@ -3,52 +3,54 @@
 		<div class="c-MovieIndex__actions">
 			<span @click="showFilters =! showFilters">Afficher / Masquer les filtres</span>
 		</div>
-		<div v-if="showFilters" class="c-MovieIndex__filters">
-			<div class="c-MovieIndex__filter">
-				{{ $t('field.movie.localTitle') }}:
-				<input v-model="filters.title" type="text">
+		<transition name="slideIn">
+			<div v-if="showFilters" class="c-MovieIndex__filters">
+				<div class="c-MovieIndex__filter">
+					{{ $t('field.movie.localTitle') }}:
+					<input v-model="filters.title" type="text">
+				</div>
+				<div class="c-MovieIndex__filter">
+					{{ $t('field.movie.duration') }}: {{ $t('field.movie.duration.filter.between') }}
+					<input v-model="filters.minDuration" type="number">
+					{{ $t('field.movie.duration.filter.and') }}
+					<input v-model="filters.maxDuration" type="number">
+					{{ $t('field.movie.duration.filter.minutes') }}
+				</div>
+				<div class="c-MovieIndex__filter">
+					{{ $t('field.movie.medium') }}:
+					<label><input v-model="filters.mediumBD" type="checkbox">Blu-Ray</label>
+					<label><input v-model="filters.mediumDVD" type="checkbox">DVD</label>
+					<label><input v-model="filters.mediumDVDRip" type="checkbox">DVD Rip</label>
+					<label><input v-model="filters.mediumAVI" type="checkbox">AVI</label>
+				</div>
+				<div class="c-MovieIndex__filter">
+					{{ $t('field.movie.type') }}:
+					<label>
+						<input v-model="filters.movieType" type="radio" value="MOVIE">
+						{{ $t('field.movie.type.movie') }}
+					</label>
+					<label>
+						<input v-model="filters.movieType" type="radio" value="TV">
+						{{ $t('field.movie.type.tv') }}
+					</label>
+					<label>
+						<input v-model="filters.movieType" type="radio" value="">
+						{{ $t('field.movie.type.all') }}
+					</label>
+				</div>
+				<div class="c-MovieIndex__filter">
+					<label for="filters-subs">
+						<input id="filter-subs" v-model="filters.subtitled" type="checkbox">
+						{{ $t('field.movie.versions.value.subtitled') }}
+					</label>
+					<label for="filters-viewed">
+						<input id="filter-viewed" v-model="filters.viewed" type="checkbox">
+						{{ $t('field.movie.viewed.negate') }}
+					</label>
+				</div>
+				<!-- TODO: Add filters for type, remove for year -->
 			</div>
-			<div class="c-MovieIndex__filter">
-				{{ $t('field.movie.duration') }}: {{ $t('field.movie.duration.filter.between') }}
-				<input v-model="filters.minDuration" type="number">
-				{{ $t('field.movie.duration.filter.and') }}
-				<input v-model="filters.maxDuration" type="number">
-				{{ $t('field.movie.duration.filter.minutes') }}
-			</div>
-			<div class="c-MovieIndex__filter">
-				{{ $t('field.movie.medium') }}:
-				<label><input v-model="filters.mediumBD" type="checkbox">Blu-Ray</label>
-				<label><input v-model="filters.mediumDVD" type="checkbox">DVD</label>
-				<label><input v-model="filters.mediumDVDRip" type="checkbox">DVD Rip</label>
-				<label><input v-model="filters.mediumAVI" type="checkbox">AVI</label>
-			</div>
-			<div class="c-MovieIndex__filter">
-				{{ $t('field.movie.type') }}:
-				<label>
-					<input v-model="filters.movieType" type="radio" value="MOVIE">
-					{{ $t('field.movie.type.movie') }}
-				</label>
-				<label>
-					<input v-model="filters.movieType" type="radio" value="TV">
-					{{ $t('field.movie.type.tv') }}
-				</label>
-				<label>
-					<input v-model="filters.movieType" type="radio" value="">
-					{{ $t('field.movie.type.all') }}
-				</label>
-			</div>
-			<div class="c-MovieIndex__filter">
-				<label for="filters-subs">
-					<input id="filter-subs" v-model="filters.subtitled" type="checkbox">
-					{{ $t('field.movie.versions.value.subtitled') }}
-				</label>
-				<label for="filters-viewed">
-					<input id="filter-viewed" v-model="filters.viewed" type="checkbox">
-					{{ $t('field.movie.viewed.negate') }}
-				</label>
-			</div>
-			<!-- TODO: Add filters for type, remove for year -->
-		</div>
+		</transition>
 		<div v-if="type === 'image'" class="c-MovieIndex__card-list">
 			<MovieCard v-for="movie in filteredMovieList" :key="movie.id" :movie="movie" />
 		</div>
