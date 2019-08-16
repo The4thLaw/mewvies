@@ -18,8 +18,8 @@
 	<description>This is the parent POM for the SPA Movie Manager project</description>
 	<scm>
 		<url>https://github.com/The4thLaw/spa-movie-manager</url>
-		<connection>scm:git:ssh://git@github.com:The4thLaw/spa-movie-manager.git</connection>
-		<developerConnection>scm:git:ssh://git@github.com:The4thLaw/spa-movie-manager.git</developerConnection>
+		<connection>scm:git:ssh://git@github.com/The4thLaw/spa-movie-manager.git</connection>
+		<developerConnection>scm:git:ssh://git@github.com/The4thLaw/spa-movie-manager.git</developerConnection>
 	</scm>
 
 	<properties>
@@ -44,7 +44,7 @@
 						<tagNameFormat>v@{project.version}</tagNameFormat>
 						<pushChanges>false</pushChanges>
 						<autoVersionSubmodules>true</autoVersionSubmodules>
-						<preparationGoals>clean verify scm:checkin -Dmessage="[maven-release-plugin] Version update in package.json"</preparationGoals>
+						<preparationGoals>clean verify scm:checkin -DpushChanges=false -Dincludes=**/*.json -Dmessage="[maven-release-plugin] Version update in package.json"</preparationGoals>
 					</configuration>
 				</plugin>
 			</plugins>
