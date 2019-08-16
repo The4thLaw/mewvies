@@ -23,6 +23,21 @@
 				<label><input v-model="filters.mediumAVI" type="checkbox">AVI</label>
 			</div>
 			<div class="c-MovieIndex__filter">
+				{{ $t('field.movie.type') }}:
+				<label>
+					<input v-model="filters.movieType" type="radio" value="MOVIE">
+					{{ $t('field.movie.type.movie') }}
+				</label>
+				<label>
+					<input v-model="filters.movieType" type="radio" value="TV">
+					{{ $t('field.movie.type.tv') }}
+				</label>
+				<label>
+					<input v-model="filters.movieType" type="radio" value="">
+					{{ $t('field.movie.type.all') }}
+				</label>
+			</div>
+			<div class="c-MovieIndex__filter">
 				<label for="filters-subs">
 					<input id="filter-subs" v-model="filters.subtitled" type="checkbox">
 					{{ $t('field.movie.versions.value.subtitled') }}
@@ -80,7 +95,8 @@ export default {
 				mediumBD: true,
 				mediumDVD: true,
 				mediumDVDRip: false,
-				mediumAVI: false
+				mediumAVI: false,
+				movieType: ''
 			}
 		}
 	},
@@ -93,6 +109,17 @@ export default {
 			if (this.filters.mediumDVDRip) media.push('DVD Rip')
 			if (this.filters.mediumAVI) media.push('AVI')
 			return media
+		},
+
+		availableTypes() {
+			let types = []
+			if (this.filters.movieType === '' || this.filters.movieType === 'MOVIE') {
+				types.push('MOVIE')
+			}
+			if (this.filters.movieType === '' || this.filters.movieType === 'TV') {
+				types.push('TV')
+			}
+			return types
 		},
 
 		// See https://vuex.vuejs.org/guide/state.html#object-spread-operator
@@ -127,6 +154,9 @@ export default {
 						return false
 					}
 					if (!this.availableMedia.includes(movie.medium)) {
+						return false
+					}
+					if (!this.availableTypes.includes(movie.type)) {
 						return false
 					}
 					return true

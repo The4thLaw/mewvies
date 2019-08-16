@@ -10,6 +10,7 @@
 	"field.movie.type": "Type",
 	"field.movie.type.movie": "Film",
 	"field.movie.type.tv": "Série",
+	"field.movie.type.all": "Tous",
 	"field.movie.duration": "Durée",
 	"field.movie.duration.edit": "Durée (minutes)",
 	"field.movie.duration.value.h": "{hours}h",
