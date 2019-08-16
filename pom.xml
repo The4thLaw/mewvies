@@ -43,6 +43,7 @@
 						<tagNameFormat>v@{project.version}</tagNameFormat>
 						<pushChanges>false</pushChanges>
 						<autoVersionSubmodules>true</autoVersionSubmodules>
+						<preparationGoals>clean verify scm:checkin -Dmessage="[maven-release-plugin] Version update in package.json"</preparationGoals>
 					</configuration>
 				</plugin>
 			</plugins>
