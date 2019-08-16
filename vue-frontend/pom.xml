@@ -4,7 +4,7 @@
 	<parent>
 		<groupId>org.the4thlaw</groupId>
 		<artifactId>spamoma</artifactId>
-		<version>1.2.0</version>
+		<version>1.3.0-SNAPSHOT</version>
 	</parent>
 
 	<artifactId>spamoma-frontend-vue</artifactId>
