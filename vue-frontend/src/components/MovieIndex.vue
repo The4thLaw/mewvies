@@ -205,8 +205,11 @@ export default {
 	flex-wrap: wrap;
 	align-items: stretch;
 	justify-content: space-around;
-	// To counterbalance the space-around stacking with the menu margin
-	margin-left: -2em;
+
+	@media screen and (min-width: 451px) {
+		// To counterbalance the space-around stacking with the menu margin
+		margin-left: -1em;
+	}
 }
 
 .c-MovieIndex__text-list ul {

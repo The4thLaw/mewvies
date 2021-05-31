@@ -109,6 +109,20 @@ a {
 	margin-left: 5em;
 }
 
+@media screen and (max-width: 450px) {
+	#nav {
+		flex-direction: row;
+		width: 100vw;
+		height: auto;
+		position: static;
+	}
+
+	#main {
+		margin-left: 0;
+		padding: 1em 0.5em;
+	}
+}
+
 /*
  * Generic styles for forms
  */

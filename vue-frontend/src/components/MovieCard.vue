@@ -56,7 +56,7 @@ export default {
 
 .c-MovieCard {
 	flex: 1;
-	padding: 2em;
+	padding: 2em 1em;
 	position: relative;
 
 	&__defaultCover {
@@ -81,6 +81,12 @@ export default {
 			1px -1px 0 #444,
 			-1px 1px 0 #444,
 			1px 1px 0 #444;
+	}
+}
+
+@media screen and (max-width: 450px) {
+	.c-MovieCard {
+		padding: 1.5em 0.75em;
 	}
 }
 </style>

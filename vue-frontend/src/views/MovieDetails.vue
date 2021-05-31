@@ -285,6 +285,7 @@ body {
 	// To align the backdrop on the body
 	position: relative;
 }
+
 /* This wrapper prevents scrolling even though the backdrop has negative positioning */
 #v-MovieDetails__backdropWrapper {
 	position: absolute;
@@ -295,6 +296,7 @@ body {
 	right: 0;
 	overflow: hidden;
 }
+
 #v-MovieDetails__backdrop {
 	position: absolute;
 	z-index: -1;
@@ -321,6 +323,7 @@ body {
 
 	figure {
 		margin: 0;
+
 		img {
 			width: 300px; /* Allow the browser to reserve the space */
 		}
@@ -386,6 +389,20 @@ body {
 
 		.v-MovieDetails__buttons :first-child {
 			margin-right: 1em;
+		}
+	}
+}
+
+@media screen and (max-width: 450px) {
+	.v-MovieDetails {
+		flex-direction: column;
+
+		figure {
+			margin: auto;
+		}
+
+		section {
+			padding: 0;
 		}
 	}
 }
