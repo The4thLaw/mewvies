@@ -10,27 +10,27 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
-import org.junit.Test;
-import org.junit.runner.RunWith;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.MediaType;
-import org.springframework.test.context.junit4.SpringRunner;
+import org.springframework.test.context.junit.jupiter.SpringExtension;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.transaction.annotation.Transactional;
 import org.the4thlaw.spamoma.backend.SpamomaBackendApplication;
 
-@RunWith(SpringRunner.class)
 @SpringBootTest(classes = SpamomaBackendApplication.class)
 @AutoConfigureMockMvc
 @Transactional
-public class MovieRestControllerIT {
+@ExtendWith(SpringExtension.class)
+class MovieRestControllerIT {
 	@Autowired
 	private MockMvc mvc;
 
 	@Test
-	public void listMovies() throws Exception {
+	void listMovies() throws Exception {
 		// TODO: check ordering
 		mvc.perform(get("/api/movies/")//
 				.contentType(MediaType.APPLICATION_JSON))
@@ -42,7 +42,7 @@ public class MovieRestControllerIT {
 	}
 
 	@Test
-	public void getMovie() throws Exception {
+	void getMovie() throws Exception {
 		mvc.perform(get("/api/movies/1")//
 				.contentType(MediaType.APPLICATION_JSON))
 
@@ -53,7 +53,7 @@ public class MovieRestControllerIT {
 	}
 
 	@Test
-	public void notFoundHandlers() throws Exception {
+	void notFoundHandlers() throws Exception {
 		mvc.perform(get("/api/movies/42")//
 				.contentType(MediaType.APPLICATION_JSON))//
 				.andExpect(status().isNotFound());
@@ -67,7 +67,7 @@ public class MovieRestControllerIT {
 	}
 
 	@Test
-	public void saveNewMovie() throws Exception {
+	void saveNewMovie() throws Exception {
 		mvc.perform(post("/api/movies/").contentType(MediaType.APPLICATION_JSON).content(//
 				"{ \"tmdbid\": 38050,\n" + //
 						"\"localTitle\": \"L'Agence\",\n" + //
@@ -93,7 +93,7 @@ public class MovieRestControllerIT {
 	}
 
 	@Test
-	public void updateMovie() throws Exception {
+	void updateMovie() throws Exception {
 		mvc.perform(put("/api/movies/2").contentType(MediaType.APPLICATION_JSON).content(//
 				"{ \"id\": 2, \"originalTitle\": \"Pacific Rim 2\", \"localTitle\": \"Pacific Rim 2\", \"type\": \"MOVIE\" }"))
 
@@ -104,7 +104,7 @@ public class MovieRestControllerIT {
 	}
 
 	@Test
-	public void deleteMovie() throws Exception {
+	void deleteMovie() throws Exception {
 		mvc.perform(delete("/api/movies/2"))//
 				.andExpect(status().isOk());
 
