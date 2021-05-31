@@ -5,13 +5,23 @@
 		}
 	],
 	"settings": {
+		"files.exclude": {
+			"**/.classpath": true,
+			"**/.project": true,
+			"**/.settings": true,
+			"**/.factorypath": true
+		},
+
 		"java.configuration.updateBuildConfiguration": "interactive",
+		// See https://github.com/vuejs/eslint-plugin-vue/issues/976
+		"eslint.workingDirectories": [
+			"./vue-frontend"
+		],
 		"eslint.validate": [
 			"javascript",
 			"javascriptreact",
-			{
-				"language": "vue"
-			}
+			"vue",
+			"html"
 		],
 
 		"stylelint.enable": true,
@@ -19,6 +29,17 @@
 		"scss.validate": false,
 		"less.validate": false,
 
-		"editor.tabSize": 4
+		"editor.tabSize": 4,
+
+		"i18n-ally.forceEnabled": true,
+		"i18n-ally.localesPaths": "vue-frontend/src/locales",
+
+		"files.watcherExclude": {
+			"**/target/**": true
+		},
+		"search.exclude": {
+			"**/target": true
+		},
+		"files.eol": "\n"
 	}
 }
