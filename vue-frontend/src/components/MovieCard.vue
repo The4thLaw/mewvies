@@ -1,7 +1,7 @@
 <template>
 	<router-link :to="`/movies/${movie.id}/view`">
 		<div class="c-MovieCard">
-			<img v-if="coverUrl" :src="coverUrl + '?w=160'" :alt="coverAlt">
+			<img v-if="coverUrl" :src="coverUrl + '?w=160'" :alt="coverAlt" loading="lazy">
 			<div v-if="!coverUrl" class="c-MovieCard__defaultCover">
 				<font-awesome-icon icon="film" />
 			</div>
@@ -36,13 +36,13 @@ export default {
 			if (!this.movie.coverDominantColor) {
 				return 'rgba(128, 128, 128, 1)'
 			}
-			return hexToRgba(this.movie.coverDominantColor, '1')
+			return hexToRgba(this.movie.coverDominantColor, 1)
 		},
 		coverColorTransparent() {
 			if (!this.movie.coverDominantColor) {
 				return 'rgba(128, 128, 128, 0)'
 			}
-			return hexToRgba(this.movie.coverDominantColor, '0')
+			return hexToRgba(this.movie.coverDominantColor, 0)
 		},
 		coverAlt() {
 			return this.movie.localTitle
