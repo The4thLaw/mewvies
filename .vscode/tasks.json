@@ -1,0 +1,35 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Maven install (skip tests)",
+			"type": "shell",
+			"command": "./mvnw -B install -DskipTests",
+			"group": "build"
+		},
+		{
+			"label": "Maven install (with tests)",
+			"type": "shell",
+			"command": "./mvnw -B install",
+			"group": "build"
+		},
+		{
+			"label": "Maven clean",
+			"type": "shell",
+			"command": "./mvnw -B clean",
+			"group": "build"
+		},
+		{
+			"label": "Maven clean install with coverage",
+			"type": "shell",
+			"command": "./mvnw -B clean install -Pcoverage",
+			"group": "build"
+		},
+		{
+			"label": "Maven check dependencies",
+			"type": "shell",
+			"command": "./mvnw -B site check-deps -DskipTests",
+			"group": "build"
+		}
+	]
+}

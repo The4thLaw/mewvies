@@ -1,0 +1,67 @@
+{
+	"files.exclude": {
+		"**/.classpath": true,
+		"**/.project": true,
+		"**/.settings": true,
+		"**/.factorypath": true
+	},
+	"files.watcherExclude": {
+		"**/target/**": true
+	},
+	"search.exclude": {
+		"**/target": true
+	},
+
+	"editor.tabSize": 4,
+
+	"java.configuration.updateBuildConfiguration": "automatic",
+	// See https://github.com/vuejs/eslint-plugin-vue/issues/976
+	"eslint.workingDirectories": [
+		"./vue-frontend"
+	],
+	"eslint.validate": [
+		"javascript",
+		"vue",
+		"html"
+	],
+
+	"stylelint.enable": true,
+	"css.validate": false,
+	"scss.validate": false,
+	"less.validate": false,
+	"stylelint.validate": [
+		"vue"
+	],
+
+	"i18n-ally.forceEnabled": true,
+	"i18n-ally.localesPaths": "vue-frontend/src/locales",
+
+	"[java][json]": {
+		"editor.formatOnSave": true
+	},
+	"java.format.settings.url": ".vscode/eclipse-formatter.xml",
+
+	"editor.codeActionsOnSave": {
+		"source.organizeImports": "explicit"
+	},
+	"editor.insertSpaces": false,
+	"files.eol": "\n",
+	"java.compile.nullAnalysis.mode": "disabled",
+	"java.cleanup.actions": [
+		"addOverride",
+		"addDeprecated"
+	],
+	"java.completion.guessMethodArguments": "insertBestGuessedArguments",
+	"java.saveActions.organizeImports": true,
+	"java.completion.importOrder": [
+		"java",
+		"javax",
+		"jakarta",
+		"org",
+		"com",
+		"org.the4thlaw",
+		"#",
+		""
+	],
+	"json.format.keepLines": true,
+}
