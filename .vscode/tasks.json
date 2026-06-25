@@ -4,31 +4,37 @@
 		{
 			"label": "Maven install (skip tests)",
 			"type": "shell",
-			"command": "./mvnw -B install -DskipTests",
+			"command": "./mvnw -B install '-Dstyle.color=always' -DskipTests",
+			"group": "build"
+		},
+		{
+			"label": "Maven install (skip tests, skip npm)",
+			"type": "shell",
+			"command": "./mvnw -B install '-Dstyle.color=always' -DskipTests -Dskip.npm",
 			"group": "build"
 		},
 		{
 			"label": "Maven install (with tests)",
 			"type": "shell",
-			"command": "./mvnw -B install",
+			"command": "./mvnw -B install '-Dstyle.color=always'",
 			"group": "build"
 		},
 		{
 			"label": "Maven clean",
 			"type": "shell",
-			"command": "./mvnw -B clean",
+			"command": "./mvnw -B clean '-Dstyle.color=always'",
 			"group": "build"
 		},
 		{
 			"label": "Maven clean install with coverage",
 			"type": "shell",
-			"command": "./mvnw -B clean install -Pcoverage",
+			"command": "./mvnw -B clean install '-Dstyle.color=always' -Pcoverage",
 			"group": "build"
 		},
 		{
 			"label": "Maven check dependencies",
 			"type": "shell",
-			"command": "./mvnw -B site check-deps -DskipTests",
+			"command": "./mvnw -B site check-deps '-Dstyle.color=always' -DskipTests",
 			"group": "build"
 		}
 	]
