@@ -11,3 +11,4 @@ node
 node_modules
 
 backend/.factorypath
+**/t4l-h2-version.txt
