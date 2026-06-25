@@ -1,11 +1,6 @@
 # spa-movie-manager
-SPA playground, with a home movie collection manager as background
 
-## Disclaimer
-
-This is a playground project to play with SPA technologies like Vue.js.
-
-Take anything used here with a grain of salt.
+Originally a Single Page Application playground, now a small movie collection manager.
 
 ## License
 
