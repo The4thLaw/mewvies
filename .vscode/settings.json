@@ -24,7 +24,7 @@
 
   "java.configuration.updateBuildConfiguration": "automatic",
   // See https://github.com/vuejs/eslint-plugin-vue/issues/976
-  "eslint.workingDirectories": ["./vue-frontend"],
+  "eslint.workingDirectories": ["./mewvies-frontend"],
   "eslint.validate": ["javascript", "vue", "html"],
 
   "stylelint.enable": true,
@@ -33,7 +33,7 @@
   "less.validate": false,
   "stylelint.validate": ["vue"],
 
-  "i18n-ally.localesPaths": "vue-frontend/src/locales",
+  "i18n-ally.localesPaths": "mewvies-frontend/src/locales",
 
   "[java][json]": {
     "editor.formatOnSave": true
