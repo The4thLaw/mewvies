@@ -1,0 +1,24 @@
+import mergedMessages from '@intlify/unplugin-vue-i18n/messages'
+import { createHead } from '@unhead/vue/client'
+import 'normalize.css'
+import { createPinia } from 'pinia'
+import { createApp } from 'vue'
+import { createI18n } from 'vue-i18n'
+
+import App from './App.vue'
+import router from './router'
+
+const i18n = createI18n({
+	locale: import.meta.env.VITE_I18N_LOCALE,
+	fallbackLocale: import.meta.env.VITE_I18N_FALLBACK_LOCALE,
+	messages: mergedMessages
+})
+
+const app = createApp(App)
+
+app.use(createPinia())
+app.use(router)
+app.use(i18n)
+app.use(createHead())
+
+app.mount('#app')

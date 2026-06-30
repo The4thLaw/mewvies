@@ -5,7 +5,8 @@
 </template>
 
 <script>
-import MovieIndex from '@/components/MovieIndex.vue'
+// TODO: get rid of this and pass props to the component from the router?
+import MovieIndex from '@/components/MovieIndex.vue';
 
 export default {
 	name: 'ImageIndex',
