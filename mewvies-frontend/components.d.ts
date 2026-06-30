@@ -12,6 +12,9 @@ export {}
 declare module 'vue' {
   export interface GlobalComponents {
     ImageIndex: typeof import('./src/pages/ImageIndex.vue')['default']
+    MdiIcon: typeof import('./src/components/MdiIcon.vue')['default']
+    MovieCard: typeof import('./src/components/MovieCard.vue')['default']
+    MovieDetails: typeof import('./src/pages/MovieDetails.vue')['default']
     MovieIndex: typeof import('./src/components/MovieIndex.vue')['default']
     RouterLink: typeof import('vue-router')['RouterLink']
     RouterView: typeof import('vue-router')['RouterView']

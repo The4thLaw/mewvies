@@ -1,4 +1,5 @@
 import ImageIndex from '@/pages/ImageIndex.vue'
+import MovieDetails from '@/pages/MovieDetails.vue'
 import { createRouter, createWebHistory } from 'vue-router'
 
 const router = createRouter({
@@ -13,6 +14,10 @@ const router = createRouter({
 			// which is lazy-loaded when the route is visited.
 			// component: () => import(/* webpackChunkName: "image-index" */ './views/ImageIndex.vue')
 			component: ImageIndex
+		},
+		{
+			path: '/movies/:id/view',
+			component: MovieDetails
 		}
 	]
 })

@@ -49,7 +49,6 @@
   "java.compile.nullAnalysis.mode": "disabled",
   "java.cleanup.actions": ["addOverride", "addDeprecated"],
   "java.completion.guessMethodArguments": "insertBestGuessedArguments",
-  "java.saveActions.organizeImports": true,
   "java.completion.importOrder": [
     "java",
     "javax",

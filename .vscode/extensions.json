@@ -11,11 +11,6 @@
     "lokalise.i18n-ally",
 
     "vscjava.vscode-java-pack",
-    "vmware.vscode-boot-dev-pack",
-
-    "redhat.vscode-xml",
-    "DotJoshJohnson.xml",
-
-    "ms-azuretools.vscode-docker"
+    "vmware.vscode-boot-dev-pack"
   ]
 }

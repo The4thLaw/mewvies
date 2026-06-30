@@ -1,11 +1,11 @@
 <template>
-	<div id="app">
+	<div id="c-App">
 		<nav id="nav">
 			<!-- TODO: for the index pages, use child router links to that we preserve the search criteria between the two indexes. Or maybe store the filters in the state? -->
 			<!-- TODO: Fix the icons -->
-			<router-link :title="$t('nav.top.images')" to="/"><font-awesome-icon icon="film" /></router-link>
-			<router-link :title="$t('nav.top.text')" to="/text"><font-awesome-icon icon="font" /></router-link>
-			<router-link :title="$t('nav.top.add')" to="/movies/new"><font-awesome-icon icon="plus" /></router-link>
+			<router-link :title="$t('nav.top.images')" to="/"><MdiIcon :path="mdiMovieOpen" /></router-link>
+			<router-link :title="$t('nav.top.text')" to="/text"><MdiIcon :path="mdiFormatColorText" /></router-link>
+			<router-link :title="$t('nav.top.add')" to="/movies/new"><MdiIcon :path="mdiPlus" /></router-link>
 			<div class="App__spacer" />
 			<span class="App__version">v{{ appVersion }}</span>
 		</nav>
@@ -17,6 +17,7 @@
 
 <script setup lang="ts">
 import { appVersion } from '@/myenv';
+import { mdiFormatColorText, mdiMovieOpen, mdiPlus } from '@mdi/js';
 import { useHead } from '@unhead/vue';
 
 useHead({
@@ -34,7 +35,7 @@ useHead({
 	--mew-default-radius: 3px;
 }
 
-#app {
+#c-App {
 	font-family:
 		-apple-system,
 		BlinkMacSystemFont,
@@ -75,10 +76,11 @@ a {
 
 	a {
 		display: block;
-		padding: 0.5em;
+		margin: 0.5em;
 		font-weight: bold;
 		text-decoration: none;
-		font-size: 200%;
+		flex: 0;
+		height: 32px;
 
 		svg {
 			color: var(--backdrop-contrast-color, var(--mew-default-contrast));
@@ -110,15 +112,20 @@ a {
 @media screen and (max-width: 450px) {
 	#nav {
 		flex-direction: row;
+		justify-content: space-around;
 		width: 100vw;
 		height: auto;
-		position: absolute;
-		bottom: 0
+		bottom: 0;
+		z-index: 999;
+
+		.App__spacer {
+			display: none;
+		}
 	}
 
 	#main {
 		margin-left: 0;
-		padding: 1em 0.5em;
+		padding: 1em 0.5em 5em 0.5em;
 	}
 
 	.App__version {

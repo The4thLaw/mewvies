@@ -14,8 +14,8 @@
 </template>
 
 <script>
-import hexToRgba from 'hex-to-rgba'
-import { contextRoot } from '@/myenv'
+import { contextRoot } from '@/myenv';
+import hexToRgba from 'hex-to-rgba';
 
 export default {
 	name: 'MovieCard',
@@ -28,7 +28,7 @@ export default {
 	computed: {
 		coverUrl() {
 			if (!this.movie.coverUrl) {
-				return null
+				return undefined
 			}
 			return (contextRoot === '/' ? '' : contextRoot) + this.movie.coverUrl
 		},
@@ -70,6 +70,7 @@ export default {
 	legend {
 		color: white;
 		width: @c-MovieCard_width;
+
 		/* TODO: figure out why a negative margin doesn't work */
 		position: absolute;
 		bottom: 20px;
