@@ -15,7 +15,9 @@ declare module 'vue' {
     MdiIcon: typeof import('./src/components/MdiIcon.vue')['default']
     MovieCard: typeof import('./src/components/MovieCard.vue')['default']
     MovieDetails: typeof import('./src/pages/MovieDetails.vue')['default']
+    MovieEdit: typeof import('./src/pages/MovieEdit.vue')['default']
     MovieIndex: typeof import('./src/components/MovieIndex.vue')['default']
+    MovieListItem: typeof import('./src/components/MovieListItem.vue')['default']
     RouterLink: typeof import('vue-router')['RouterLink']
     RouterView: typeof import('vue-router')['RouterView']
   }

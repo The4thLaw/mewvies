@@ -8,6 +8,14 @@ export const useMovieStore = defineStore('movies', () => {
 		movieList.value = await movieService.findAll()
 	}
 
+	async function deleteMovie(movie: Movie) {
+		await movieService.delete(movie)
+		const index = movieList.value.indexOf(movie)
+		if (index > -1) {
+			movieList.value.splice(index, 1)
+		}
+	}
+
 	const indexedMovies = computed(() =>
 		movieList.value.reduce((o: Record<number, Movie>, movie) => {
 			o[movie.id] = movie
@@ -17,5 +25,5 @@ export const useMovieStore = defineStore('movies', () => {
 
 	loadMovies()
 
-	return { movieList, indexedMovies }
+	return { movieList, indexedMovies, deleteMovie }
 })

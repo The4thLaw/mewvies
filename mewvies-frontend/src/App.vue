@@ -16,9 +16,9 @@
 </template>
 
 <script setup lang="ts">
-import { appVersion } from '@/myenv';
-import { mdiFormatColorText, mdiMovieOpen, mdiPlus } from '@mdi/js';
-import { useHead } from '@unhead/vue';
+import { appVersion } from '@/myenv'
+import { mdiFormatColorText, mdiMovieOpen, mdiPlus } from '@mdi/js'
+import { useHead } from '@unhead/vue'
 
 useHead({
 	titleTemplate: (title) => !title ? 'Mewvies' : `${title} – Mewvies`
@@ -31,6 +31,7 @@ useHead({
 :root {
 	--mew-default-color: hsl(258, 58%, 42%);
 	--mew-default-color--light30: hsl(258, 58%, 55%);
+	--mew-secondary-color: #aa00ff;
 	--mew-default-contrast: #fff;
 	--mew-default-radius: 3px;
 }
@@ -56,7 +57,7 @@ useHead({
 a {
 	text-decoration: none;
 	text-decoration-skip-ink: auto;
-	color: #393;
+	color: var(--mew-secondary-color);
 
 	&:hover {
 		text-decoration: underline;

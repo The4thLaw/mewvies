@@ -70,11 +70,19 @@
 </template>
 
 <script setup lang="ts">
-import { useMovieStore } from '@/stores/movies';
+import { useMovieStore } from '@/stores/movies'
+import { useHead } from '@unhead/vue'
+import { useI18n } from 'vue-i18n'
 
-defineProps<{
+const { t } = useI18n()
+
+const props = defineProps<{
 	type: 'image' | 'text'
 }>()
+
+useHead({
+	title: t(props.type === 'image' ? 'nav.top.images' : 'nav.top.text')
+})
 
 const showFilters = ref(false)
 

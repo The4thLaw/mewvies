@@ -1,5 +1,6 @@
-import ImageIndex from '@/pages/ImageIndex.vue'
+import MovieIndex from '@/components/MovieIndex.vue'
 import MovieDetails from '@/pages/MovieDetails.vue'
+import MovieEdit from '@/pages/MovieEdit.vue'
 import { createRouter, createWebHistory } from 'vue-router'
 
 const router = createRouter({
@@ -13,11 +14,35 @@ const router = createRouter({
 			// this generates a separate chunk (image-index.[hash].js) for this route
 			// which is lazy-loaded when the route is visited.
 			// component: () => import(/* webpackChunkName: "image-index" */ './views/ImageIndex.vue')
-			component: ImageIndex
+			component: MovieIndex,
+			props: {
+				type: 'image'
+			}
+		},
+		{
+			path: '/text',
+			alias: '/',
+			name: 'text-index',
+			// route level code-splitting
+			// this generates a separate chunk (image-index.[hash].js) for this route
+			// which is lazy-loaded when the route is visited.
+			// component: () => import(/* webpackChunkName: "image-index" */ './views/ImageIndex.vue')
+			component: MovieIndex,
+			props: {
+				type: 'text'
+			}
 		},
 		{
 			path: '/movies/:id/view',
 			component: MovieDetails
+		},
+		{
+			path: '/movies/new',
+			component: MovieEdit
+		},
+		{
+			path: '/movies/:id/edit',
+			component: MovieEdit
 		}
 	]
 })
