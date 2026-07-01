@@ -3,6 +3,7 @@
 		<div class="v-MovieDetails" v-if="movie">
 			<!-- TODO: add a loading screen -->
 			<figure>
+				<!-- TODO: lightbox -->
 				<a v-if="coverUrl" :href="coverUrl">
 					<img
 						:src="`${coverUrl}?w=300`"
@@ -12,7 +13,7 @@
 					>
 				</a>
 				<div v-if="!coverUrl" class="v-MovieDetails__defaultCover">
-					<font-awesome-icon icon="film" />
+					<MdiIcon :path="mdiMovieOpen" />
 				</div>
 			</figure>
 
@@ -111,10 +112,10 @@
 			</div>-->
 			<div class="v-MovieDetails__buttons">
 				<router-link :to="`/movies/${movie.id}/edit`" :title="$t('button.movie.edit')">
-					<font-awesome-icon icon="edit" />
+					<MdiIcon :path="mdiPencil" />
 				</router-link>
 				<span :title="$t('button.movie.delete')" class="v-MovieDetails__deleteLink" @click="deleteMovie">
-					<font-awesome-icon icon="trash" />
+					<MdiIcon :path="mdiDelete" />
 				</span>
 			</div>
 			<!--TODO: fix this and bind key handlers-->
@@ -130,11 +131,12 @@
 import { minutesToHM } from '@/helpers/time'
 import { contextRoot } from '@/myenv'
 import { useMovieStore } from '@/stores/movies'
+import { mdiDelete, mdiMovieOpen, mdiPencil } from '@mdi/js'
 import { useHead } from '@unhead/vue'
 import axios from 'axios'
 import isDarkColor from 'is-dark-color'
 import { useI18n } from 'vue-i18n'
-import { onBeforeRouteLeave, useRoute } from 'vue-router'
+import { onBeforeRouteLeave, useRoute, useRouter } from 'vue-router'
 
 const { t } = useI18n()
 
@@ -268,15 +270,11 @@ function loadFromTMDB() {
 	})
 }
 
-function deleteMovie() {
-	if (confirm('Supprimer ce film ?')) {
-		/*this.$store.dispatch('deleteMovie', this.movie).then(() => {
-			this.$router.push({ path: `/` })
-		}).catch((details) => {
-			console.error('Failed to delete the movie', details)
-			// Redirect anyway
-			this.$router.push({ path: `/` })
-		})*/
+const router = useRouter()
+async function deleteMovie() {
+	if (movie.value && confirm('Supprimer ce film ?')) {
+		await movieStore.deleteMovie(movie.value)
+		router.push('/')
 	}
 }
 
@@ -328,7 +326,7 @@ body {
 		font-style: italic;
 		margin: 0 0 2em 0;
 		padding: 0 0 0 1em;
-		border-left: 3px solid var(--backdrop-color, #512da8);
+		border-left: 3px solid var(--backdrop-color, var(--mew-default-color));
 	}
 
 	figure {
