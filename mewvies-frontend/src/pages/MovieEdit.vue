@@ -136,34 +136,51 @@
 </template>
 
 <script setup lang="ts">
+import { useMovieStore } from '@/stores/movies'
 import { useHead } from '@unhead/vue'
 import { useI18n } from 'vue-i18n'
+import { useRoute } from 'vue-router'
 
 const { t } = useI18n()
+const route = useRoute()
+const movieStore = useMovieStore()
 
-const movie = ref<Partial<Movie>>({
+const DEFAULT_MOVIE: Partial<Movie> = {
 	type: 'MOVIE',
 	medium: 'Blu-Ray',
 	originalVersion: true,
 	translated: true,
 	subtitled: true
-})
+}
+const getDefaultMovie = () => JSON.parse(JSON.stringify(DEFAULT_MOVIE)) as Partial<Movie>
+
+const movie = ref<Partial<Movie>>(getDefaultMovie())
 
 const tmdbSearchResults = ref<any>(undefined)
 
 useHead({
 	title: () => movie.value.id ? movie.value.localTitle : t('nav.top.add')
 })
+
+function loadData() {
+	movie.value = getDefaultMovie()
+
+	const id = parseInt(route.params.id as string, 10)
+	if (id) {
+		// TODO: load fresh from the server to avoid issues
+		const loaded = movieStore.indexedMovies[id]
+		if (!loaded) {
+			console.warn('Could not find movie with id', id)
+			return
+		}
+		movie.value = loaded
+	}
+}
+
+loadData()
+watch(route, loadData)
+
 /*
-export default {
-	name: 'MovieEdit',
-
-
-	watch: {
-		// call again the method if the route changes
-		'$route': 'fetchData'
-	},
-
 	created() {
 		const self = this
 
@@ -193,17 +210,6 @@ export default {
 	},
 
 	methods: {
-		fetchData() {
-			const id = parseInt(this.$route.params.id, 10)
-			if (!id) {
-				// We're dealing with a new item, nothing to fetch
-				return
-			}
-			axios.get(apiRoot + 'movies/' + id).then(response => {
-				this.movie = response.data
-			})
-		},
-
 		selectMovie(tmdbid) {
 			const self = this
 
