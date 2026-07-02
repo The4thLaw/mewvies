@@ -28,20 +28,20 @@
 					({{ actualYear }}<template v-if="actualYear && movie.duration">, </template>
 					<template v-if="movie.duration">{{ humanDuration }}</template>)
 				</h2>
-				<h2 v-if="movie.type === 'TV' && (actualYear || (tmdbData.number_of_episodes && tmdbData.number_of_seasons))"
+				<h2 v-if="movie.type === 'TV' && (actualYear || (tmdbSeriesData?.number_of_episodes && tmdbSeriesData?.number_of_seasons))"
 					class="v-MovieDetails__details">
 					({{ actualYear }}
-					<template v-if="actualYear && (tmdbData.number_of_episodes && tmdbData.number_of_seasons)">,
+					<template v-if="actualYear && (tmdbSeriesData?.number_of_episodes && tmdbSeriesData?.number_of_seasons)">,
 					</template>
-					<template v-if="tmdbData.number_of_episodes && tmdbData.number_of_seasons">
+					<template v-if="tmdbSeriesData?.number_of_episodes && tmdbSeriesData?.number_of_seasons">
 						{{ $t('field.movie.episodesAndSeasons', {
-							ep: tmdbData.number_of_episodes, se:
-								tmdbData.number_of_seasons
+							ep: tmdbSeriesData?.number_of_episodes, se:
+								tmdbSeriesData?.number_of_seasons
 						}) }}
 					</template>)
 				</h2>
 
-				<blockquote v-if="tmdbData?.tagline">{{ tmdbData.tagline }}</blockquote>
+				<blockquote v-if="movie.type === 'MOVIE' && tmdbMovieData?.tagline">{{ tmdbMovieData.tagline }}</blockquote>
 
 				<div class="v-MovieDetails__field">
 					<label>{{ $t('field.movie.originalTitle') }}</label>
@@ -91,7 +91,9 @@
 					<label>{{ $t('field.movie.actors') }}</label>
 					<div class="v-MovieDetails__value">
 						<span v-for="(actor, index) in topCast" :key="index">
-							{{ actor.name }}<template v-if="actor.character"> ({{ actor.character }})</template>
+							{{ actor.name }}
+							<template v-if="'character' in actor && actor.character"> ({{ actor.character }})</template>
+							<template v-if="'roles' in actor && actor.roles.length"> ({{ actor.roles[0]?.character }})</template>
 							<template v-if="index != topCast.length - 1">, </template>
 						</span>
 					</div>
@@ -130,20 +132,32 @@
 <script setup lang="ts">
 import { minutesToHM } from '@/helpers/time'
 import { contextRoot } from '@/myenv'
+import tmdb from '@/services/tmdb'
 import { useMovieStore } from '@/stores/movies'
+import type { MovieCredits, MovieDetails, TVAggregateCredits, TVSeriesDetails } from '@lorenzopant/tmdb'
 import { mdiDelete, mdiMovieOpen, mdiPencil } from '@mdi/js'
 import { useHead } from '@unhead/vue'
-import axios from 'axios'
 import isDarkColor from 'is-dark-color'
 import { useI18n } from 'vue-i18n'
 import { onBeforeRouteLeave, useRoute, useRouter } from 'vue-router'
 
 const { t } = useI18n()
 
-// TODO: https://api.themoviedb.org/3/movie/555?api_key=516adf1e1567058f8ecbf30bf2eb9378&append_to_response=credits
-
 const movie = ref<Movie | undefined>(undefined)
-const tmdbData = ref<any>(undefined)
+const tmdbData = ref<MovieDetails | TVSeriesDetails | undefined>(undefined)
+const tmdbMovieData = computed(() => {
+	if (!tmdbData.value) {
+		return undefined
+	}
+	return tmdbData.value as MovieDetails
+})
+const tmdbSeriesData = computed(() => {
+	if (!tmdbData.value) {
+		return undefined
+	}
+	return tmdbData.value as TVSeriesDetails
+})
+const tmdbCredits = ref<MovieCredits | TVAggregateCredits | undefined>(undefined)
 // TODO: use a doubly-linked list
 const hasPrevious = ref(false)
 const hasNext = ref(false)
@@ -171,12 +185,13 @@ const actualYear = computed(() => {
 		return undefined
 	}
 	if (movie.value.type === 'MOVIE' ||
-		tmdbData.value.first_air_date === undefined) {
+		(tmdbData.value as TVSeriesDetails)?.first_air_date === undefined) {
 		return movie.value.year
 	}
-	let range = tmdbData.value.first_air_date.substr(0, 4)
-	if (tmdbData.value.last_air_date) {
-		range += ' - ' + tmdbData.value.last_air_date.substr(0, 4)
+	const series = tmdbData.value as TVSeriesDetails
+	let range = series.first_air_date.substring(0, 4)
+	if (series.last_air_date) {
+		range += ' - ' + series.last_air_date.substring(0, 4)
 	}
 	return range
 })
@@ -202,15 +217,18 @@ const versions = computed(() => {
 })
 
 const topCast = computed(() => {
-	if (tmdbData.value?.credits && tmdbData.value?.credits.cast) {
-		return tmdbData.value.credits.cast.slice(0, 5)
+	if (tmdbCredits.value && tmdbCredits.value.cast) {
+		return tmdbCredits.value.cast.slice(0, 5)
 	}
 	return []
 })
 
 const directors = computed(() => {
-	if (tmdbData.value?.credits && tmdbData.value?.credits?.crew) {
-		return tmdbData.value.credits.crew.filter(person => person.job === 'Director')
+	if (movie.value?.type !== 'MOVIE') {
+		return []
+	}
+	if (tmdbCredits.value && tmdbCredits.value.crew) {
+		return (tmdbCredits.value as MovieCredits).crew.filter(person => person.job === 'Director')
 	}
 	return []
 })
@@ -219,6 +237,10 @@ const route = useRoute()
 const movieStore = useMovieStore()
 
 function loadData() {
+	movie.value = undefined
+	tmdbData.value = undefined
+	tmdbCredits.value = undefined
+
 	const id = parseInt(route.params.id as string, 10)
 	movie.value = movieStore.indexedMovies[id]
 
@@ -251,23 +273,19 @@ function loadData() {
 
 watch(route, loadData)
 
-function loadFromTMDB() {
+async function loadFromTMDB() {
 	tmdbData.value = undefined
 	if (!movie.value?.tmdbID) {
 		return
 	}
 	// Re-fetch detailed data
-	axios.get(import.meta.env.VITE_TMDB_API_URL + movie.value.type.toLowerCase() + '/' + movie.value.tmdbID, {
-		params: {
-			api_key: import.meta.env.VITE_TMDB_API_KEY,
-			language: import.meta.env.VITE_TMDB_LANGUAGE,
-			append_to_response: 'credits'
-		}
-	}).then(response => {
-		tmdbData.value = response.data
-	}).catch(response => {
-		console.log(response)
-	})
+	if (movie.value.type === 'MOVIE') {
+		tmdbData.value = await tmdb.movies.details({movie_id : movie.value.tmdbID})
+		tmdbCredits.value = await tmdb.movies.credits({movie_id : movie.value.tmdbID})
+	} else {
+		tmdbData.value = await tmdb.tv_series.details({series_id : movie.value.tmdbID})
+		tmdbCredits.value = await tmdb.tv_series.aggregate_credits({series_id : movie.value.tmdbID})
+	}
 }
 
 const router = useRouter()

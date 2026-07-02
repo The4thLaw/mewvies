@@ -2,6 +2,7 @@ interface Movie {
 	id: number
 	localTitle: string
 	originalTitle: string
+	// TODO: add a sortTitle
 	type: 'MOVIE' | 'TV'
 	duration: number
 	year: number
