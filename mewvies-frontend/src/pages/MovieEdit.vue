@@ -20,28 +20,39 @@
 				<div class="v-MovieEdit__input">
 					<input id="searchInput" @input="searchTMDB">
 				</div>
-				<ul v-if="tmdbSearchResults" class="v-MovieEdit__searchResults">
-					<li v-for="searchResult in tmdbSearchResults" :key="searchResult.id"
-						@click="selectMovie(searchResult.id)">
-						<template v-if="movie.type === 'MOVIE'">
-							{{ searchResult.title }}
+				<ul v-if="tmdbSearchResults?.length" class="v-MovieEdit__searchResults">
+					<template v-if="movie.type === 'MOVIE'">
+						<li v-for="searchResult in movieResults" :key="searchResult.id"
+								@click="selectMovie(searchResult.id)">
+							<span class="v-MovieEdit__resultTitle">
+								{{ searchResult.title }}
+							</span>
 							<span v-if="searchResult.title !== searchResult.original_title"
 								class="v-MovieEdit__resultOrigTitle">
 								{{ searchResult.original_title }}
 							</span>
 							<span v-if="searchResult.release_date" class="v-MovieEdit__resultYear">
-								({{ searchResult.release_date.substr(0, 4) }})
+								({{ searchResult.release_date.substring(0, 4) }})
 							</span>
 							<img v-if="searchResult.poster_path"
-								:src="'http://image.tmdb.org/t/p/w92/' + searchResult.poster_path">
-						</template>
-						<template v-if="movie.type === 'TV'">
-							{{ searchResult.name }}
-							<span v-if="searchResult.first_air_date" class="v-MovieEdit__resultYear">
-								({{ searchResult.first_air_date.substr(0, 4) }})
-							</span>
-						</template>
-					</li>
+								:src="`https://image.tmdb.org/t/p/w154/${searchResult.poster_path}`">
+						</li>
+					</template>
+					<template v-else>
+						<li v-for="searchResult in tvResults" :key="searchResult.id"
+								@click="selectMovie(searchResult.id)">
+							<template v-if="movie.type === 'TV'">
+								<span class="v-MovieEdit__resultTitle">
+									{{ searchResult.name }}
+								</span>
+								<span v-if="searchResult.first_air_date" class="v-MovieEdit__resultYear">
+									({{ searchResult.first_air_date.substring(0, 4) }})
+								</span>
+								<img v-if="searchResult.poster_path"
+									:src="`https://image.tmdb.org/t/p/w154/${searchResult.poster_path}`">
+							</template>
+						</li>
+					</template>
 				</ul>
 			</div>
 			<div class="v-MovieEdit__field">
@@ -136,8 +147,11 @@
 </template>
 
 <script setup lang="ts">
+import tmdb from '@/services/tmdb'
 import { useMovieStore } from '@/stores/movies'
+import type { MovieResultItem, TVSeriesResultItem } from '@lorenzopant/tmdb'
 import { useHead } from '@unhead/vue'
+import debounce from 'lodash.debounce'
 import { useI18n } from 'vue-i18n'
 import { useRoute } from 'vue-router'
 
@@ -156,7 +170,9 @@ const getDefaultMovie = () => JSON.parse(JSON.stringify(DEFAULT_MOVIE)) as Parti
 
 const movie = ref<Partial<Movie>>(getDefaultMovie())
 
-const tmdbSearchResults = ref<any>(undefined)
+const tmdbSearchResults = ref<MovieResultItem[] | TVSeriesResultItem[] | undefined>(undefined)
+const movieResults = computed(() => tmdbSearchResults.value as MovieResultItem[])
+const tvResults = computed(() => tmdbSearchResults.value as TVSeriesResultItem[])
 
 useHead({
 	title: () => movie.value.id ? movie.value.localTitle : t('nav.top.add')
@@ -180,35 +196,22 @@ function loadData() {
 loadData()
 watch(route, loadData)
 
+const searchTMDB = debounce(async (e) => {
+	if (!e.target.value || e.target.value.length <= 3) {
+		console.log('Value too short to search for')
+		tmdbSearchResults.value = undefined
+		return
+	}
+
+	// See supported sizes on https://developer.themoviedb.org/reference/configuration-details
+	if (movie.value.type === 'MOVIE') {
+		tmdbSearchResults.value = (await tmdb.search.movies({query: e.target.value})).results
+	} else {
+		tmdbSearchResults.value = (await tmdb.search.tv_series({query: e.target.value})).results
+	}
+}, 500)
+
 /*
-	created() {
-		const self = this
-
-		// fetch the data when the view is created and the data is
-		// already being observed
-		this.fetchData()
-
-		// See https://stackoverflow.com/a/49780382/109813
-		this.searchTMDB = debounce((e) => {
-			if (!e.target.value || e.target.value.length <= 3) {
-				console.log('Value too short to search for')
-				this.tmdbSearchResults = null
-				return
-			}
-
-			axios.get(process.env.VUE_APP_TMDB_API_URL + 'search/' + self.movie.type.toLowerCase(), {
-				params: {
-					api_key: process.env.VUE_APP_TMDB_API_KEY,
-					language: process.env.VUE_APP_TMDB_LANGUAGE,
-					query: e.target.value
-				}
-			}).then(response => {
-				console.log(response.data.results)
-				self.tmdbSearchResults = response.data.results
-			})
-		}, 500)
-	},
-
 	methods: {
 		selectMovie(tmdbid) {
 			const self = this
@@ -306,6 +309,17 @@ watch(route, loadData)
 			margin-right: 1em;
 			cursor: pointer;
 		}
+
+		img {
+			margin-top: .2em;
+		}
+	}
+
+	&__resultTitle {
+		display: block;
+		font-weight: bold;
+		font-size: 90%;
+		margin-bottom: .2em;
 	}
 
 	&__resultOrigTitle,
