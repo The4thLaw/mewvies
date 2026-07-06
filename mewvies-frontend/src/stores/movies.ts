@@ -25,5 +25,5 @@ export const useMovieStore = defineStore('movies', () => {
 
 	loadMovies()
 
-	return { movieList, indexedMovies, deleteMovie }
+	return { movieList, indexedMovies, loadMovies, deleteMovie }
 })

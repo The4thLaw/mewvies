@@ -99,6 +99,13 @@
 					</div>
 				</div>
 
+				<div v-if="tmdbMovieData?.budget" class="v-MovieDetails__field">
+					<label>{{ $t('field.movie.budget') }}</label>
+					<div class="v-MovieDetails__value">
+						{{ n(tmdbMovieData.budget) }} $
+					</div>
+				</div>
+
 				<div v-if="tmdbData?.overview" class="v-MovieDetails__field">
 					<label>{{ $t('field.movie.overview') }}</label>
 					<div class="v-MovieDetails__value">
@@ -141,7 +148,7 @@ import isDarkColor from 'is-dark-color'
 import { useI18n } from 'vue-i18n'
 import { onBeforeRouteLeave, useRoute, useRouter } from 'vue-router'
 
-const { t } = useI18n()
+const { t, n } = useI18n()
 
 const movie = ref<Movie | undefined>(undefined)
 const tmdbData = ref<MovieDetails | TVSeriesDetails | undefined>(undefined)

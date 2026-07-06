@@ -18,7 +18,7 @@
 			<div class="v-MovieEdit__field">
 				<label>{{ $t('actions.searchTMDB') }}</label>
 				<div class="v-MovieEdit__input">
-					<input id="searchInput" @input="searchTMDB">
+					<input v-model="searchInput" id="searchInput" @input="searchTMDB">
 				</div>
 				<ul v-if="tmdbSearchResults?.length" class="v-MovieEdit__searchResults">
 					<template v-if="movie.type === 'MOVIE'">
@@ -147,16 +147,18 @@
 </template>
 
 <script setup lang="ts">
+import movieService from '@/services/movie-service'
 import tmdb from '@/services/tmdb'
 import { useMovieStore } from '@/stores/movies'
-import type { MovieResultItem, TVSeriesResultItem } from '@lorenzopant/tmdb'
+import type { MovieDetails, MovieResultItem, TVSeriesDetails, TVSeriesResultItem } from '@lorenzopant/tmdb'
 import { useHead } from '@unhead/vue'
 import debounce from 'lodash.debounce'
 import { useI18n } from 'vue-i18n'
-import { useRoute } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
 
 const { t } = useI18n()
 const route = useRoute()
+const router = useRouter()
 const movieStore = useMovieStore()
 
 const DEFAULT_MOVIE: Partial<Movie> = {
@@ -169,6 +171,7 @@ const DEFAULT_MOVIE: Partial<Movie> = {
 const getDefaultMovie = () => JSON.parse(JSON.stringify(DEFAULT_MOVIE)) as Partial<Movie>
 
 const movie = ref<Partial<Movie>>(getDefaultMovie())
+const searchInput = ref('')
 
 const tmdbSearchResults = ref<MovieResultItem[] | TVSeriesResultItem[] | undefined>(undefined)
 const movieResults = computed(() => tmdbSearchResults.value as MovieResultItem[])
@@ -178,13 +181,12 @@ useHead({
 	title: () => movie.value.id ? movie.value.localTitle : t('nav.top.add')
 })
 
-function loadData() {
+async function loadData() {
 	movie.value = getDefaultMovie()
 
 	const id = parseInt(route.params.id as string, 10)
 	if (id) {
-		// TODO: load fresh from the server to avoid issues
-		const loaded = movieStore.indexedMovies[id]
+		const loaded = await movieService.findById(id)
 		if (!loaded) {
 			console.warn('Could not find movie with id', id)
 			return
@@ -211,56 +213,47 @@ const searchTMDB = debounce(async (e) => {
 	}
 }, 500)
 
-/*
-	methods: {
-		selectMovie(tmdbid) {
-			const self = this
-
-			// Re-fetch detailed data
-			axios.get(process.env.VUE_APP_TMDB_API_URL + this.movie.type.toLowerCase() + '/' + tmdbid, {
-				params: {
-					api_key: process.env.VUE_APP_TMDB_API_KEY,
-					language: process.env.VUE_APP_TMDB_LANGUAGE
-				}
-			}).then(response => {
-				const m = response.data
-				// console.log(m)
-
-				const isTv = self.movie.type === 'TV'
-
-				this.movie.tmdbID = m.id
-				this.movie.localTitle = isTv ? m.name : m.title
-				this.movie.originalTitle = isTv ? m.original_name : m.original_title
-				this.movie.duration = isTv ? null : m.runtime
-				this.movie.year = (isTv ? m.first_air_date : m.release_date).substr(0, 4)
-				// TODO: we should get images and list them using
-				// https://developers.themoviedb.org/3/movies/get-movie-images
-				// The user would choose the one he wants
-				if (m.poster_path) {
-					this.movie.coverUrl = 'https://image.tmdb.org/t/p/original' + m.poster_path
-				} else {
-					this.movie.coverUrl = null
-				}
-				if (m.backdrop_path) {
-					this.movie.backdropUrl = 'https://image.tmdb.org/t/p/original' + m.backdrop_path
-				} else {
-					this.movie.backdropUrl = null
-				}
-
-				// Reset the search
-				document.getElementById('searchInput').value = ''
-				this.tmdbSearchResults = null
-			})
-		},
-
-		saveMovie() {
-			this.$store.dispatch('saveMovie', this.movie).then(id => {
-				this.$router.push({ path: `/movies/${id}/view` })
-			})
-		}
+async function selectMovie(tmdbId: number) {
+	let tmdbData: MovieDetails | TVSeriesDetails
+	// Re-fetch detailed data
+	if (movie.value.type === 'MOVIE') {
+		tmdbData = await tmdb.movies.details({ movie_id: tmdbId })
+		movie.value.localTitle = tmdbData.title
+		movie.value.originalTitle = tmdbData.original_title
+		movie.value.duration = tmdbData.runtime
+		movie.value.year = parseInt(tmdbData.release_date.substring(0, 4))
+	} else {
+		tmdbData = await tmdb.tv_series.details({ series_id: tmdbId })
+		movie.value.localTitle = tmdbData.name
+		movie.value.originalTitle = tmdbData.original_name
+		movie.value.year = parseInt(tmdbData.first_air_date.substring(0, 4))
 	}
+
+	movie.value.tmdbID = tmdbData.id
+	// TODO: we should get images and list them using
+	// https://developers.themoviedb.org/3/movies/get-movie-images
+	// The user would choose the one he wants
+	if (tmdbData.poster_path) {
+		movie.value.coverUrl = 'https://image.tmdb.org/t/p/original' + tmdbData.poster_path
+	} else {
+		movie.value.coverUrl = undefined
+	}
+	if (tmdbData.backdrop_path) {
+		movie.value.backdropUrl = 'https://image.tmdb.org/t/p/original' + tmdbData.backdrop_path
+	} else {
+		movie.value.backdropUrl = undefined
+	}
+
+	// Reset the search
+	searchInput.value = ''
+	tmdbSearchResults.value = undefined
 }
-*/
+
+async function saveMovie() {
+	const id = await movieService.save(movie.value)
+	await movieStore.loadMovies()
+	router.push(`/movies/${id}/view`)
+}
 </script>
 
 <style lang="scss">
