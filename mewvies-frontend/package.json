@@ -1,6 +1,6 @@
 {
   "name": "mewvies-frontend",
-  "version": "0.0.0",
+  "version": "1.4.0-SNAPSHOT",
   "private": true,
   "type": "module",
   "scripts": {
@@ -12,7 +12,8 @@
     "lint": "run-s \"lint:*\"",
     "lint:oxlint": "oxlint . --fix",
     "lint:eslint": "eslint . --fix --cache",
-    "format": "prettier --write --experimental-cli src/"
+    "format": "prettier --write --experimental-cli src/",
+    "sync-pom-version": "sync-pom-version"
   },
   "dependencies": {
     "@intlify/unplugin-vue-i18n": "^11.2.4",
@@ -45,6 +46,7 @@
     "oxlint": "~1.69.0",
     "prettier": "3.8.4",
     "sass-embedded": "^1.100.0",
+    "sync-pom-version-to-package": "^1.6.1",
     "typescript": "~6.0.0",
     "unplugin-auto-import": "^21.0.0",
     "unplugin-vue-components": "^32.1.0",
