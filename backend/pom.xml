@@ -19,7 +19,7 @@
 	<dependencies>
 		<dependency>
 			<groupId>org.the4thlaw</groupId>
-			<artifactId>spamoma-frontend-vue</artifactId>
+			<artifactId>mewvies-frontend</artifactId>
 			<version>${project.version}</version>
 		</dependency>
 

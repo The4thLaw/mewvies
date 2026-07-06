@@ -30,7 +30,7 @@
 	</properties>
 
 	<modules>
-		<module>vue-frontend</module>
+		<module>mewvies-frontend</module>
 		<module>backend</module>
 	</modules>
 

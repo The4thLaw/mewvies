@@ -13,38 +13,18 @@ import org.springframework.web.bind.annotation.GetMapping;
 @Controller
 public class HomeController {
 
-	@Value("classpath*:public/js/app.*.js")
+	@Value("classpath*:public/**/index-*.js")
 	private Resource[] appJs;
 	private String appJsFilename;
 
-	@Value("classpath*:public/css/app.*.css")
+	@Value("classpath*:public/**/index-*.css")
 	private Resource[] appCss;
 	private String appCssFilename;
 
-	@Value("classpath*:public/js/chunk-vendors.*.js")
-	private Resource[] vendorJs;
-	private String vendorJsFilename;
-
-	@Value("classpath*:public/js/app-legacy.*.js")
-	private Resource[] appLegacyJs;
-	private String appLegacyJsFilename;
-
-	@Value("classpath*:public/js/chunk-vendors-legacy.*.js")
-	private Resource[] vendorLegacyJs;
-	private String vendorLegacyJsFilename;
-
-	@Value("classpath*:public/css/chunk-vendors.*.css")
-	private Resource[] vendorCss;
-	private String vendorCssFilename;
-
 	@PostConstruct
 	private void init() {
-		appJsFilename = assertAndGetResource(appJs, "app.*.js");
-		appCssFilename = assertAndGetResource(appCss, "app.*.css");
-		vendorJsFilename = assertAndGetResource(vendorJs, "chunk-vendors.*.js");
-		appLegacyJsFilename = assertAndGetResource(appLegacyJs, "app-legacy.*.js");
-		vendorLegacyJsFilename = assertAndGetResource(vendorLegacyJs, "chunk-vendors-legacy.*.js");
-		vendorCssFilename = assertAndGetResource(vendorCss, "chunk-vendors.*.css");
+		appJsFilename = assertAndGetResource(appJs, "index-*.js");
+		appCssFilename = assertAndGetResource(appCss, "index-*.css");
 	}
 
 	@GetMapping({ "/", // Regular root
@@ -53,10 +33,6 @@ public class HomeController {
 	public String index(Model model) {
 		model.addAttribute("appJsFilename", appJsFilename);
 		model.addAttribute("appCssFilename", appCssFilename);
-		model.addAttribute("vendorJsFilename", vendorJsFilename);
-		model.addAttribute("appLegacyJsFilename", appLegacyJsFilename);
-		model.addAttribute("vendorLegacyJsFilename", vendorLegacyJsFilename);
-		model.addAttribute("vendorCssFilename", vendorCssFilename);
 		return "index";
 	}
 
