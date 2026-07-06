@@ -273,9 +273,16 @@ function loadData() {
 		backdropColor = movie.value.coverSignificantColor
 	}
 	// TODO: use the significant color if contrasted enough
-	const backdropContrast = isDarkColor(backdropColor) ? '#fff' : '#000'
-	document.querySelector('#c-App').style.setProperty('--backdrop-color', backdropColor)
-	document.querySelector('#c-App').style.setProperty('--backdrop-contrast-color', backdropContrast)
+	const backdropContrast = (backdropColor !== undefined && isDarkColor(backdropColor)) ? '#fff' : '#000'
+	const appElement = document.querySelector('#c-App') as HTMLDivElement
+	if (appElement) {
+		if (backdropColor) {
+			appElement.style.setProperty('--backdrop-color', backdropColor)
+		} else {
+			appElement.style.removeProperty('--backdrop-color')
+		}
+		appElement.style.setProperty('--backdrop-contrast-color', backdropContrast)
+	}
 }
 
 watch(route, loadData)
@@ -306,8 +313,11 @@ async function deleteMovie() {
 loadData()
 
 onBeforeRouteLeave((to, from, next) => {
-	document.querySelector('#c-App').style.removeProperty('--backdrop-color')
-	document.querySelector('#c-App').style.removeProperty('--backdrop-contrast-color')
+	const appElement = document.querySelector('#c-App') as HTMLDivElement
+	if (appElement) {
+		appElement.style.removeProperty('--backdrop-color')
+		appElement.style.removeProperty('--backdrop-contrast-color')
+	}
 	next()
 })
 
