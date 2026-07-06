@@ -45,7 +45,7 @@
 						<tagNameFormat>v@{project.version}</tagNameFormat>
 						<pushChanges>false</pushChanges>
 						<autoVersionSubmodules>true</autoVersionSubmodules>
-						<preparationGoals>clean verify scm:checkin -DpushChanges=false -Dincludes=vue-frontend/package*.json -Dmessage="[maven-release-plugin] Version update in package.json"</preparationGoals>
+						<preparationGoals>clean verify scm:checkin -DpushChanges=false -Dincludes=mewvies-frontend/package*.json -Dmessage="[maven-release-plugin] Version update in package.json"</preparationGoals>
 					</configuration>
 				</plugin>
 			</plugins>
