@@ -6,11 +6,14 @@ import java.sql.SQLException;
 
 import javax.sql.DataSource;
 
+import org.flywaydb.core.Flyway;
 import org.h2.jdbcx.JdbcDataSource;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.DependsOn;
 
 import org.the4thlaw.commons.utils.h2.H2LocalUpgrader;
 import org.the4thlaw.commons.utils.h2.H2VersionManager;
@@ -25,8 +28,13 @@ public class DbConfig {
 	/** The version of H2 used before we started tracking the version numbers. */
 	private static final int PRE_MIGRATION_H2_VERSION = 200;
 
-	@Bean(name = DS_BEAN_NAME)
-	public DataSource dataSource() throws SQLException {
+	@Value("${spamoma.h2.cacheDirectoryName:#{null}}")
+	private String h2CacheDirectoryName;
+
+	private boolean requiresRepair = false;
+
+	@Bean(DS_BEAN_NAME)
+	DataSource dataSource() throws SQLException {
 		// To debug, use java -cp h2-*.jar org.h2.tools.Console
 
 		Path databaseFile = Path.of("movies.mv.db");
@@ -47,16 +55,41 @@ public class DbConfig {
 		return ds;
 	}
 
-	private static void migrateH2IfNeeded(boolean isNewDatabase, Path databaseFilePath, String url) {
+	private void migrateH2IfNeeded(boolean isNewDatabase, Path databaseFilePath, String url) {
 		Path h2CacheDirectory;
-		String h2CacheProperty = System.getProperty("spamoma.h2.cacheDirectoryName");
-		if (h2CacheProperty != null) {
-			h2CacheDirectory = Path.of(h2CacheProperty);
+		if (h2CacheDirectoryName != null) {
+			h2CacheDirectory = Path.of(h2CacheDirectoryName);
 		} else {
 			h2CacheDirectory = Path.of("legacy-h2-versions");
 		}
+
 		H2LocalUpgrader upgrader = new H2LocalUpgrader(h2CacheDirectory);
 		H2VersionManager vm = new H2VersionManager(PRE_MIGRATION_H2_VERSION, databaseFilePath, upgrader);
+		// Get the version before the upgrade
+		// TODO: the version written to the version file doesn't seem to be correct, probably due to constant inlining
+		int oldVersion = vm.getCurrentVersion();
 		vm.migrateH2IfNeeded(isNewDatabase, url, DB_USER, DB_PASSWORD);
+
+		if (!isNewDatabase && oldVersion == PRE_MIGRATION_H2_VERSION) {
+			// H2 at the version of Mewvies 1.4 supported bogus syntax
+			// - UNSIGNED INT as a datatype
+			// - YEAR accepted as a column name
+			// So we need to repair because the SQL files were changes accordingly and their hashes have changed
+			LOGGER.info("Migrating from H2 {} requires a Flyway repair", oldVersion);
+			requiresRepair = true;
+		}
+	}
+
+	@Bean(initMethod = "migrate")
+	@DependsOn(DS_BEAN_NAME)
+	Flyway flyway() throws SQLException {
+		Flyway flyway = Flyway.configure()
+				.dataSource(dataSource())
+				.locations("classpath:db/migration")
+				.load();
+		if (requiresRepair) {
+			flyway.repair();
+		}
+		return flyway;
 	}
 }

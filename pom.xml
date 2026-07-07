@@ -5,7 +5,7 @@
 	<parent>
 		<groupId>org.springframework.boot</groupId>
 		<artifactId>spring-boot-starter-parent</artifactId>
-		<version>2.3.11.RELEASE</version>
+		<version>4.0.7</version>
 	</parent>
 
 	<groupId>org.the4thlaw</groupId>
@@ -23,10 +23,11 @@
 	</scm>
 
 	<properties>
-		<java.version>1.8</java.version>
+		<java.version>17</java.version>
 		<js.frontend-maven-plugin.version>1.15.4</js.frontend-maven-plugin.version>
 		<js.node.version>v24.18.0</js.node.version>
 		<org.the4thlaw.commons.version>1.4.0</org.the4thlaw.commons.version>
+		<org.springframework.boot.version>4.0.7</org.springframework.boot.version>
 	</properties>
 
 	<modules>
@@ -35,6 +36,33 @@
 	</modules>
 
 	<build>
+		<plugins>
+			<!-- run with mvn clean rewrite:run -Dskip.np.npm -->
+			<plugin>
+				<groupId>org.openrewrite.maven</groupId>
+				<artifactId>rewrite-maven-plugin</artifactId>
+				<version>6.43.0</version>
+				<configuration>
+					<exportDatatables>true</exportDatatables>
+					<activeRecipes>
+						<recipe>org.openrewrite.java.migrate.UpgradeToJava17</recipe>
+						<recipe>org.openrewrite.java.spring.boot4.UpgradeSpringBoot_4_0</recipe>
+					</activeRecipes>
+				</configuration>
+				<dependencies>
+					<dependency>
+						<groupId>org.openrewrite.recipe</groupId>
+						<artifactId>rewrite-migrate-java</artifactId>
+						<version>3.39.0</version>
+					</dependency>
+					<dependency>
+						<groupId>org.openrewrite.recipe</groupId>
+						<artifactId>rewrite-spring</artifactId>
+						<version>6.34.0</version>
+					</dependency>
+				</dependencies>
+			</plugin>
+		</plugins>
 		<pluginManagement>
 			<plugins>
 				<plugin>

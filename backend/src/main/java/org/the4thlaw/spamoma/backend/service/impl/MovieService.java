@@ -24,7 +24,7 @@ public class MovieService implements IMovieService {
 	@Override
 	public Movie assertMovieExists(long id) {
 		Optional<Movie> movie = repo.findById(id);
-		if (!movie.isPresent()) {
+		if (movie.isEmpty()) {
 			throw new NoSuchMovieException(id);
 		}
 		return movie.get();

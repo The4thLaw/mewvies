@@ -1,10 +1,10 @@
 CREATE TABLE movies (
-    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    id INT AUTO_INCREMENT PRIMARY KEY,
     local_title VARCHAR(255) NOT NULL,
     original_title VARCHAR(255) NULL,
     item_type VARCHAR(31) NULL,
-    duration INT UNSIGNED NULL,
-    year INT UNSIGNED NULL,
+    duration INT NULL,
+    "YEAR" INT NULL,
     medium VARCHAR(255) NULL,
     original_version BOOLEAN DEFAULT 'false',
     translated BOOLEAN DEFAULT 'false',
@@ -19,5 +19,5 @@ CREATE TABLE movies (
     backdrop_significant_color CHAR(7) NULL,
     loaned_to VARCHAR(255) NULL,
     loan_date DATE NULL,
-    tmdb_id INT UNSIGNED NULL
+    tmdb_id INT NULL
 );
