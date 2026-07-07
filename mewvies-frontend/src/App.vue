@@ -74,6 +74,7 @@ a {
 	position: fixed;
 	height: 100vh;
 	box-sizing: border-box;
+	max-width: 4em;
 
 	a {
 		display: block;
@@ -118,6 +119,7 @@ a {
 		height: auto;
 		bottom: 0;
 		z-index: 999;
+		max-width: initial;
 
 		.App__spacer {
 			display: none;
