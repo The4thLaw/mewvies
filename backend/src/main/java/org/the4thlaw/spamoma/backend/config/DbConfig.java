@@ -66,7 +66,6 @@ public class DbConfig {
 		H2LocalUpgrader upgrader = new H2LocalUpgrader(h2CacheDirectory);
 		H2VersionManager vm = new H2VersionManager(PRE_MIGRATION_H2_VERSION, databaseFilePath, upgrader);
 		// Get the version before the upgrade
-		// TODO: the version written to the version file doesn't seem to be correct, probably due to constant inlining
 		int oldVersion = vm.getCurrentVersion();
 		vm.migrateH2IfNeeded(isNewDatabase, url, DB_USER, DB_PASSWORD);
 

@@ -92,12 +92,6 @@
 			<groupId>org.the4thlaw</groupId>
 			<artifactId>h2-utils</artifactId>
 			<version>${org.the4thlaw.commons.version}</version>
-			<exclusions>
-				<exclusion>
-					<groupId>com.h2database</groupId>
-					<artifactId>h2</artifactId>
-				</exclusion>
-			</exclusions>
 		</dependency>
 
 		<dependency>
