@@ -45,9 +45,9 @@
   "field.movie.overview": "Synopsis",
 
   "nav.top.home": "Accueil",
-  "nav.top.images": "Index des couvertures",
-  "nav.top.text": "Index textuel",
-  "nav.top.add": "Ajouter un film",
+  "nav.top.images": "Jaquettes",
+  "nav.top.text": "Titre",
+  "nav.top.add": "Ajouter",
 
   "button.movie.edit": "Modifier",
   "button.movie.delete": "Supprimer",

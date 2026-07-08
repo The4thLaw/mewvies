@@ -108,9 +108,9 @@
 
 				<div v-if="tmdbData?.overview" class="v-MovieDetails__field">
 					<label>{{ $t('field.movie.overview') }}</label>
-					<div class="v-MovieDetails__value">
+					<p class="v-MovieDetails__value">
 						{{ tmdbData.overview }}
-					</div>
+					</p>
 				</div>
 			</section>
 		</div>
@@ -402,6 +402,15 @@ body {
 		label {
 			font-weight: bold;
 		}
+	}
+
+	&__value {
+		margin-top: .25em;
+	}
+
+	p.v-MovieDetails__value {
+		margin: .25em 0 0 0;
+		line-height: 1.35;
 	}
 
 	&__deleteLink {

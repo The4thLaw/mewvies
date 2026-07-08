@@ -70,6 +70,7 @@
 </template>
 
 <script setup lang="ts">
+// TODO: style the filters
 import { useMovieStore } from '@/stores/movies'
 import { useHead } from '@unhead/vue'
 import { useI18n } from 'vue-i18n'
@@ -191,6 +192,7 @@ const filteredMovieList = computed(() => movieStore.movieList.filter(movie => {
 	flex-wrap: wrap;
 	align-items: stretch;
 	justify-content: space-around;
+	align-items: start;
 
 	@media screen and (min-width: 451px) {
 		// To counterbalance the space-around stacking with the menu margin
@@ -202,5 +204,13 @@ const filteredMovieList = computed(() => movieStore.movieList.filter(movie => {
 	list-style-type: none;
 	text-align: left;
 	padding-left: 0;
+}
+
+.c-MovieIndex__count {
+	background: #f2f2f2;
+	color: #666;
+	display: inline-block;
+	padding: .25em 3em;
+	border-radius: 5px;
 }
 </style>

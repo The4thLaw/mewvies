@@ -1,11 +1,25 @@
 <template>
 	<div id="c-App">
 		<nav id="nav">
+			<div class="c-App__logo">
+				<div class="c-App__logoIcon">
+					<MdiIcon :path="mdiCat" />
+				</div>
+				<div class="c-App__logoText">mewvies</div>
+			</div>
 			<!-- TODO: for the index pages, use child router links to that we preserve the search criteria between the two indexes. Or maybe store the filters in the state? -->
-			<!-- TODO: Fix the icons -->
-			<router-link :title="$t('nav.top.images')" to="/"><MdiIcon :path="mdiMovieOpen" /></router-link>
-			<router-link :title="$t('nav.top.text')" to="/text"><MdiIcon :path="mdiFormatColorText" /></router-link>
-			<router-link :title="$t('nav.top.add')" to="/movies/new"><MdiIcon :path="mdiPlus" /></router-link>
+			<router-link to="/">
+				<MdiIcon :path="mdiMovieOpen" />
+				<span class="nav__linkText">{{ $t('nav.top.images') }}</span>
+			</router-link>
+			<router-link :title="$t('nav.top.text')" to="/text">
+				<MdiIcon :path="mdiFormatColorText" />
+				<span class="nav__linkText">{{ $t('nav.top.text') }}</span>
+			</router-link>
+			<router-link :title="$t('nav.top.add')" to="/movies/new">
+				<MdiIcon :path="mdiPlus" />
+				<span class="nav__linkText">{{ $t('nav.top.add') }}</span>
+			</router-link>
 			<div class="App__spacer" />
 			<span class="App__version">v{{ appVersion }}</span>
 		</nav>
@@ -17,7 +31,7 @@
 
 <script setup lang="ts">
 import { appVersion } from '@/myenv'
-import { mdiFormatColorText, mdiMovieOpen, mdiPlus } from '@mdi/js'
+import { mdiCat, mdiFormatColorText, mdiMovieOpen, mdiPlus } from '@mdi/js'
 import { useHead } from '@unhead/vue'
 
 useHead({
@@ -27,30 +41,34 @@ useHead({
 </script>
 
 <style lang="scss">
-// TODO: have some texture in the default background when there is no image
+@font-face {
+	font-family: 'Inter';
+	font-style: normal;
+	font-weight: 100 900;
+	font-display: swap;
+	src: url(/Inter-VariableFont_opsz,wght.ttf) format('TrueType');
+}
+
 :root {
+	--mew-text-color: #2c3e50;
 	--mew-default-color: hsl(258, 58%, 42%);
 	--mew-default-color--light30: hsl(258, 58%, 55%);
 	--mew-secondary-color: #aa00ff;
 	--mew-default-contrast: #fff;
 	--mew-default-radius: 3px;
 }
+html {
+	background: #ececec;
+}
 
 #c-App {
-	font-family:
-		-apple-system,
-		BlinkMacSystemFont,
-		"Segoe UI",
-		Roboto,
-		Arial,
-		sans-serif,
-		"Apple Color Emoji",
-		"Segoe UI Emoji",
-		"Segoe UI Symbol";
+	font-family: "Inter", sans-serif;
+	font-optical-sizing: auto;
+	font-style: normal;
 	-webkit-font-smoothing: antialiased;
 	-moz-osx-font-smoothing: grayscale;
 	text-align: center;
-	color: #2c3e50;
+	color: var(--mew-text-color);
 	min-height: 100vh;
 }
 
@@ -65,35 +83,54 @@ a {
 }
 
 #nav {
-	padding: 0.25em;
-	background: var(--backdrop-color, var(--mew-default-color));
-	transition: background-color 1s ease;
-	display: flex;
-	flex-direction: column;
-	box-shadow: rgba(0, 0, 0, 0.5) 0 0 1em;
 	position: fixed;
+	box-sizing: border-box;
 	height: 100vh;
 	box-sizing: border-box;
-	max-width: 4em;
+	padding: 1em .75em .25em .75em;
 
-	a {
-		display: block;
-		margin: 0.5em;
-		font-weight: bold;
-		text-decoration: none;
-		flex: 0;
-		height: 32px;
+	display: flex;
+	flex-direction: column;
 
-		svg {
-			color: var(--backdrop-contrast-color, var(--mew-default-contrast));
-			transition: color 1s ease;
+	font-size: 90%;
+	background: #ddd;
+	box-shadow: 0px 0px 10px 7px rgba(0, 0, 0, 0.1);
+
+	.c-App__logo {
+		margin-bottom: 2em;
+
+		.c-App__logoText {
+			font-variant: small-caps;
+			font-weight: bold;
+			letter-spacing: .3em;
+		}
+
+		.c-App__logoIcon .c-MdiIcon {
+			height: 48px;
 		}
 	}
 
-	a,
-	.App__version {
-		color: var(--backdrop-contrast-color, var(--mew-default-contrast));
+
+	.c-MdiIcon {
+		color: var(--backdrop-color, var(--mew-default-color));
 		transition: color 1s ease;
+		margin-right: .5em;
+	}
+
+	a {
+		display: flex;
+		align-items: center;
+		margin-top: 1.5em;
+		margin-right: 2em;
+		text-decoration-color: var(--backdrop-color, var(--mew-default-color));
+
+		.c-MdiIcon {
+			height: 16px;
+		}
+
+		.nav__linkText {
+			color: #222;
+		}
 	}
 
 	.App__spacer {
@@ -107,8 +144,7 @@ a {
 
 #main {
 	padding: 1em;
-	padding-left: 2em;
-	margin-left: 5em;
+	padding-left: 10em;
 }
 
 @media screen and (max-width: 450px) {
@@ -120,9 +156,20 @@ a {
 		bottom: 0;
 		z-index: 999;
 		max-width: initial;
+		padding: .5em 0.25em;
+		background: var(--backdrop-color, var(--mew-default-color));
+		transition: background-color 1s ease;
 
-		.App__spacer {
-			display: none;
+		a {
+			margin: 0;
+
+			.c-MdiIcon {
+				height: 32px;
+				// First is a fallback
+				color: var(--backdrop-contrast-color, var(--mew-default-contrast));
+				color: contrast-color(var(--backdrop-color, var(--mew-default-color)));
+				transition: color 1s ease;
+			}
 		}
 	}
 
@@ -131,7 +178,7 @@ a {
 		padding: 1em 0.5em 5em 0.5em;
 	}
 
-	.App__version {
+	.c-App__logo, .nav__linkText, .App__spacer, .App__version {
 		display: none;
 	}
 }

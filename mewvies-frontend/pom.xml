@@ -51,6 +51,7 @@
 					<include>**/*.css</include>
 					<include>**/*.map</include>
 					<include>**/*.ico</include>
+					<include>**/*.ttf</include>
 				</includes>
 				<targetPath>public</targetPath>
 			</resource>
