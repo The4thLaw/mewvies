@@ -33,6 +33,9 @@
 import { appVersion } from '@/myenv'
 import { mdiCat, mdiFormatColorText, mdiMovieOpen, mdiPlus } from '@mdi/js'
 import { useHead } from '@unhead/vue'
+import { useSettingsStore } from './stores/settings'
+
+useSettingsStore()
 
 useHead({
 	titleTemplate: (title) => !title ? 'Mewvies' : `${title} – Mewvies`
@@ -49,16 +52,77 @@ useHead({
 	src: url(/Inter-VariableFont_opsz,wght.ttf) format('TrueType');
 }
 
-:root {
-	--mew-text-color: #2c3e50;
+@media (prefers-color-scheme: light) {
+	html:not(.mew-prefers-light-mode, .mew-prefers-dark-mode) {
+		--mew-default-color: hsl(258, 58%, 42%);
+		--mew-default-color--variant: hsl(258, 58%, 55%);
+
+		--mew-text-color: #2c3e50;
+		--mew-background-color: #ececec;
+		--mew-shadow-color: rgba(0, 0, 0, 0.1);
+
+		--mew-menu-bg-color: #ddd;
+		--mew-menu-fg-color: #222;
+
+		--mew-card-background: #fff;
+		--mew-card-border-color: #ddd;
+	}
+}
+
+@media (prefers-color-scheme: dark) {
+	html:not(.mew-prefers-light-mode, .mew-prefers-dark-mode) {
+		--mew-default-color: hsl(270, 60%, 51%);
+		--mew-default-color--variant: hsl(258, 58%, 38%);
+
+		--mew-text-color: #d1dbe6;
+		--mew-background-color: #141414;
+		--mew-shadow-color: rgba(0, 0, 0, 0.5);
+
+		--mew-menu-bg-color: #333;
+		--mew-menu-fg-color: #ddd;
+
+		--mew-card-background: #000;
+		--mew-card-border-color: #222;
+	}
+}
+
+html.mew-prefers-light-mode {
 	--mew-default-color: hsl(258, 58%, 42%);
-	--mew-default-color--light30: hsl(258, 58%, 55%);
+	--mew-default-color--variant: hsl(258, 58%, 55%);
+	--mew-text-color: #2c3e50;
+	--mew-background-color: #ececec;
+	--mew-shadow-color: rgba(0, 0, 0, 0.1);
+
+	--mew-menu-bg-color: #ddd;
+	--mew-menu-fg-color: #222;
+
+	--mew-card-background: #fff;
+	--mew-card-border-color: #ddd;
+}
+
+html.mew-prefers-dark-mode {
+	--mew-default-color: hsl(270, 60%, 51%);
+	--mew-default-color--variant: hsl(258, 58%, 38%);
+	--mew-text-color: #d1dbe6;
+	--mew-background-color: #141414;
+	--mew-shadow-color: rgba(0, 0, 0, 0.5);
+
+	--mew-menu-bg-color: #333;
+	--mew-menu-fg-color: #ddd;
+
+	--mew-card-background: #000;
+	--mew-card-border-color: #222;
+}
+
+:root {
 	--mew-secondary-color: #aa00ff;
 	--mew-default-contrast: #fff;
 	--mew-default-radius: 3px;
+	--mew-card-radius: 10px;
+	--mew-card-shadow-color: var(--mew-shadow-color);
 }
 html {
-	background: #ececec;
+	background: var(--mew-background-color);
 }
 
 #c-App {
@@ -93,8 +157,8 @@ a {
 	flex-direction: column;
 
 	font-size: 90%;
-	background: #ddd;
-	box-shadow: 0px 0px 10px 7px rgba(0, 0, 0, 0.1);
+	background: var(--mew-menu-bg-color);
+	box-shadow: 0px 0px 10px 7px var(--mew-shadow-color);
 
 	.c-App__logo {
 		margin-bottom: 2em;
@@ -129,7 +193,7 @@ a {
 		}
 
 		.nav__linkText {
-			color: #222;
+			color: var(--mew-menu-fg-color);
 		}
 	}
 
@@ -179,6 +243,7 @@ a {
 	}
 
 	.c-App__logo, .nav__linkText, .App__spacer, .App__version {
+		color: var(--mew-menu-fg-color);
 		display: none;
 	}
 }
@@ -190,7 +255,7 @@ button,
 [type="button"],
 [type="reset"],
 [type="submit"] {
-	background: linear-gradient(to right, var(--mew-default-color), var(--mew-default-color--light30)) border-box;
+	background: linear-gradient(to right, var(--mew-default-color), var(--mew-default-color--variant)) border-box;
 	color: var(--mew-default-contrast);
 	border: 0;
 	padding: 0.5em 1em;
@@ -219,7 +284,7 @@ input {
 		/* inside color */
 		linear-gradient(to bottom, #fff, #fff) padding-box,
 		/* border gradient */
-		linear-gradient(to right, var(--mew-default-color), var(--mew-default-color--light30)) border-box;
+		linear-gradient(to right, var(--mew-default-color), var(--mew-default-color--variant)) border-box;
 
 	&:focus {
 		background-size: 400% 100%;

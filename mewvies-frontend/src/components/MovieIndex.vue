@@ -207,8 +207,8 @@ const filteredMovieList = computed(() => movieStore.movieList.filter(movie => {
 }
 
 .c-MovieIndex__count {
-	background: #f2f2f2;
-	color: #666;
+	background: var(--mew-menu-bg-color);
+	color: var(--mew-menu-fg-color);
 	display: inline-block;
 	padding: .25em 3em;
 	border-radius: 5px;

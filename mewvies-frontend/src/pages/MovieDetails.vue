@@ -144,7 +144,6 @@ import { useMovieStore } from '@/stores/movies'
 import type { MovieCredits, MovieDetails, TVAggregateCredits, TVSeriesDetails } from '@lorenzopant/tmdb'
 import { mdiDelete, mdiMovieOpen, mdiPencil } from '@mdi/js'
 import { useHead } from '@unhead/vue'
-import isDarkColor from 'is-dark-color'
 import { useI18n } from 'vue-i18n'
 import { onBeforeRouteLeave, useRoute, useRouter } from 'vue-router'
 
@@ -273,7 +272,8 @@ function loadData() {
 		backdropColor = movie.value.coverSignificantColor
 	}
 	// TODO: use the significant color if contrasted enough
-	const backdropContrast = (backdropColor !== undefined && isDarkColor(backdropColor)) ? '#fff' : '#000'
+	//const backdropContrast = (backdropColor !== undefined && isDarkColor(backdropColor)) ? '#fff' : '#000'
+	const backdropContrast = '#fff'
 	const appElement = document.querySelector('#c-App') as HTMLDivElement
 	if (appElement) {
 		if (backdropColor) {
