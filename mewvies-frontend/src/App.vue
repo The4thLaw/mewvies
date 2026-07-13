@@ -23,7 +23,7 @@
 			<div class="App__spacer" />
 			<span class="App__version">v{{ appVersion }}</span>
 		</nav>
-		<main id="main">
+		<main id="main" ref="main">
 			<router-view />
 		</main>
 	</div>

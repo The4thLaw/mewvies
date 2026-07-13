@@ -1,8 +1,8 @@
 <template>
-	<router-link :to="`/movies/${movie.id}/view`" class="c-MovieCardNG">
+	<router-link :to="`/movies/${movie.id}/view`" class="c-MovieCard">
 		<div v-if="coverUrl"
 			:style="`background-color: ${coverColorOpaque}; background-image: image-set(url(${coverUrl}?w=200) 1x, url(${coverUrl}?w=400) 2x)`"
-			class="c-MovieCardNG__cover">
+			class="c-MovieCard__cover">
 		</div>
 		<div v-else class="c-MovieCard__defaultCover">
 			<MdiIcon :path="mdiMovieOpen" />
@@ -71,11 +71,11 @@ watch(() => settingsStore.settings.uiMode, setCardTextColor)
 </script>
 
 <style lang="scss">
-a.c-MovieCardNG:hover {
+a.c-MovieCard:hover {
 	text-decoration: none;
 }
 
-.c-MovieCardNG {
+.c-MovieCard {
 	--mew-movie-card-width: 200px;
 	--mew-movie-card-radius: var(--mew-card-radius);
 

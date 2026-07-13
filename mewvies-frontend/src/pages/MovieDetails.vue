@@ -261,7 +261,8 @@ function loadData() {
 	loadFromTMDB()
 
 	// TODO: this is not great, as it relies on IDs being continuous
-	// Fix this but taking the filtering into account
+	// Fix this but taking the filtering into account. Also include swiping using VueUse's useSwipe
+	// https://vueuse.org/core/useswipe/
 	//this.hasPrevious = !!this.$store.state.indexedMovies[(id - 1).toString()]
 	//this.hasNext = !!this.$store.state.indexedMovies[(id + 1).toString()]
 
