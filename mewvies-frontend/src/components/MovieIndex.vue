@@ -57,8 +57,8 @@
 				</div>
 			</div>
 		</transition>
-		<div v-if="type === 'image'" class="c-MovieIndex__card-list" ref="cardList">
-			<MovieCard v-for="movie in data" :key="movie.id" :movie="movie" />
+		<div v-if="type === 'image'" class="c-MovieIndex__card-list">
+			<MovieCard v-for="movie in infinitePage" :key="movie.id" :movie="movie" />
 		</div>
 		<div v-if="type === 'text'" class="c-MovieIndex__text-list">
 			<ul>
@@ -73,7 +73,7 @@
 // TODO: style the filters
 import { useMovieStore } from '@/stores/movies'
 import { useHead } from '@unhead/vue'
-import { useInfiniteScroll, useScroll } from '@vueuse/core'
+import { useInfiniteScroll } from '@vueuse/core'
 import { useI18n } from 'vue-i18n'
 
 const { t } = useI18n()
@@ -173,98 +173,31 @@ const filteredMovieList = computed(() => movieStore.movieList.filter(movie => {
 	return true
 }))
 
-//const data = filteredMovieList
-
-/*
 const ITEMS_PER_PAGE = 10
+const scrollable = ref(document.getElementById('main'))
 const infinitePage = ref([] as Movie[])
-const isLastPage = computed(() => infinitePage.value.length >= filteredMovieList.value.length)
-
-const lastItem = ref<HTMLElement|undefined>(undefined)
-const lastItemVisibility = useElementVisibility(lastItem)
-async function checkVisibility() {
-	await nextTick()
-	if (lastItemVisibility.value) {
-		console.log('Last item is visible', {isLastPage: isLastPage.value, el: lastItem.value})
-		if (isLastPage.value) {
-			console.log('On last page')
-		} else {
-			console.log('Loading next page')
-			infinitePage.value.push(...filteredMovieList.value.slice(infinitePage.value.length, infinitePage.value.length + ITEMS_PER_PAGE))
-			initLastItemVisibility()
+const { reset } = useInfiniteScroll(scrollable,
+	() => {
+		const toAdd: Movie[] = filteredMovieList.value.slice(infinitePage.value.length, infinitePage.value.length + ITEMS_PER_PAGE)
+		if (toAdd?.length) {
+			infinitePage.value.push(...toAdd)
 		}
-	} else {
-		console.log('Last item is not visible', {isLastPage: isLastPage.value, el: lastItem.value})
+	},
+	{
+		distance: 300,
+		canLoadMore: () => infinitePage.value.length < filteredMovieList.value.length
 	}
-}
-watch(lastItemVisibility, checkVisibility)
-
-const cardList = useTemplateRef('cardList')
-
-async function initLastItemVisibility() {
-	await nextTick()
-	console.log('initLastItemVisibility', {cardList: cardList.value})
-	lastItem.value = cardList.value?.querySelector(':scope .c-MovieCard:last-of-type') ?? undefined
-	console.log('Initialized visibility check on ', {el: lastItem.value, html: lastItem.value?.innerHTML})
-	await nextTick()
-	checkVisibility()
-}
-
-function initPagination() {
-	console.log('initPagination')
-	infinitePage.value = filteredMovieList.value.slice(0, ITEMS_PER_PAGE)
-	initLastItemVisibility()
-}
-initPagination()
-watch(filteredMovieList, initPagination)
-*/
-
-
-// TODO: useScroll only works with a container that doesn't have an auto height. Fix our layout to allow it
-// Maybe just make the body scrollable with an explicit height? Or the <main> ?
-const cardList = useTemplateRef('cardList')
-const scroll = useScroll(cardList)
-
-const data = ref([] as Movie[])
-
-const { reset } = useInfiniteScroll(
-  cardList
-,
-  () => {
-    // load more
-	const foo: Movie[] = filteredMovieList.value.slice(data.value.length, data.value.length+10)
-	    const { scrollHeight, clientHeight } = document.documentElement
-		console.log({
-			scrollHeight, clientHeight
-		})
-
-console.log(JSON.parse(JSON.stringify({bottom: scroll.arrivedState.bottom})))
-	if (foo?.length){
-	console.log('Adding ', foo, scroll)
-   data.value.push(...foo)
-   } else {
-	console.log('not adding')
-   }
-  },
-
-  {
-    distance : 1000,
-    canLoadMore: () => data.value.length < filteredMovieList.value.length
-  }
 )
 
-//const last = computed(() => filteredMovieList.value[filteredMovieList.value.length-1])
-//const vis = useElementVisibility(last)
+watch(filteredMovieList, () => {
+	infinitePage.value = []
+	reset()
+})
+
 </script>
 
 
 <style lang="scss">
-.c-MovieIndex__card-list {
-	max-height: 50vh;
-	border: 1px solid red;
-	overflow: auto;
-}
-
 .c-MovieIndex__filter {
 	input[type='number'] {
 		width: 6em;
@@ -278,15 +211,13 @@ console.log(JSON.parse(JSON.stringify({bottom: scroll.arrivedState.bottom})))
 }
 
 .c-MovieIndex__card-list {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: stretch;
+	display: grid;
+	grid-template-columns: repeat(auto-fill, 200px);
+	grid-gap: 3rem;
 	justify-content: space-around;
-	align-items: start;
 
 	@media screen and (min-width: 451px) {
-		// To counterbalance the space-around stacking with the menu margin
-		margin-left: -1em;
+		grid-gap: 1.5rem;
 	}
 }
 

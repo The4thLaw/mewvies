@@ -23,7 +23,7 @@
 			<div class="App__spacer" />
 			<span class="App__version">v{{ appVersion }}</span>
 		</nav>
-		<main id="main" ref="main">
+		<main id="main">
 			<router-view />
 		</main>
 	</div>
@@ -133,7 +133,10 @@ html {
 	-moz-osx-font-smoothing: grayscale;
 	text-align: center;
 	color: var(--mew-text-color);
-	min-height: 100vh;
+	height: 100vh;
+	display: grid;
+	grid-template-areas: "app-navigation app-content";
+	grid-template-columns: auto 1fr;
 }
 
 a {
@@ -147,9 +150,9 @@ a {
 }
 
 #nav {
-	position: fixed;
-	box-sizing: border-box;
+	grid-area: app-navigation;
 	height: 100vh;
+
 	box-sizing: border-box;
 	padding: 1em .75em .25em .75em;
 
@@ -207,19 +210,25 @@ a {
 }
 
 #main {
+	grid-area: app-content;
+	//height: 100vh;
+	box-sizing: border-box;
 	padding: 1em;
-	padding-left: 10em;
+	overflow: auto;
 }
 
 @media screen and (max-width: 450px) {
+	#c-App {
+		grid-template-rows: 1fr auto;
+		grid-template-columns: auto;
+		grid-template-areas:
+			"app-content"
+			"app-navigation";
+	}
 	#nav {
+		height: auto;
 		flex-direction: row;
 		justify-content: space-around;
-		width: 100vw;
-		height: auto;
-		bottom: 0;
-		z-index: 999;
-		max-width: initial;
 		padding: .5em 0.25em;
 		background: var(--backdrop-color, var(--mew-default-color));
 		transition: background-color 1s ease;
@@ -238,7 +247,6 @@ a {
 	}
 
 	#main {
-		margin-left: 0;
 		padding: 1em 0.5em 5em 0.5em;
 	}
 

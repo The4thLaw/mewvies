@@ -83,13 +83,8 @@ a.c-MovieCard:hover {
 	border-radius: var(--mew-movie-card-radius);
 	box-shadow: 0px 4px 6px -1px var(--mew-card-shadow-color);
 	overflow: hidden;
-	margin: 2em 1em;
 	display: flex;
 	flex-direction: column;
-
-	@media screen and (max-width: 450px) {
-		margin: 1em;
-	}
 
 	>div {
 		width: 100%;
