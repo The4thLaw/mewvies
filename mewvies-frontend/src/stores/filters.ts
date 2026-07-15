@@ -1,0 +1,112 @@
+import { useDebounceFn } from '@vueuse/core'
+import clone from 'lodash.clone'
+import { defineStore } from 'pinia'
+import { useMovieStore } from './movies'
+
+// Inspired by vueUse but working on objects
+function refDebouncedDeep<T>(value: Ref<T>, ms: MaybeRefOrGetter<number> = 200): Ref<T> {
+	const debounced = ref(JSON.parse(JSON.stringify(toValue(value)))) as Ref<T>
+
+	const updater = useDebounceFn(() => {
+		debounced.value = value.value
+	}, ms)
+
+	watch(value, updater, { deep: true })
+
+	return shallowReadonly(debounced)
+}
+
+const DEFAULT_FILTERS = {
+	title: '',
+	minDuration: undefined,
+	maxDuration: undefined,
+	minYear: undefined,
+	maxYear: undefined,
+	subtitled: false,
+	viewed: false,
+	mediumBD: true,
+	mediumDVD: true,
+	mediumDVDRip: false,
+	mediumAVI: false,
+	movieType: ''
+}
+
+function getDefaultFilters() {
+	return clone(DEFAULT_FILTERS)
+}
+
+export const useMovieFilters = defineStore('filters', () => {
+	const movieStore = useMovieStore()
+
+	const filters = ref<Filters>(getDefaultFilters())
+
+	const resetFilters = () => (filters.value = getDefaultFilters())
+
+	const deferredFilters = refDebouncedDeep(filters, 300)
+
+	const availableMedia = computed(() => {
+		const media = []
+		if (deferredFilters.value.mediumBD) media.push('Blu-Ray')
+		if (deferredFilters.value.mediumDVD) media.push('DVD')
+		if (deferredFilters.value.mediumDVDRip) media.push('DVD Rip')
+		if (deferredFilters.value.mediumAVI) media.push('AVI')
+		return media
+	})
+
+	const availableTypes = computed(() => {
+		const types = []
+		if (deferredFilters.value.movieType === '' || deferredFilters.value.movieType === 'MOVIE') {
+			types.push('MOVIE')
+		}
+		if (deferredFilters.value.movieType === '' || deferredFilters.value.movieType === 'TV') {
+			types.push('TV')
+		}
+		return types
+	})
+
+	const filteredMovieList = computed(() =>
+		movieStore.movieList.filter((movie) => {
+			const f = deferredFilters.value
+			if (
+				f.title &&
+				!(
+					(movie.localTitle && movie.localTitle.search(new RegExp(f.title, 'i')) >= 0) ||
+					(movie.originalTitle && movie.originalTitle.search(new RegExp(f.title, 'i')) >= 0)
+				)
+			) {
+				return false
+			}
+			if (f.minDuration && f.minDuration > movie.duration) {
+				return false
+			}
+			if (f.maxDuration && f.maxDuration < movie.duration) {
+				return false
+			}
+			if (f.minYear && f.minYear > movie.year) {
+				return false
+			}
+			if (f.maxYear && f.maxYear < movie.year) {
+				return false
+			}
+			if (f.subtitled && !movie.subtitled) {
+				return false
+			}
+			if (f.viewed && movie.viewed) {
+				return false
+			}
+			if (!availableMedia.value.includes(movie.medium)) {
+				return false
+			}
+			if (!availableTypes.value.includes(movie.type)) {
+				return false
+			}
+			return true
+		})
+	)
+
+	return {
+		filters,
+		filteredMovieList,
+		resetFilters
+	}
+})

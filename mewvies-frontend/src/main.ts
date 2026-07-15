@@ -1,11 +1,14 @@
 import mergedMessages from '@intlify/unplugin-vue-i18n/messages'
 import { createHead } from '@unhead/vue/client'
+import buefy from 'buefy'
+import 'buefy/dist/css/buefy.css'
 import 'normalize.css'
 import { createPinia } from 'pinia'
 import { createApp } from 'vue'
 import { createI18n } from 'vue-i18n'
 
 import App from './App.vue'
+import MdiIcon from './components/MdiIcon.vue'
 import router from './router'
 
 const i18n = createI18n({
@@ -16,9 +19,15 @@ const i18n = createI18n({
 
 const app = createApp(App)
 
+app.component('mdi-icon', MdiIcon)
+
 app.use(createPinia())
 app.use(router)
 app.use(i18n)
+app.use(buefy, {
+	defaultIconComponent: 'mdi-icon',
+	defaultIconPack: undefined
+})
 app.use(createHead())
 
 app.mount('#app')

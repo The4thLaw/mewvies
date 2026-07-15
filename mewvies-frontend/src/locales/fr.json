@@ -53,5 +53,8 @@
   "button.movie.delete": "Supprimer",
   "button.movie.save": "Enregistrer",
   "button.nav.next": "Suivant",
-  "button.nav.previous": "Précédent"
+  "button.nav.previous": "Précédent",
+
+  "filter.filter.button": "Filtrer",
+  "filter.reset.button": "Réinitialiser"
 }

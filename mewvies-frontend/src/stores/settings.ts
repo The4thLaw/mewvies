@@ -7,6 +7,7 @@ interface Settings {
 }
 
 const html = document.querySelector('html')!
+const body = document.body
 
 export const useSettingsStore = defineStore('settings', () => {
 	const settings = ref<Settings>({
@@ -15,8 +16,10 @@ export const useSettingsStore = defineStore('settings', () => {
 
 	function setUiMode(mode: SettingsUiMode) {
 		html.classList.remove('mew-prefers-light-mode', 'mew-prefers-dark-mode')
+		delete body.dataset['theme']
 		if (mode !== 'auto') {
 			html.classList.add(`mew-prefers-${mode}-mode`)
+			body.dataset['theme'] = mode
 		}
 	}
 

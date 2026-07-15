@@ -66,6 +66,8 @@ useHead({
 
 		--mew-card-background: #fff;
 		--mew-card-border-color: #ddd;
+
+		--bulma-primary-h: 258;
 	}
 }
 
@@ -83,6 +85,8 @@ useHead({
 
 		--mew-card-background: #000;
 		--mew-card-border-color: #222;
+
+		--bulma-primary-h: 270;
 	}
 }
 
@@ -98,6 +102,8 @@ html.mew-prefers-light-mode {
 
 	--mew-card-background: #fff;
 	--mew-card-border-color: #ddd;
+
+	--bulma-primary-h: 258;
 }
 
 html.mew-prefers-dark-mode {
@@ -112,6 +118,8 @@ html.mew-prefers-dark-mode {
 
 	--mew-card-background: #000;
 	--mew-card-border-color: #222;
+
+	--bulma-primary-h: 270;
 }
 
 :root {
@@ -131,12 +139,16 @@ html {
 	font-style: normal;
 	-webkit-font-smoothing: antialiased;
 	-moz-osx-font-smoothing: grayscale;
-	text-align: center;
 	color: var(--mew-text-color);
 	height: 100vh;
 	display: grid;
 	grid-template-areas: "app-navigation app-content";
 	grid-template-columns: auto 1fr;
+
+	.label {
+		// Override Buefy's color, it's broken in dark theme for some reason
+		color: var(--mew-text-color);
+	}
 }
 
 a {
@@ -256,15 +268,25 @@ a {
 	}
 }
 
+button.button.is-primary:not(.is-light) {
+	background: linear-gradient(to right, var(--mew-default-color), var(--mew-default-color--variant)) border-box;
+	background-size: 150% 100%;
+	background-color: transparent;
+	color: var(--mew-default-contrast);
+
+	&:hover {
+		animation: BackgroundPanning 3s ease infinite;
+	}
+}
+
 /*
  * Generic styles for forms
  */
-button,
+/*button,
 [type="button"],
 [type="reset"],
 [type="submit"] {
-	background: linear-gradient(to right, var(--mew-default-color), var(--mew-default-color--variant)) border-box;
-	color: var(--mew-default-contrast);
+
 	border: 0;
 	padding: 0.5em 1em;
 	border-radius: var(--mew-default-radius);
@@ -278,20 +300,21 @@ button,
 	&:hover {
 		animation: BackgroundPanning 3s ease infinite;
 	}
-}
+}*/
 
+/*
 input {
 	padding: 0.25em;
 	outline: none;
 
-	/* border-width defines the width the blue gradient background (3) */
+	// border-width defines the width the blue gradient background (3)
 	border: 1px solid transparent;
 	border-radius: 0.25em;
 
 	background:
-		/* inside color */
+		// inside color
 		linear-gradient(to bottom, #fff, #fff) padding-box,
-		/* border gradient */
+		// border gradient
 		linear-gradient(to right, var(--mew-default-color), var(--mew-default-color--variant)) border-box;
 
 	&:focus {
@@ -299,6 +322,7 @@ input {
 		animation: BackgroundPanning 5s ease infinite;
 	}
 }
+*/
 
 /* Inspired from
 https://www.stefanjudis.com/today-i-learned/background-clip-is-configurable-for-every-background-gradient-separately/ */

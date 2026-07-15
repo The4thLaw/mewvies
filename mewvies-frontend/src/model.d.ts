@@ -22,3 +22,18 @@ interface Movie {
 	backdropSignificantColor?: string
 	tmdbID?: number
 }
+
+interface Filters {
+	title: string
+	minDuration?: number
+	maxDuration?: number
+	minYear?: number
+	maxYear?: number
+	subtitled: boolean
+	viewed: boolean
+	mediumBD: boolean
+	mediumDVD: boolean
+	mediumDVDRip: boolean
+	mediumAVI: boolean
+	movieType: string
+}
