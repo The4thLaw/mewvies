@@ -5,7 +5,7 @@
 </template>
 
 <script setup lang="ts">
-import { mdiFilter, mdiMinus, mdiPlus } from '@mdi/js'
+import { mdiCalendarToday, mdiChevronLeft, mdiChevronRight, mdiCloseCircle, mdiFilter, mdiMinus, mdiPlus } from '@mdi/js'
 
 const props = defineProps<{
 	path?: string
@@ -19,23 +19,26 @@ const normalizedIconName = computed(() => {
 	return props.icon.filter(i => !!i).at(0)
 })
 
+const icons: Record<string, string> = {
+	'calendar-today': mdiCalendarToday,
+	'chevron-left': mdiChevronLeft,
+	'chevron-right': mdiChevronRight,
+	'close-circle': mdiCloseCircle,
+	'filter': mdiFilter,
+	'minus': mdiMinus,
+	'plus': mdiPlus
+}
+
 const svgPath = computed(() => {
 	if (props.path) {
 		return props.path
 	}
 
-	switch (normalizedIconName.value) {
-		case 'filter':
-			return mdiFilter
-		case 'minus':
-			return mdiMinus
-		case 'plus':
-			return mdiPlus
-		default:
-			console.warn(`MdiIcon: unknown icon '${normalizedIconName.value}'`)
+	const detectedPath = icons[normalizedIconName.value ?? 'N/A']
+	if (!detectedPath) {
+		console.warn(`MdiIcon: unknown icon '${normalizedIconName.value}'`)
 	}
-
-	return undefined
+	return detectedPath
 })
 </script>
 
@@ -46,6 +49,11 @@ const svgPath = computed(() => {
 
 	path {
 		fill: currentColor;
+	}
+
+	.datepicker & {
+		height: 24px;
+		color: var(--mew-default-color);
 	}
 }
 </style>

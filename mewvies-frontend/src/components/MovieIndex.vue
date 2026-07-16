@@ -6,67 +6,63 @@
 		>
 			{{ $t('filter.filter.button') }}
 		</b-button>
-		<!--<b-modal v-model="showFilters" custom-class="c-MovieIndex__filterModal">-->
+		<b-modal v-model="showFilters" custom-class="c-MovieIndex__filterModal">
             <div class="card c-MovieIndex__filterCard">
                 <div class="card-content">
                     <div class="content">
 						<b-field :label="$t('field.movie.localTitle')">
 							<b-input v-model="filters.title" />
 						</b-field>
-						<div class="c-MovieIndex__fieldGroup">
-							<span class="label">
-								{{ $t('field.movie.duration') }}: {{ $t('field.movie.duration.filter.between') }}
-							</span>
-							<b-numberinput v-model="filters.minDuration" />
-							<span class="label">{{ $t('field.movie.duration.filter.and') }}</span>
-							<b-numberinput v-model="filters.maxDuration" />
-							<span class="label">{{ $t('field.movie.duration.filter.minutes') }}</span>
-						</div>
-						<div class="c-MovieIndex__filter">
-							{{ $t('field.movie.year') }}: {{ $t('field.movie.year.filter.between') }}
-							<input v-model="filters.minYear" type="number">
-							{{ $t('field.movie.year.filter.and') }}
-							<input v-model="filters.maxYear" type="number">
-						</div>
-						<div class="c-MovieIndex__filter">
-							{{ $t('field.movie.medium') }}:
-							<label><input v-model="filters.mediumBD" type="checkbox">Blu-Ray</label>
-							<label><input v-model="filters.mediumDVD" type="checkbox">DVD</label>
-							<label><input v-model="filters.mediumDVDRip" type="checkbox">DVD Rip</label>
-							<label><input v-model="filters.mediumAVI" type="checkbox">AVI</label>
-						</div>
-						<div class="c-MovieIndex__filter">
-							{{ $t('field.movie.type') }}:
-							<label>
-								<input v-model="filters.movieType" type="radio" value="MOVIE">
+						<b-field :label="$t('field.movie.duration')">
+							<div class="c-MovieIndex__fieldGroup">
+								<span class="label">{{ $t('field.movie.duration.filter.between') }}</span>
+								<b-numberinput v-model="filters.minDuration" />
+								<span class="label">{{ $t('field.movie.duration.filter.and') }}</span>
+								<b-numberinput v-model="filters.maxDuration" />
+								<span class="label">{{ $t('field.movie.duration.filter.minutes') }}</span>
+							</div>
+						</b-field>
+						<b-field :label="$t('field.movie.year')">
+							<div class="c-MovieIndex__fieldGroup">
+								<span class="label">{{ $t('field.movie.year.filter.between') }}</span>
+								<b-numberinput v-model="filters.minYear" />
+								<span class="label">{{ $t('field.movie.year.filter.and') }}</span>
+								<b-numberinput v-model="filters.maxYear" />
+							</div>
+						</b-field>
+						<b-field :label="$t('field.movie.medium')">
+							<b-checkbox v-model="filters.mediumBD">Blu-Ray</b-checkbox>
+							<b-checkbox v-model="filters.mediumDVD">DVD</b-checkbox>
+							<b-checkbox v-model="filters.mediumDVDRip">DVD Rip</b-checkbox>
+							<b-checkbox v-model="filters.mediumAVI">AVI</b-checkbox>
+						</b-field>
+						<b-field :label="$t('field.movie.type')">
+							<b-radio v-model="filters.movieType" name="movieType" native-value="MOVIE">
 								{{ $t('field.movie.type.movie') }}
-							</label>
-							<label>
-								<input v-model="filters.movieType" type="radio" value="TV">
+							</b-radio>
+							<b-radio v-model="filters.movieType" name="movieType" native-value="TV">
 								{{ $t('field.movie.type.tv') }}
-							</label>
-							<label>
-								<input v-model="filters.movieType" type="radio" value="">
+							</b-radio>
+							<b-radio v-model="filters.movieType" name="movieType" native-value="">
 								{{ $t('field.movie.type.all') }}
-							</label>
+							</b-radio>
+						</b-field>
+						<b-field :label="$t('field.movie.various')">
+							<b-checkbox v-model="filters.subtitled">{{ $t('field.movie.versions.value.subtitled') }}</b-checkbox>
+							<b-checkbox v-model="filters.viewed">{{ $t('field.movie.viewed.negate') }}</b-checkbox>
+						</b-field>
+						<div class="c-MovieIndex__actions">
+							<b-button type="is-primary" @click="showFilters = false">
+								{{ $t('filter.apply.button') }}
+							</b-button>
+							<b-button type="is-primary is-light" @click="resetFilters">
+								{{ $t('filter.reset.button') }}
+							</b-button>
 						</div>
-						<div class="c-MovieIndex__filter">
-							<label>
-								<input v-model="filters.subtitled" type="checkbox">
-								{{ $t('field.movie.versions.value.subtitled') }}
-							</label>
-							<label>
-								<input v-model="filters.viewed" type="checkbox">
-								{{ $t('field.movie.viewed.negate') }}
-							</label>
-						</div>
-						<b-button type="is-primary is-light" @click="resetFilters">
-							{{ $t('filter.reset.button') }}
-						</b-button>
                     </div>
                 </div>
             </div>
-        <!--</b-modal>-->
+        </b-modal>
 		<div v-if="type === 'image'" class="c-MovieIndex__card-list">
 			<MovieCard v-for="movie in infinitePage" :key="movie.id" :movie="movie" />
 		</div>
@@ -159,33 +155,22 @@ if (props.type === 'image') {
 	display: flex;
 	align-items: center;
 	gap: 1em;
-
-	input[type='number'] {
-		width: 6em;
-	}
-}
-
-// TODO: remove this
-.c-MovieIndex__filter {
-	input[type='number'] {
-		width: 6em;
-	}
 }
 
 .c-MovieIndex__actions {
-	span {
-		cursor: pointer;
-	}
+	display: flex;
+	justify-content: space-around;
+	margin-top: 2em;
 }
 
 .c-MovieIndex__card-list {
 	display: grid;
 	grid-template-columns: repeat(auto-fill, 200px);
-	grid-gap: 3rem;
+	gap: 2rem;
 	justify-content: space-around;
 
-	@media screen and (min-width: 451px) {
-		grid-gap: 1.5rem;
+	@media screen and (max-width: 451px) {
+		gap: 1.5rem;
 	}
 }
 
@@ -198,8 +183,10 @@ if (props.type === 'image') {
 .c-MovieIndex__count {
 	background: var(--mew-menu-bg-color);
 	color: var(--mew-menu-fg-color);
-	display: inline-block;
+	display: block;
 	padding: .25em 3em;
 	border-radius: 5px;
+	margin: 2em auto;
+	max-width: max-content;
 }
 </style>
