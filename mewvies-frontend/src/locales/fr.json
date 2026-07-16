@@ -29,6 +29,7 @@
   "field.movie.versions.value.translated": "VF",
   "field.movie.versions.value.subtitled": "Sous-titré",
   "field.movie.versions.value.subtitled.alt": "VOST",
+  "field.movie.various": "Autres",
   "field.movie.viewed": "Vu",
   "field.movie.viewed.negate": "Non vu",
   "field.movie.viewed.value.true": "Oui",
@@ -56,5 +57,6 @@
   "button.nav.previous": "Précédent",
 
   "filter.filter.button": "Filtrer",
+  "filter.apply.button": "Appliquer",
   "filter.reset.button": "Réinitialiser"
 }

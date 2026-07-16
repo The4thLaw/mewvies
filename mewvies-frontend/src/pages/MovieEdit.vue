@@ -1,147 +1,115 @@
 <template>
 	<div class="v-MovieEdit">
 		<form @submit.prevent="saveMovie">
-			<div id="v-MovieEdit__typeField" class="v-MovieEdit__field">
-				<label>{{ $t('field.movie.type') }}</label>
-				<div class="v-MovieEdit__input">
-					<label>
-						<input v-model="movie.type" type="radio" value="MOVIE">
-						{{ $t('field.movie.type.movie') }}
-					</label>
-					<label>
-						<input v-model="movie.type" type="radio" value="TV">
-						{{ $t('field.movie.type.tv') }}
-					</label>
-				</div>
-			</div>
+			<b-field :label="$t('field.movie.type')">
+				<b-radio v-model="movie.type" name="movieType" native-value="MOVIE">
+					{{ $t('field.movie.type.movie') }}
+				</b-radio>
+				<b-radio v-model="movie.type" name="movieType" native-value="TV">
+					{{ $t('field.movie.type.tv') }}
+				</b-radio>
+			</b-field>
 
-			<div class="v-MovieEdit__field">
-				<label>{{ $t('actions.searchTMDB') }}</label>
-				<div class="v-MovieEdit__input">
-					<input v-model="searchInput" id="searchInput" @input="searchTMDB">
-				</div>
-				<ul v-if="tmdbSearchResults?.length" class="v-MovieEdit__searchResults">
-					<template v-if="movie.type === 'MOVIE'">
-						<li v-for="searchResult in movieResults" :key="searchResult.id"
-								@click="selectMovie(searchResult.id)">
+			<b-field :label="$t('actions.searchTMDB')">
+				<b-input v-model="searchInput" @input="searchTMDB" />
+			</b-field>
+			<ul v-if="tmdbSearchResults?.length" class="v-MovieEdit__searchResults">
+				<!-- TODO: change styling, gather more information, paginate -->
+				<template v-if="movie.type === 'MOVIE'">
+					<li v-for="searchResult in movieResults" :key="searchResult.id"
+							@click="selectMovie(searchResult.id)">
+						<span class="v-MovieEdit__resultTitle">
+							{{ searchResult.title }}
+						</span>
+						<span v-if="searchResult.title !== searchResult.original_title"
+							class="v-MovieEdit__resultOrigTitle">
+							{{ searchResult.original_title }}
+						</span>
+						<span v-if="searchResult.release_date" class="v-MovieEdit__resultYear">
+							({{ searchResult.release_date.substring(0, 4) }})
+						</span>
+						<img v-if="searchResult.poster_path"
+							:src="`https://image.tmdb.org/t/p/w154/${searchResult.poster_path}`">
+					</li>
+				</template>
+				<template v-else>
+					<li v-for="searchResult in tvResults" :key="searchResult.id"
+							@click="selectMovie(searchResult.id)">
+						<template v-if="movie.type === 'TV'">
 							<span class="v-MovieEdit__resultTitle">
-								{{ searchResult.title }}
+								{{ searchResult.name }}
 							</span>
-							<span v-if="searchResult.title !== searchResult.original_title"
-								class="v-MovieEdit__resultOrigTitle">
-								{{ searchResult.original_title }}
-							</span>
-							<span v-if="searchResult.release_date" class="v-MovieEdit__resultYear">
-								({{ searchResult.release_date.substring(0, 4) }})
+							<span v-if="searchResult.first_air_date" class="v-MovieEdit__resultYear">
+								({{ searchResult.first_air_date.substring(0, 4) }})
 							</span>
 							<img v-if="searchResult.poster_path"
 								:src="`https://image.tmdb.org/t/p/w154/${searchResult.poster_path}`">
-						</li>
-					</template>
-					<template v-else>
-						<li v-for="searchResult in tvResults" :key="searchResult.id"
-								@click="selectMovie(searchResult.id)">
-							<template v-if="movie.type === 'TV'">
-								<span class="v-MovieEdit__resultTitle">
-									{{ searchResult.name }}
-								</span>
-								<span v-if="searchResult.first_air_date" class="v-MovieEdit__resultYear">
-									({{ searchResult.first_air_date.substring(0, 4) }})
-								</span>
-								<img v-if="searchResult.poster_path"
-									:src="`https://image.tmdb.org/t/p/w154/${searchResult.poster_path}`">
-							</template>
-						</li>
-					</template>
-				</ul>
-			</div>
-			<div class="v-MovieEdit__field">
-				<label>{{ $t('field.movie.localTitle') }}</label>
-				<div class="v-MovieEdit__input">
-					<input v-model="movie.localTitle" required>
-				</div>
-			</div>
+						</template>
+					</li>
+				</template>
+			</ul>
 
-			<div class="v-MovieEdit__field">
-				<label>{{ $t('field.movie.originalTitle') }}</label>
-				<div class="v-MovieEdit__input">
-					<input v-model="movie.originalTitle" required>
-				</div>
-			</div>
+			<b-field :label="$t('field.movie.localTitle')">
+				<b-input v-model="movie.localTitle" required />
+			</b-field>
 
-			<div v-if="movie.type === 'MOVIE'" class="v-MovieEdit__field">
-				<label>{{ $t('field.movie.duration.edit') }}</label>
-				<div class="v-MovieEdit__input">
-					<input v-model="movie.duration" type="number">
-				</div>
-			</div>
+			<b-field :label="$t('field.movie.originalTitle')">
+				<b-input v-model="movie.originalTitle" required />
+			</b-field>
 
-			<div class="v-MovieEdit__field">
-				<label>{{ $t('field.movie.year') }}</label>
-				<div class="v-MovieEdit__input">
-					<input v-model="movie.year" type="number">
-				</div>
-			</div>
+			<b-field v-if="movie.type === 'MOVIE'" :label="$t('field.movie.duration.edit')">
+				<b-numberinput v-model="movie.duration" />
+			</b-field>
 
-			<div class="v-MovieEdit__field">
-				<label>{{ $t('field.movie.medium') }}</label>
-				<div class="v-MovieEdit__input">
-					<select v-model="movie.medium" required>
+			<b-field :label="$t('field.movie.year')">
+				<b-numberinput v-model="movie.year" />
+			</b-field>
+
+			<b-field :label="$t('field.movie.medium')">
+				<b-select v-model="movie.medium" required>
 						<option value="Blu-Ray">Blu-Ray</option>
 						<option value="DVD">DVD</option>
 						<option value="DVD Rip">DVD Rip</option>
 						<option value="AVI">AVI</option>
-					</select>
-				</div>
-			</div>
+				</b-select>
+			</b-field>
 
-			<div class="v-MovieEdit__field">
-				<label>{{ $t('field.movie.versions') }}</label>
-				<div class="v-MovieEdit__input">
-					<ul>
-						<li><label><input v-model="movie.originalVersion" type="checkbox">
-								{{ $t('field.movie.versions.value.original') }}
-							</label></li>
-						<li><label><input v-model="movie.translated" type="checkbox">
-								{{ $t('field.movie.versions.value.translated') }}
-							</label></li>
-						<li><label><input v-model="movie.subtitled" type="checkbox">
-								{{ $t('field.movie.versions.value.subtitled') }}
-							</label></li>
-					</ul>
-				</div>
-			</div>
+			<b-field :label="$t('field.movie.versions')">
+				<b-checkbox v-model="movie.originalVersion">{{ $t('field.movie.versions.value.original') }}</b-checkbox>
+				<b-checkbox v-model="movie.translated">{{ $t('field.movie.versions.value.translated') }}</b-checkbox>
+				<b-checkbox v-model="movie.subtitled">{{ $t('field.movie.versions.value.subtitled') }}</b-checkbox>
+			</b-field>
 
-			<div class="v-MovieEdit__field">
-				<div class="v-MovieEdit__input">
-					<label><input v-model="movie.viewed" type="checkbox">
-						{{ $t('field.movie.viewed') }}
-					</label>
-				</div>
-			</div>
+			<b-field>
+				<b-checkbox v-model="movie.viewed">{{ $t('field.movie.viewed') }}</b-checkbox>
+			</b-field>
 
-			<div class="v-MovieEdit__field">
-				<label>{{ $t('field.movie.comment') }}</label>
-				<div class="v-MovieEdit__input">
-					<input v-model="movie.comment">
-				</div>
-			</div>
+			<b-field :label="$t('field.movie.comment')">
+				<b-input v-model="movie.comment" />
+			</b-field>
 
-			<div class="v-MovieEdit__field">
-				<label>{{ $t('field.movie.loanedTo') }}</label>
-				<div class="v-MovieEdit__input">
-					<input v-model="movie.loanedTo">
-				</div>
-			</div>
+			<b-field :label="$t('field.movie.loanedTo')">
+				<b-input v-model="movie.loanedTo" />
+			</b-field>
 
-			<div class="v-MovieEdit__field">
-				<label>{{ $t('field.movie.loanDate') }}</label>
-				<div class="v-MovieEdit__input">
-					<input v-model="movie.loanDate" type="date">
-				</div>
-			</div>
+			<b-field :label="$t('field.movie.loanDate')">
+				<b-datepicker
+					v-model="movie.loanDate"
+					:show-week-number="false"
+					locale="fr"
+					icon="calendar-today"
+					:icon-right="movie.loanDate ? 'close-circle' : ''"
+					icon-right-clickable
+					@icon-right-click="movie.loanDate = undefined"
+					trap-focus
+				/>
+			</b-field>
 
-			<input :value="$t('button.movie.save')" type="submit">
+			<div class="v-MovieEdit__actions">
+				<b-button type="is-primary" @click="saveMovie">
+					{{ $t('button.movie.save') }}
+				</b-button>
+			</div>
 		</form>
 	</div>
 </template>
@@ -259,35 +227,8 @@ async function saveMovie() {
 <style lang="scss">
 .v-MovieEdit {
 	text-align: left;
-
-	&__input {
-		input {
-			font-size: 100%;
-			width: 100%;
-			max-width: 40em;
-
-			&[type='number'] {
-				width: 8em;
-			}
-
-			&[type='checkbox'],
-			&[type='radio'],
-			&[type='date'] {
-				width: initial;
-				margin-right: 0.25em;
-			}
-		}
-	}
-
-	&__field {
-		margin-bottom: 0.75em;
-
-		ul {
-			list-style-type: none;
-			padding: 0;
-			margin: 0;
-		}
-	}
+	max-width: 50em;
+	margin: auto;
 
 	&__searchResults {
 		display: flex;
@@ -331,6 +272,12 @@ async function saveMovie() {
 		.v-MoviesDetails__nextLink {
 			text-align: right;
 		}
+	}
+
+	&__actions {
+		display: flex;
+		justify-content: space-around;
+		margin-top: 2em;
 	}
 }
 

@@ -24,7 +24,8 @@
 			<span class="App__version">v{{ appVersion }}</span>
 		</nav>
 		<main id="main">
-			<router-view />
+			<router-view v-if="!movieStore.loading" />
+			<!-- TODO: loading screen -->
 		</main>
 	</div>
 </template>
@@ -33,8 +34,10 @@
 import { appVersion } from '@/myenv'
 import { mdiCat, mdiFormatColorText, mdiMovieOpen, mdiPlus } from '@mdi/js'
 import { useHead } from '@unhead/vue'
+import { useMovieStore } from './stores/movies'
 import { useSettingsStore } from './stores/settings'
 
+const movieStore = useMovieStore()
 useSettingsStore()
 
 useHead({
@@ -145,9 +148,15 @@ html {
 	grid-template-areas: "app-navigation app-content";
 	grid-template-columns: auto 1fr;
 
+	--bulma-arrow-color: var(--mew-default-color);
+
 	.label {
 		// Override Buefy's color, it's broken in dark theme for some reason
 		color: var(--mew-text-color);
+	}
+
+	.b-numberinput {
+		width: 12em;
 	}
 }
 
@@ -177,6 +186,7 @@ a {
 
 	.c-App__logo {
 		margin-bottom: 2em;
+		text-align: center;
 
 		.c-App__logoText {
 			font-variant: small-caps;
