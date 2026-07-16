@@ -443,8 +443,9 @@ body {
 			text-align: right;
 		}
 
-		.v-MovieDetails__buttons :first-child {
-			margin-right: 1em;
+		.v-MovieDetails__buttons {
+			display: flex;
+			justify-content: space-around;
 		}
 	}
 }
