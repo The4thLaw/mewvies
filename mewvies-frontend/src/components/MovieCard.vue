@@ -80,6 +80,7 @@ a.c-MovieCard:hover {
 	--mew-movie-card-radius: var(--mew-card-radius);
 
 	width: var(--mew-movie-card-width);
+	height: fit-content;
 	border-radius: var(--mew-movie-card-radius);
 	box-shadow: 0px 4px 6px -1px var(--mew-card-shadow-color);
 	overflow: hidden;
