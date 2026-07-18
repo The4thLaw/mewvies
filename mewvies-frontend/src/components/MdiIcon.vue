@@ -9,12 +9,15 @@ import { mdiCalendarToday, mdiChevronLeft, mdiChevronRight, mdiCloseCircle, mdiF
 
 const props = defineProps<{
 	path?: string
-	icon?: string[]
+	icon?: string | string[]
 }>()
 
 const normalizedIconName = computed(() => {
 	if (!props.icon) {
 		return undefined
+	}
+	if (!Array.isArray(props.icon)) {
+		return props.icon
 	}
 	return props.icon.filter(i => !!i).at(0)
 })

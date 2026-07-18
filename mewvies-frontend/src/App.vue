@@ -17,7 +17,7 @@
 				<span class="nav__linkText">{{ $t('nav.top.text') }}</span>
 			</router-link>
 			<router-link :title="$t('nav.top.add')" to="/movies/new">
-				<MdiIcon :path="mdiPlus" />
+				<MdiIcon icon="plus" />
 				<span class="nav__linkText">{{ $t('nav.top.add') }}</span>
 			</router-link>
 			<div class="App__spacer" />
@@ -32,7 +32,7 @@
 
 <script setup lang="ts">
 import { appVersion } from '@/myenv'
-import { mdiCat, mdiFormatColorText, mdiMovieOpen, mdiPlus } from '@mdi/js'
+import { mdiCat, mdiFormatColorText, mdiMovieOpen } from '@mdi/js'
 import { useHead } from '@unhead/vue'
 import { useMovieStore } from './stores/movies'
 import { useSettingsStore } from './stores/settings'
