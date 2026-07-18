@@ -1,11 +1,10 @@
 import { useDebounceFn } from '@vueuse/core'
-import clone from 'lodash.clone'
 import { defineStore } from 'pinia'
 import { useMovieStore } from './movies'
 
 // Inspired by vueUse but working on objects
 function refDebouncedDeep<T>(value: Ref<T>, ms: MaybeRefOrGetter<number> = 200): Ref<T> {
-	const debounced = ref(JSON.parse(JSON.stringify(toValue(value)))) as Ref<T>
+	const debounced = ref(structuredClone(toValue(value))) as Ref<T>
 
 	const updater = useDebounceFn(() => {
 		debounced.value = value.value
@@ -32,7 +31,7 @@ const DEFAULT_FILTERS = {
 }
 
 function getDefaultFilters() {
-	return clone(DEFAULT_FILTERS)
+	return structuredClone(DEFAULT_FILTERS)
 }
 
 export const useMovieFilters = defineStore('filters', () => {
