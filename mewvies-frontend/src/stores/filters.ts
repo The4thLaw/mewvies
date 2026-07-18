@@ -3,11 +3,11 @@ import { defineStore } from 'pinia'
 import { useMovieStore } from './movies'
 
 // Inspired by vueUse but working on objects
-function refDebouncedDeep<T>(value: Ref<T>, ms: MaybeRefOrGetter<number> = 200): Ref<T> {
-	const debounced = ref(structuredClone(toValue(value))) as Ref<T>
+function refDebouncedDeep<T>(value: Ref<T>, ms: MaybeRefOrGetter<number> = 300): Ref<T> {
+	const debounced = ref(JSON.parse(JSON.stringify(toValue(value)))) as Ref<T>
 
 	const updater = useDebounceFn(() => {
-		debounced.value = value.value
+		debounced.value = JSON.parse(JSON.stringify(toValue(value)))
 	}, ms)
 
 	watch(value, updater, { deep: true })
@@ -41,7 +41,7 @@ export const useMovieFilters = defineStore('filters', () => {
 
 	const resetFilters = () => (filters.value = getDefaultFilters())
 
-	const deferredFilters = refDebouncedDeep(filters, 300)
+	const deferredFilters = refDebouncedDeep(filters)
 
 	const availableMedia = computed(() => {
 		const media = []
