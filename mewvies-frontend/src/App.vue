@@ -175,7 +175,10 @@ a {
 	height: 100vh;
 
 	box-sizing: border-box;
-	padding: 1em .75em .25em .75em;
+	padding: calc(1em + env(safe-area-inset-top))
+		.75em
+		calc(.25em + env(safe-area-inset-bottom))
+		calc(.75em + env(safe-area-inset-left));
 
 	display: flex;
 	flex-direction: column;
@@ -233,9 +236,11 @@ a {
 
 #main {
 	grid-area: app-content;
-	//height: 100vh;
 	box-sizing: border-box;
-	padding: 1em;
+	padding: calc(1em + env(safe-area-inset-top))
+		calc(1em + env(safe-area-inset-right))
+		calc(1em + env(safe-area-inset-bottom))
+		1em;
 	overflow: auto;
 }
 
@@ -251,7 +256,10 @@ a {
 		height: auto;
 		flex-direction: row;
 		justify-content: space-around;
-		padding: .5em 0.25em;
+		padding: .5em
+			calc(.25em + env(safe-area-inset-right))
+			calc(.25em + env(safe-area-inset-bottom))
+			calc(.25em + env(safe-area-inset-left));
 		background: var(--backdrop-color, var(--mew-default-color));
 		transition: background-color 1s ease;
 
@@ -269,7 +277,10 @@ a {
 	}
 
 	#main {
-		padding: 1em 0.5em 5em 0.5em;
+		padding: calc(1em + env(safe-area-inset-top))
+			calc(.5em + env(safe-area-inset-right))
+			calc(.5em + env(safe-area-inset-bottom))
+			calc(1em + env(safe-area-inset-left));
 	}
 
 	.c-App__logo, .nav__linkText, .App__spacer, .App__version {
