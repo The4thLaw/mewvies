@@ -300,51 +300,6 @@ button.button.is-primary:not(.is-light) {
 	}
 }
 
-/*
- * Generic styles for forms
- */
-/*button,
-[type="button"],
-[type="reset"],
-[type="submit"] {
-
-	border: 0;
-	padding: 0.5em 1em;
-	border-radius: var(--mew-default-radius);
-	margin: 0.5em 0;
-	font-size: 80%;
-	font-weight: bold;
-	outline: none;
-	background-size: 200% 100%;
-	cursor: pointer;
-
-	&:hover {
-		animation: BackgroundPanning 3s ease infinite;
-	}
-}*/
-
-/*
-input {
-	padding: 0.25em;
-	outline: none;
-
-	// border-width defines the width the blue gradient background (3)
-	border: 1px solid transparent;
-	border-radius: 0.25em;
-
-	background:
-		// inside color
-		linear-gradient(to bottom, #fff, #fff) padding-box,
-		// border gradient
-		linear-gradient(to right, var(--mew-default-color), var(--mew-default-color--variant)) border-box;
-
-	&:focus {
-		background-size: 400% 100%;
-		animation: BackgroundPanning 5s ease infinite;
-	}
-}
-*/
-
 /* Inspired from
 https://www.stefanjudis.com/today-i-learned/background-clip-is-configurable-for-every-background-gradient-separately/ */
 @keyframes BackgroundPanning {
@@ -386,5 +341,19 @@ https://www.stefanjudis.com/today-i-learned/background-clip-is-configurable-for-
 	opacity: 0;
 	overflow: hidden;
 	max-height: 0;
+}
+
+@keyframes pulsate {
+	0% {
+		opacity: 1;
+	}
+
+	50% {
+		opacity: 0;
+	}
+
+	100% {
+		opacity: 1;
+	}
 }
 </style>

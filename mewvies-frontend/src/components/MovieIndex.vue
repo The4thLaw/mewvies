@@ -65,6 +65,7 @@
         </b-modal>
 		<div v-if="type === 'image'" class="c-MovieIndex__card-list">
 			<MovieCard v-for="movie in infinitePage" :key="movie.id" :movie="movie" />
+			<div v-if="canLoadMore" class="c-MovieCard c-MovieCard--skeleton"></div>
 		</div>
 		<div v-if="type === 'text'" class="c-MovieIndex__text-list">
 			<ul>
@@ -101,6 +102,7 @@ const { resetFilters } = movieFilters
 const ITEMS_PER_PAGE = 10
 const scrollable = ref(document.getElementById('main'))
 const infinitePage = ref([] as Movie[])
+const canLoadMore = computed(() => infinitePage.value.length < filteredMovieList.value.length)
 if (props.type === 'image') {
 	const { reset } = useInfiniteScroll(scrollable,
 		() => {
@@ -111,7 +113,7 @@ if (props.type === 'image') {
 		},
 		{
 			distance: 600, // Must be greater than the height of a card
-			canLoadMore: () => infinitePage.value.length < filteredMovieList.value.length
+			canLoadMore: () => canLoadMore.value
 		}
 	)
 

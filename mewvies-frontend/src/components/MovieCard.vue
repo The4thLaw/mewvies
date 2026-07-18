@@ -123,11 +123,17 @@ a.c-MovieCard:hover {
 	}
 }
 
+.c-MovieCard.c-MovieCard--skeleton {
+	min-height: 280px;
+	height: initial;
+	background: var(--mew-menu-bg-color);
+	animation: pulsate 4s ease-in-out 0s infinite;
+}
+
 .c-MovieCard__defaultCover {
 	color: var(--mew-default-color);
 	text-align: center;
 	width: var(--mew-movie-card-width);
-	//padding-bottom: 2em;
 	display: flex;
 	flex-direction: column;
 	justify-content: space-around;
