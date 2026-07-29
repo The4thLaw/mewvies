@@ -7,6 +7,8 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 public class MewviesBackendApplication {
 
 	public static void main(String[] args) {
+		// Disable Spring's auto configuration of logging: we have our own that puts logs in specific locations
+		System.setProperty("org.springframework.boot.logging.LoggingSystem", "none");
 		SpringApplication.run(MewviesBackendApplication.class, args);
 	}
 
