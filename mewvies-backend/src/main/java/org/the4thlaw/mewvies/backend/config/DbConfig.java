@@ -15,6 +15,7 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.DependsOn;
 
+import org.the4thlaw.commons.services.io.IDirectoryService;
 import org.the4thlaw.commons.utils.h2.H2LocalUpgrader;
 import org.the4thlaw.commons.utils.h2.H2VersionManager;
 
@@ -28,21 +29,25 @@ public class DbConfig {
 	/** The version of H2 used before we started tracking the version numbers. */
 	private static final int PRE_MIGRATION_H2_VERSION = 200;
 
-	@Value("${mewvies.data.directory:#{'./'}}")
-	private String dataDirectoryName;
-
 	@Value("${mewvies.h2.cacheDirectoryName:#{null}}")
 	private String h2CacheDirectoryName;
 
 	private boolean requiresRepair = false;
 
+	private final IDirectoryService directoryService;
+
+	DbConfig(IDirectoryService directoryService) {
+		this.directoryService = directoryService;
+	}
+
 	@Bean(DS_BEAN_NAME)
 	DataSource dataSource() throws SQLException {
-		Path dataDirectory = Path.of(dataDirectoryName);
-		Path databaseFile = dataDirectory.resolve("movies.mv.db");
+		Path dataDirectory = directoryService.getDataDirectory();
+		String dataDirectoryName = dataDirectory.toAbsolutePath().toString();
+		Path databaseFile = dataDirectory.resolve("mewvies.mv.db");
 		boolean isNewDatabase = !Files.exists(databaseFile);
 
-		String url = "jdbc:h2:file:" + dataDirectoryName + "movies;collation=French STRENGTH PRIMARY";
+		String url = "jdbc:h2:file:" + dataDirectoryName + "/mewvies;collation=French STRENGTH PRIMARY";
 		LOGGER.debug("Database URL is {}", url);
 
 		// Potentially migrate the database
