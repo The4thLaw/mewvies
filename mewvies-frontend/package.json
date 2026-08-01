@@ -22,7 +22,7 @@
     "@unhead/vue": "^3.1.6",
     "@vueuse/core": "^14.3.0",
     "axios": "^1.18.1",
-    "buefy": "^3.0.8",
+    "@buefy/buefy": "3.0.9-7e3daa8b4544e721d3ca2f279a50c0da6cb5eea8",
     "color-contrast-checker": "^2.1.0",
     "hex-to-rgba": "^2.0.1",
     "is-dark-color": "^1.2.0",
