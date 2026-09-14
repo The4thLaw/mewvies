@@ -5,7 +5,10 @@
 </template>
 
 <script setup lang="ts">
-import { mdiCalendarToday, mdiChevronLeft, mdiChevronRight, mdiCloseCircle, mdiFilter, mdiMinus, mdiPlus } from '@mdi/js'
+import {
+	mdiCalendarToday, mdiChevronLeft, mdiChevronRight, mdiCloseCircle, mdiCogs, mdiExport,
+	mdiFilter, mdiImport, mdiMinus, mdiPlus
+} from '@mdi/js'
 
 const props = defineProps<{
 	path?: string
@@ -27,7 +30,10 @@ const icons: Record<string, string> = {
 	'chevron-left': mdiChevronLeft,
 	'chevron-right': mdiChevronRight,
 	'close-circle': mdiCloseCircle,
+	'cogs': mdiCogs,
+	'export': mdiExport,
 	'filter': mdiFilter,
+	'import': mdiImport,
 	'minus': mdiMinus,
 	'plus': mdiPlus
 }

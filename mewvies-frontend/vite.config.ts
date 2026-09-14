@@ -12,7 +12,7 @@ import vueDevTools from 'vite-plugin-vue-devtools'
 export default defineConfig({
 	server: {
 		proxy: {
-			'/api/movies': 'http://localhost:16073/',
+			'/api/': 'http://localhost:16073/',
 			'/images': 'http://localhost:16073/'
 		}
 	},

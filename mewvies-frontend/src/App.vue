@@ -20,6 +20,10 @@
 				<MdiIcon icon="plus" />
 				<span class="nav__linkText">{{ $t('nav.top.add') }}</span>
 			</router-link>
+			<router-link :title="$t('nav.manage')" to="/manage">
+				<MdiIcon icon="cogs" />
+				<span class="nav__linkText">{{ $t('nav.manage') }}</span>
+			</router-link>
 			<div class="App__spacer" />
 			<span class="App__version">v{{ appVersion }}</span>
 		</nav>

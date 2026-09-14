@@ -1,4 +1,5 @@
 import MovieIndex from '@/components/MovieIndex.vue'
+import Manage from '@/pages/Manage.vue'
 import MovieDetails from '@/pages/MovieDetails.vue'
 import MovieEdit from '@/pages/MovieEdit.vue'
 import { createRouter, createWebHistory } from 'vue-router'
@@ -43,6 +44,10 @@ const router = createRouter({
 		{
 			path: '/movies/:id/edit',
 			component: MovieEdit
+		},
+		{
+			path: '/manage',
+			component: Manage
 		}
 	]
 })

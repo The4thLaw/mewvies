@@ -49,6 +49,7 @@
   "nav.top.images": "Jaquettes",
   "nav.top.text": "Titre",
   "nav.top.add": "Ajouter",
+  "nav.manage": "Gestion",
 
   "button.movie.edit": "Modifier",
   "button.movie.delete": "Supprimer",
@@ -58,5 +59,7 @@
 
   "filter.filter.button": "Filtrer",
   "filter.apply.button": "Appliquer",
-  "filter.reset.button": "Réinitialiser"
+  "filter.reset.button": "Réinitialiser",
+
+  "manage.export.start": "Exporter"
 }

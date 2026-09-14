@@ -11,6 +11,7 @@ export {}
 /* prettier-ignore */
 declare module 'vue' {
   export interface GlobalComponents {
+    Manage: typeof import('./src/pages/Manage.vue')['default']
     MdiIcon: typeof import('./src/components/MdiIcon.vue')['default']
     MovieCard: typeof import('./src/components/MovieCard.vue')['default']
     MovieDetails: typeof import('./src/pages/MovieDetails.vue')['default']
