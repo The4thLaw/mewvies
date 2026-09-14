@@ -5,7 +5,7 @@ import org.the4thlaw.commons.services.logging.BaseDirectoryServiceLogbackConfigu
 public class MewviesLogbackConfiguration extends BaseDirectoryServiceLogbackConfiguration {
 
 	public MewviesLogbackConfiguration() {
-		super("Mewvies", "org.the4thlaw");
+		super("Mewvies", new String[] { "org.the4thlaw" });
 	}
 
 }
