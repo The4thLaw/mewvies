@@ -17,8 +17,6 @@ import java.util.Optional;
 
 import javax.imageio.ImageIO;
 
-import jakarta.annotation.PostConstruct;
-
 import org.imgscalr.Scalr;
 import org.imgscalr.Scalr.Method;
 import org.imgscalr.Scalr.Mode;
@@ -31,6 +29,7 @@ import org.springframework.http.MediaType;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import org.the4thlaw.commons.services.io.IDirectoryService;
 import org.the4thlaw.mewvies.backend.exception.ImageProcessingException;
 import org.the4thlaw.mewvies.backend.exception.NoSuchImageException;
 import org.the4thlaw.mewvies.backend.model.Movie;
@@ -43,22 +42,23 @@ import de.androidpit.colorthief.ColorThief;
 @Service
 @Transactional(readOnly = true)
 public class ImageService implements IImageService {
+
 	private static final Logger LOGGER = LoggerFactory.getLogger(ImageService.class);
 
 	private static final int CT_QUALITY = 1;
 	private static final int CT_NUM_COLORS = 5;
 
-	@Value("${mewvies.images.path}")
-	private Path imagesRootPath;
-
 	@Value("${server.servlet.context-path:}")
 	private String contextRoot;
 
-	private Path coverPath;
-	private Path backdropPath;
+	private final IDirectoryService directoryService;
+	private final Path imagesRootPath;
+	private final Path coverPath;
+	private final Path backdropPath;
 
-	@PostConstruct
-	private void init() throws IOException {
+	public ImageService(IDirectoryService directoryService) throws IOException {
+		this.directoryService = directoryService;
+		imagesRootPath = directoryService.getImagesDirectory();
 		coverPath = imagesRootPath.resolve("covers");
 		backdropPath = imagesRootPath.resolve("backdrops");
 		Files.createDirectories(coverPath);
@@ -229,7 +229,7 @@ public class ImageService implements IImageService {
 	}
 
 	// TODO: add logs
-	private static Resource getImage(Path directory, String name, Optional<Integer> width) {
+	private Resource getImage(Path directory, String name, Optional<Integer> width) {
 		Path imagePath = directory.resolve(name);
 		if (!Files.isReadable(imagePath)) {
 			LOGGER.info("No image found at {}", imagePath);
@@ -240,7 +240,14 @@ public class ImageService implements IImageService {
 			int desiredWidth = width.get();
 
 			String resizedFilename = name.replaceAll("^(.+)(\\.[a-z]+)$", "$1@" + width.get() + "$2");
-			Path resizedPath = directory.resolve(resizedFilename);
+			Path thumbDir = directoryService.getThumbnailsDirectory()
+					.resolve(directory.getFileName());
+			try {
+				Files.createDirectories(thumbDir);
+			} catch (IOException e) {
+				throw new ImageProcessingException("Failed to create " + thumbDir, e);
+			}
+			Path resizedPath = thumbDir.resolve(resizedFilename);
 			LOGGER.debug("Looking for {}", resizedPath);
 			if (Files.isReadable(resizedPath)) {
 				return new FileSystemResource(resizedPath);

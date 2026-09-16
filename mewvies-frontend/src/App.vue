@@ -94,6 +94,10 @@ useHead({
 		--mew-card-border-color: #222;
 
 		--bulma-primary-h: 270;
+		.file.is-primary {
+			--bulma-file-name-color-l: 100%;
+			--bulma-file-cta-color-l: 100%;
+		}
 	}
 }
 
@@ -127,6 +131,10 @@ html.mew-prefers-dark-mode {
 	--mew-card-border-color: #222;
 
 	--bulma-primary-h: 270;
+	.file.is-primary {
+		--bulma-file-name-color-l: 100%;
+		--bulma-file-cta-color-l: 100%;
+	}
 }
 
 :root {

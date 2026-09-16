@@ -1,0 +1,13 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "java",
+      "name": "Mewvies",
+      "request": "launch",
+      "mainClass": "org.the4thlaw.mewvies.backend.MewviesBackendApplication",
+      "projectName": "mewvies-backend",
+      "cwd": "${workspaceFolder}/mewvies-backend/target"
+    }
+  ]
+}

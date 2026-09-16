@@ -61,5 +61,9 @@
   "filter.apply.button": "Appliquer",
   "filter.reset.button": "Réinitialiser",
 
-  "manage.export.start": "Exporter"
+  "manage.export.tab": "Export",
+  "manage.export.start": "Exporter",
+  "manage.import.tab": "Import",
+  "manage.import.file": "Fichier",
+  "manage.import.start": "Importer"
 }

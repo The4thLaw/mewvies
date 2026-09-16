@@ -7,7 +7,7 @@
 <script setup lang="ts">
 import {
 	mdiCalendarToday, mdiChevronLeft, mdiChevronRight, mdiCloseCircle, mdiCogs, mdiExport,
-	mdiFilter, mdiImport, mdiMinus, mdiPlus
+	mdiFile, mdiFilter, mdiImport, mdiMinus, mdiPlus
 } from '@mdi/js'
 
 const props = defineProps<{
@@ -32,6 +32,7 @@ const icons: Record<string, string> = {
 	'close-circle': mdiCloseCircle,
 	'cogs': mdiCogs,
 	'export': mdiExport,
+	'file': mdiFile,
 	'filter': mdiFilter,
 	'import': mdiImport,
 	'minus': mdiMinus,
