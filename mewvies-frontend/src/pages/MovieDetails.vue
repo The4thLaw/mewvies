@@ -390,7 +390,7 @@ body {
 
 	&__details {
 		font-size: 80%;
-		color: #333;
+		color: var(--mew-text-faded-color);
 		font-weight: normal;
 		margin: 0;
 		padding: 0;

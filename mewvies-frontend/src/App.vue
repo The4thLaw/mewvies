@@ -28,8 +28,8 @@
 			<span class="App__version">v{{ appVersion }}</span>
 		</nav>
 		<main id="main">
-			<router-view v-if="!movieStore.loading" />
-			<!-- TODO: loading screen -->
+			<router-view />
+			<b-loading v-model="ui.loading" />
 		</main>
 	</div>
 </template>
@@ -38,10 +38,10 @@
 import { appVersion } from '@/myenv'
 import { mdiCat, mdiFormatColorText, mdiMovieOpen } from '@mdi/js'
 import { useHead } from '@unhead/vue'
-import { useMovieStore } from './stores/movies'
 import { useSettingsStore } from './stores/settings'
+import { useUiStore } from './stores/ui'
 
-const movieStore = useMovieStore()
+const ui = useUiStore()
 useSettingsStore()
 
 useHead({
@@ -64,7 +64,8 @@ useHead({
 		--mew-default-color: hsl(258, 58%, 42%);
 		--mew-default-color--variant: hsl(258, 58%, 55%);
 
-		--mew-text-color: #2c3e50;
+		--mew-text-color: hsl(210, 29%, 24%);
+		--mew-text-faded-color: hsl(210, 29%, 44%);
 		--mew-background-color: #ececec;
 		--mew-shadow-color: rgba(0, 0, 0, 0.1);
 
@@ -83,7 +84,8 @@ useHead({
 		--mew-default-color: hsl(270, 60%, 51%);
 		--mew-default-color--variant: hsl(258, 58%, 38%);
 
-		--mew-text-color: #d1dbe6;
+		--mew-text-color: hsl(211, 30%, 86%);
+		--mew-text-faded-color: hsl(211, 10%, 66%);
 		--mew-background-color: #141414;
 		--mew-shadow-color: rgba(0, 0, 0, 0.5);
 
@@ -94,6 +96,9 @@ useHead({
 		--mew-card-border-color: #222;
 
 		--bulma-primary-h: 270;
+		.loading-overlay {
+			--bulma-loading-background: rgba(50, 50, 50, 0.5);
+		}
 		.file.is-primary {
 			--bulma-file-name-color-l: 100%;
 			--bulma-file-cta-color-l: 100%;
@@ -104,7 +109,8 @@ useHead({
 html.mew-prefers-light-mode {
 	--mew-default-color: hsl(258, 58%, 42%);
 	--mew-default-color--variant: hsl(258, 58%, 55%);
-	--mew-text-color: #2c3e50;
+	--mew-text-color: hsl(210, 29%, 24%);
+	--mew-text-faded-color: hsl(210, 19%, 44%);
 	--mew-background-color: #ececec;
 	--mew-shadow-color: rgba(0, 0, 0, 0.1);
 
@@ -120,7 +126,8 @@ html.mew-prefers-light-mode {
 html.mew-prefers-dark-mode {
 	--mew-default-color: hsl(270, 60%, 51%);
 	--mew-default-color--variant: hsl(258, 58%, 38%);
-	--mew-text-color: #d1dbe6;
+	--mew-text-color: hsl(211, 30%, 86%);
+	--mew-text-faded-color: hsl(211, 10%, 66%);
 	--mew-background-color: #141414;
 	--mew-shadow-color: rgba(0, 0, 0, 0.5);
 
@@ -131,6 +138,9 @@ html.mew-prefers-dark-mode {
 	--mew-card-border-color: #222;
 
 	--bulma-primary-h: 270;
+	.loading-overlay {
+		--bulma-loading-background: rgba(50, 50, 50, 0.5);
+	}
 	.file.is-primary {
 		--bulma-file-name-color-l: 100%;
 		--bulma-file-cta-color-l: 100%;

@@ -63,22 +63,25 @@
                 </div>
             </div>
         </b-modal>
-		<div v-if="type === 'image'" class="c-MovieIndex__card-list">
-			<MovieCard v-for="movie in infinitePage" :key="movie.id" :movie="movie" />
-			<div v-if="canLoadMore" class="c-MovieCard c-MovieCard--skeleton"></div>
-		</div>
-		<div v-if="type === 'text'" class="c-MovieIndex__text-list">
-			<ul>
-				<MovieListItem v-for="movie in filteredMovieList" :key="movie.id" :movie="movie" />
-			</ul>
-		</div>
-		<div class="c-MovieIndex__count">{{ $t('index.numMatches', [filteredMovieList.length]) }}</div>
+		<template v-if="!ui.loading">
+			<div v-if="type === 'image'" class="c-MovieIndex__card-list">
+				<MovieCard v-for="movie in infinitePage" :key="movie.id" :movie="movie" />
+				<div v-if="canLoadMore" class="c-MovieCard c-MovieCard--skeleton"></div>
+			</div>
+			<div v-if="type === 'text'" class="c-MovieIndex__text-list">
+				<ul>
+					<MovieListItem v-for="movie in filteredMovieList" :key="movie.id" :movie="movie" />
+				</ul>
+			</div>
+			<div class="c-MovieIndex__count">{{ $t('index.numMatches', [filteredMovieList.length]) }}</div>
+		</template>
 	</div>
 </template>
 
 <script setup lang="ts">
 // TODO: style the filter dialog
 import { useMovieFilters } from '@/stores/filters'
+import { useUiStore } from '@/stores/ui'
 import { useHead } from '@unhead/vue'
 import { useInfiniteScroll } from '@vueuse/core'
 import { storeToRefs } from 'pinia'
@@ -96,6 +99,7 @@ useHead({
 
 const showFilters = ref(false)
 const movieFilters = useMovieFilters()
+const ui = useUiStore()
 const { filters, filteredMovieList } = storeToRefs(movieFilters)
 const { resetFilters } = movieFilters
 

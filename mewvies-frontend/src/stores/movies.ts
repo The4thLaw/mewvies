@@ -1,14 +1,15 @@
 import movieService from '@/services/movie-service'
 import { defineStore } from 'pinia'
+import { useUiStore } from './ui'
 
 export const useMovieStore = defineStore('movies', () => {
 	const movieList = ref([] as Movie[])
-	const loading = ref(true)
+	const ui = useUiStore()
 
 	async function loadMovies() {
-		loading.value = true
+		ui.loading = true
 		movieList.value = await movieService.findAll()
-		loading.value = false
+		ui.loading = false
 	}
 
 	async function deleteMovie(movie: Movie) {
@@ -28,5 +29,5 @@ export const useMovieStore = defineStore('movies', () => {
 
 	loadMovies()
 
-	return { movieList, indexedMovies, loadMovies, loading, deleteMovie }
+	return { movieList, indexedMovies, loadMovies, deleteMovie }
 })

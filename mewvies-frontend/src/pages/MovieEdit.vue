@@ -118,6 +118,7 @@
 import movieService from '@/services/movie-service'
 import tmdb from '@/services/tmdb'
 import { useMovieStore } from '@/stores/movies'
+import { useUiStore } from '@/stores/ui'
 import type { MovieDetails, MovieResultItem, TVSeriesDetails, TVSeriesResultItem } from '@lorenzopant/tmdb'
 import { useHead } from '@unhead/vue'
 import debounce from 'lodash.debounce'
@@ -128,6 +129,7 @@ const { t } = useI18n()
 const route = useRoute()
 const router = useRouter()
 const movieStore = useMovieStore()
+const ui = useUiStore()
 
 const DEFAULT_MOVIE: Partial<Movie> = {
 	type: 'MOVIE',
@@ -150,6 +152,8 @@ useHead({
 })
 
 async function loadData() {
+	console.log('loadData')
+	ui.loading = true
 	movie.value = getDefaultMovie()
 
 	const id = parseInt(route.params.id as string, 10)
@@ -161,6 +165,7 @@ async function loadData() {
 		}
 		movie.value = loaded
 	}
+	ui.loading = false
 }
 
 loadData()
@@ -218,9 +223,11 @@ async function selectMovie(tmdbId: number) {
 }
 
 async function saveMovie() {
+	ui.loading  = true
 	const id = await movieService.save(movie.value)
 	await movieStore.loadMovies()
 	router.push(`/movies/${id}/view`)
+	ui.loading  = false
 }
 </script>
 

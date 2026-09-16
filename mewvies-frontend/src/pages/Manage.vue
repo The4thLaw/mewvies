@@ -38,6 +38,7 @@
 <script setup lang="ts">
 import { apiRoot } from '@/myenv'
 import { useMovieStore } from '@/stores/movies'
+import { useUiStore } from '@/stores/ui'
 import axios from 'axios'
 import { useRouter } from 'vue-router'
 
@@ -46,6 +47,7 @@ const importFile = ref<File | null>(null)
 const exportForm = useTemplateRef<HTMLFormElement>('export-form')
 const router = useRouter()
 const movies = useMovieStore()
+const ui = useUiStore();
 
 function exportDb() {
 	exportForm.value?.submit()
@@ -62,6 +64,7 @@ async function importDb() {
 	data.append('importFile', file)
 
 	try {
+		ui.loading = true
 		const response = await axios.post(`${apiRoot}manage/import`, data, {
 			headers: {
 				'Content-Type': 'multipart/form-data'
@@ -76,6 +79,7 @@ async function importDb() {
 	} catch (e) {
 		console.warn('Failed to import:', e)
 	} finally {
+		ui.loading = false
 		router.push('/')
 		movies.loadMovies()
 	}
