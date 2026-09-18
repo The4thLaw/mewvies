@@ -13,6 +13,14 @@
 						<b-field :label="$t('field.movie.localTitle')">
 							<b-input v-model="filters.title" />
 						</b-field>
+						<b-field :label="$t('field.movie.groupingName')">
+							<b-select v-model="filters.groupingName">
+								<option value=""></option>
+								<option v-for="g in movieStore.groupings" :key="g" :value="g">
+									{{ g }}
+								</option>
+							</b-select>
+						</b-field>
 						<b-field :label="$t('field.movie.duration')">
 							<div class="c-MovieIndex__fieldGroup">
 								<span class="label">{{ $t('field.movie.duration.filter.between') }}</span>
@@ -81,6 +89,7 @@
 <script setup lang="ts">
 // TODO: style the filter dialog
 import { useMovieFilters } from '@/stores/filters'
+import { useMovieStore } from '@/stores/movies'
 import { useUiStore } from '@/stores/ui'
 import { useHead } from '@unhead/vue'
 import { useInfiniteScroll } from '@vueuse/core'
@@ -97,6 +106,7 @@ useHead({
 	title: t(props.type === 'image' ? 'nav.top.images' : 'nav.top.text')
 })
 
+const movieStore = useMovieStore()
 const showFilters = ref(false)
 const movieFilters = useMovieFilters()
 const ui = useUiStore()

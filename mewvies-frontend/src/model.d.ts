@@ -2,6 +2,9 @@ interface Movie {
 	id: number
 	localTitle: string
 	originalTitle: string
+	groupingName: string
+	groupingNumber: number
+	orderString: string
 	// TODO: add a sortTitle
 	type: 'MOVIE' | 'TV'
 	duration: number
@@ -25,6 +28,7 @@ interface Movie {
 
 interface Filters {
 	title: string
+	groupingName: string
 	minDuration?: number
 	maxDuration?: number
 	minYear?: number

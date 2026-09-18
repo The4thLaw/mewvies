@@ -48,6 +48,11 @@
 					<div class="v-MovieDetails__value">{{ movie.originalTitle }}</div>
 				</div>
 
+				<div class="v-MovieDetails__field" v-if="movie.groupingName">
+					<label>{{ $t('field.movie.groupingName') }}</label>
+					<div class="v-MovieDetails__value">{{ movie.groupingName }}</div>
+				</div>
+
 				<div class="v-MovieDetails__field">
 					<label>{{ $t('field.movie.medium') }}</label>
 					<div class="v-MovieDetails__value">{{ movie.medium }}</div>

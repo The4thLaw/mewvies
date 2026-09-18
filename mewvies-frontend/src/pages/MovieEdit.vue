@@ -57,6 +57,19 @@
 				<b-input v-model="movie.originalTitle" required />
 			</b-field>
 
+			<b-field :label="$t('field.movie.groupingName')">
+				<b-autocomplete
+					v-model="movie.groupingName"
+					ref="autocomplete"
+					:data="movieStore.groupings"
+					:open-on-focus="true"
+				/>
+            </b-field>
+
+            <b-field :label="$t('field.movie.groupingNumber')" v-if="movie.groupingName">
+                <b-numberinput v-model="movie.groupingNumber" :required="!!movie.groupingName" />
+            </b-field>
+
 			<b-field v-if="movie.type === 'MOVIE'" :label="$t('field.movie.duration.edit')">
 				<b-numberinput v-model="movie.duration" />
 			</b-field>
@@ -152,7 +165,6 @@ useHead({
 })
 
 async function loadData() {
-	console.log('loadData')
 	ui.loading = true
 	movie.value = getDefaultMovie()
 

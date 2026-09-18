@@ -158,6 +158,10 @@ html {
 	background: var(--mew-background-color);
 }
 
+.dialog {
+	color: var(--mew-text-color);
+}
+
 #c-App {
 	font-family: "Inter", sans-serif;
 	font-optical-sizing: auto;

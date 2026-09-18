@@ -1,9 +1,12 @@
 package org.the4thlaw.mewvies.backend.service.impl;
 
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
+import java.util.List;
 import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -16,11 +19,15 @@ import org.the4thlaw.mewvies.backend.service.IMovieService;
 @Service
 @Transactional(readOnly = true)
 public class MovieService implements IMovieService {
-	@Autowired
-	private IImageService imageService;
+	private static final Comparator<Movie> NATURAL_ORDER = Comparator.comparing(Movie::getOrderString);
 
-	@Autowired
-	private IMovieRepo repo;
+	private final IImageService imageService;
+	private final IMovieRepo repo;
+
+	public MovieService(IMovieRepo repo, IImageService imageService) {
+		this.repo = repo;
+		this.imageService = imageService;
+	}
 
 	@Override
 	public Movie assertMovieExists(long id) {
@@ -38,8 +45,11 @@ public class MovieService implements IMovieService {
 
 	@Override
 	public Iterable<Movie> findAll() {
-		// TODO: use sort_title
-		return repo.findAll(Sort.by("localTitle"));
+		Iterable<Movie> moviesIt = repo.findAll();
+		List<Movie> movieList = new ArrayList<>();
+		moviesIt.forEach(movieList::add);
+		Collections.sort(movieList, NATURAL_ORDER);
+		return movieList;
 	}
 
 	@Override

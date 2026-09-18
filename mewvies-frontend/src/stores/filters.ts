@@ -15,8 +15,9 @@ function refDebouncedDeep<T>(value: Ref<T>, ms: MaybeRefOrGetter<number> = 300):
 	return shallowReadonly(debounced)
 }
 
-const DEFAULT_FILTERS = {
+const DEFAULT_FILTERS: Filters = {
 	title: '',
+	groupingName: '',
 	minDuration: undefined,
 	maxDuration: undefined,
 	minYear: undefined,
@@ -64,7 +65,7 @@ export const useMovieFilters = defineStore('filters', () => {
 	})
 
 	const filteredMovieList = computed(() =>
-		movieStore.movieList.filter((movie) => {
+		movieStore.movieList.filter((movie: Movie) => {
 			const f = deferredFilters.value
 			if (
 				f.title &&
@@ -73,6 +74,9 @@ export const useMovieFilters = defineStore('filters', () => {
 					(movie.originalTitle && movie.originalTitle.search(new RegExp(f.title, 'i')) >= 0)
 				)
 			) {
+				return false
+			}
+			if (f.groupingName && movie.groupingName !== f.groupingName) {
 				return false
 			}
 			if (f.minDuration && f.minDuration > movie.duration) {

@@ -14,6 +14,8 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
 
+import org.apache.commons.lang3.StringUtils;
+
 import com.fasterxml.jackson.annotation.JsonFormat;
 
 import lombok.Data;
@@ -47,6 +49,12 @@ public class Movie {
 	@Column(name = "original_title")
 	@NotBlank
 	private String originalTitle;
+
+	@Column(name = "grouping_name")
+	private String groupingName;
+
+	@Column(name = "grouping_number")
+	private Integer groupingNumber;
 
 	@Column(name = "item_type")
 	@NotNull
@@ -106,4 +114,21 @@ public class Movie {
 
 	@Column(name = "tmdb_id")
 	private Long tmdbID;
+
+	public String getOrderString() {
+		StringBuilder sb = new StringBuilder();
+
+		if (StringUtils.isNotBlank(groupingName)) {
+			sb.append(groupingName)
+					.append("_")
+					.append(String.format("%05d", groupingNumber))
+					.append("_");
+		}
+
+		sb.append(localTitle)
+				.append("_")
+				.append(id);
+
+		return sb.toString();
+	}
 }

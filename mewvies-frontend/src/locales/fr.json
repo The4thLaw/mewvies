@@ -7,6 +7,8 @@
 
   "field.movie.localTitle": "Titre",
   "field.movie.originalTitle": "Titre original",
+  "field.movie.groupingName": "Saga",
+  "field.movie.groupingNumber": "Numéro dans la saga",
   "field.movie.type": "Type",
   "field.movie.type.movie": "Film",
   "field.movie.type.tv": "Série",
@@ -56,6 +58,9 @@
   "button.movie.save": "Enregistrer",
   "button.nav.next": "Suivant",
   "button.nav.previous": "Précédent",
+
+  "button.grouping.add": "Ajouter",
+  "button.grouping.cancel": "Annuler",
 
   "filter.filter.button": "Filtrer",
   "filter.apply.button": "Appliquer",
