@@ -57,6 +57,10 @@
 				<b-input v-model="movie.originalTitle" required />
 			</b-field>
 
+			<b-field :label="$t('field.movie.sortTitle')">
+				<b-input v-model="movie.sortTitle" />
+			</b-field>
+
 			<b-field :label="$t('field.movie.groupingName')">
 				<b-autocomplete
 					v-model="movie.groupingName"
@@ -241,6 +245,22 @@ async function saveMovie() {
 	router.push(`/movies/${id}/view`)
 	ui.loading  = false
 }
+
+function inferSortTitle(title: string | undefined): string {
+	const particle = /^(le |la |les |l'|un |une |des |d'|the |a )/i
+	if (title?.match(particle)) {
+		return title.replace(particle, '')
+	}
+	return ''
+}
+
+watch(() => movie.value.localTitle, (newVal, oldVal) => {
+	const oldSort = inferSortTitle(oldVal)
+	if (oldSort === movie.value.sortTitle) {
+		// The value was not overridden manually, we can replace it
+		movie.value.sortTitle = inferSortTitle(newVal)
+	}
+})
 </script>
 
 <style lang="scss">

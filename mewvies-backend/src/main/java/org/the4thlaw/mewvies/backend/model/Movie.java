@@ -1,6 +1,7 @@
 package org.the4thlaw.mewvies.backend.model;
 
 import java.util.Date;
+import java.util.Locale;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -49,6 +50,9 @@ public class Movie {
 	@Column(name = "original_title")
 	@NotBlank
 	private String originalTitle;
+
+	@Column(name = "sort_title")
+	private String sortTitle;
 
 	@Column(name = "grouping_name")
 	private String groupingName;
@@ -125,10 +129,15 @@ public class Movie {
 					.append("_");
 		}
 
-		sb.append(localTitle)
-				.append("_")
+		if (StringUtils.isNotBlank(sortTitle)) {
+			sb.append(sortTitle);
+		} else {
+			sb.append(localTitle);
+		}
+
+		sb.append("_")
 				.append(id);
 
-		return sb.toString();
+		return sb.toString().toLowerCase(Locale.FRENCH);
 	}
 }

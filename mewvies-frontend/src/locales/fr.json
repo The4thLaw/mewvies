@@ -7,6 +7,7 @@
 
   "field.movie.localTitle": "Titre",
   "field.movie.originalTitle": "Titre original",
+  "field.movie.sortTitle": "Titre pour le tri",
   "field.movie.groupingName": "Saga",
   "field.movie.groupingNumber": "Numéro dans la saga",
   "field.movie.type": "Type",
