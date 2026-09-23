@@ -255,8 +255,12 @@ function inferSortTitle(title: string | undefined): string {
 }
 
 watch(() => movie.value.localTitle, (newVal, oldVal) => {
+	// Normalize sort values
+	oldVal = oldVal ?? ''
+	const currentSort = movie.value.sortTitle ?? ''
+
 	const oldSort = inferSortTitle(oldVal)
-	if (oldSort === movie.value.sortTitle) {
+	if (oldSort === currentSort) {
 		// The value was not overridden manually, we can replace it
 		movie.value.sortTitle = inferSortTitle(newVal)
 	}

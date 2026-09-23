@@ -42,6 +42,8 @@
   "field.movie.loan.value": "Prêté à {loanedTo} le {loanDate}",
   "field.movie.loanedTo": "Prêté à",
   "field.movie.loanDate": "Prêté le",
+  "field.movie.mainTrailer": "Bande-annonce",
+  "field.movie.otherTrailers": "Autres bandes-annonces",
 
   "field.movie.actors": "Acteurs",
   "field.movie.directing": "Réalisation",

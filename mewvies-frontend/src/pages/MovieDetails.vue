@@ -1,7 +1,6 @@
 <template>
 	<div>
 		<div class="v-MovieDetails" v-if="movie">
-			<!-- TODO: add a loading screen -->
 			<figure>
 				<!-- TODO: lightbox -->
 				<a v-if="coverUrl" :href="coverUrl">
@@ -117,6 +116,26 @@
 						{{ tmdbData.overview }}
 					</p>
 				</div>
+
+				<div v-if="mainTrailer" class="v-MovieDetails__field">
+					<label>{{ $t('field.movie.mainTrailer') }}</label>
+					<div>
+						<iframe class="v-MovieDetails__trailer" type="text/html"
+							:src="`https://www.youtube.com/embed/${mainTrailer.key}?autoplay=0&cc_lang_pref=fr&cc_load_policy=1&rel=0`"
+							frameborder="0"></iframe>
+					</div>
+				</div>
+
+				<div v-if="otherTrailers?.length" class="v-MovieDetails__field">
+					<label>{{ $t('field.movie.otherTrailers') }}</label>
+					<ul>
+						<li v-for="t in otherTrailers" :key="t.key">
+							<a :href="`https://www.youtube.com/watch?v=${t.key}`" target="_blank">
+								{{ t.name }}
+							</a>
+						</li>
+					</ul>
+				</div>
 			</section>
 		</div>
 		<div class="v-MovieDetails__navigation" v-if="movie">
@@ -144,14 +163,16 @@
 <script setup lang="ts">
 import { minutesToHM } from '@/helpers/time'
 import { contextRoot } from '@/myenv'
-import tmdb from '@/services/tmdb'
+import tmdb, { loadTrailers } from '@/services/tmdb'
 import { useMovieStore } from '@/stores/movies'
-import type { MovieCredits, MovieDetails, TVAggregateCredits, TVSeriesDetails } from '@lorenzopant/tmdb'
+import { useUiStore } from '@/stores/ui'
+import type { MovieCredits, MovieDetails, TVAggregateCredits, TVSeriesDetails, VideoItem } from '@lorenzopant/tmdb'
 import { mdiDelete, mdiMovieOpen, mdiPencil } from '@mdi/js'
 import { useHead } from '@unhead/vue'
 import { useI18n } from 'vue-i18n'
 import { onBeforeRouteLeave, useRoute, useRouter } from 'vue-router'
 
+const ui = useUiStore()
 const { t, n } = useI18n()
 
 const movie = ref<Movie | undefined>(undefined)
@@ -169,6 +190,9 @@ const tmdbSeriesData = computed(() => {
 	return tmdbData.value as TVSeriesDetails
 })
 const tmdbCredits = ref<MovieCredits | TVAggregateCredits | undefined>(undefined)
+const mainTrailer = ref<VideoItem | undefined>(undefined)
+const otherTrailers = ref<VideoItem[] | undefined>(undefined)
+
 // TODO: use a doubly-linked list
 const hasPrevious = ref(false)
 const hasNext = ref(false)
@@ -247,10 +271,14 @@ const directors = computed(() => {
 const route = useRoute()
 const movieStore = useMovieStore()
 
+watch(() => movieStore.indexedMovies, loadData)
+
 function loadData() {
 	movie.value = undefined
 	tmdbData.value = undefined
 	tmdbCredits.value = undefined
+	mainTrailer.value = undefined
+	otherTrailers.value = undefined
 
 	const id = parseInt(route.params.id as string, 10)
 	movie.value = movieStore.indexedMovies[id]
@@ -302,6 +330,9 @@ async function loadFromTMDB() {
 	if (movie.value.type === 'MOVIE') {
 		tmdbData.value = await tmdb.movies.details({movie_id : movie.value.tmdbID})
 		tmdbCredits.value = await tmdb.movies.credits({movie_id : movie.value.tmdbID})
+		const trailers = await loadTrailers(tmdb, movie.value.tmdbID)
+		mainTrailer.value = trailers.mainTrailer
+		otherTrailers.value = trailers.otherTrailers
 	} else {
 		tmdbData.value = await tmdb.tv_series.details({series_id : movie.value.tmdbID})
 		tmdbCredits.value = await tmdb.tv_series.aggregate_credits({series_id : movie.value.tmdbID})
@@ -452,6 +483,12 @@ body {
 			display: flex;
 			justify-content: space-around;
 		}
+	}
+
+	&__trailer {
+		width: 100%;
+		max-width: 800px;
+		aspect-ratio: 16/9;
 	}
 }
 
