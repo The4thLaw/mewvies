@@ -445,8 +445,19 @@ body {
 		display: flex;
 		font-size: 200%;
 
-		a {
-			color: inherit;
+		a, span {
+			background: var(--backdrop-color, var(--mew-default-color));
+			display: inline-block;
+			height: 40px;
+			width: 40px;
+			text-align: center;
+			border-radius: 5px;
+
+			.c-MdiIcon {
+				// First is a fallback
+				color: var(--backdrop-contrast-color, var(--mew-default-contrast));
+				color: contrast-color(var(--backdrop-color, var(--mew-default-color)));
+			}
 		}
 
 		a:hover {
