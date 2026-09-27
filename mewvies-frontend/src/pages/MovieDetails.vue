@@ -1,5 +1,5 @@
 <template>
-	<div>
+	<div ref="details">
 		<div class="v-MovieDetails" v-if="movie">
 			<figure>
 				<a v-if="coverUrl" :href="coverUrl">
@@ -166,6 +166,7 @@ import { useMovieStore } from '@/stores/movies'
 import type { MovieCredits, MovieDetails, TVAggregateCredits, TVSeriesDetails, VideoItem } from '@lorenzopant/tmdb'
 import { mdiArrowLeft, mdiArrowRight, mdiDelete, mdiMovieOpen, mdiPencil } from '@mdi/js'
 import { useHead } from '@unhead/vue'
+import { useSwipe } from '@vueuse/core'
 import { useI18n } from 'vue-i18n'
 import { onBeforeRouteLeave, useRoute, useRouter } from 'vue-router'
 
@@ -326,6 +327,18 @@ async function loadFromTMDB() {
 }
 
 const router = useRouter()
+const swipeTarget = useTemplateRef('details')
+useSwipe(swipeTarget, {
+	onSwipeEnd(e, direction) {
+		if (direction === 'left' && movie.value?.next) {
+			router.push(`/movies/${movie.value.next.id}/view`)
+		}
+		if (direction === 'right' && movie.value?.previous) {
+			router.push(`/movies/${movie.value.previous.id}/view`)
+		}
+	},
+})
+
 async function deleteMovie() {
 	if (movie.value && confirm('Supprimer ce film ?')) {
 		await movieStore.deleteMovie(movie.value)
