@@ -286,10 +286,10 @@ function loadData() {
 	loadFromTMDB()
 
 	// Set backdrop color
-	let backdropColor = movie.value.backdropSignificantColor
+	let backdropColor = movie.value.coverSignificantColor
 	if (!backdropColor) {
 		// Use the cover color as fallback
-		backdropColor = movie.value.coverSignificantColor
+		backdropColor = movie.value.backdropSignificantColor
 	}
 	// TODO: use the significant color if contrasted enough
 	//const backdropContrast = (backdropColor !== undefined && isDarkColor(backdropColor)) ? '#fff' : '#000'
