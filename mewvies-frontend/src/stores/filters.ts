@@ -64,8 +64,8 @@ export const useMovieFilters = defineStore('filters', () => {
 		return types
 	})
 
-	const filteredMovieList = computed(() =>
-		movieStore.movieList.filter((movie: Movie) => {
+	const filteredMovieList = computed(() => {
+		const filtered = movieStore.movieList.filter((movie: Movie) => {
 			const f = deferredFilters.value
 			if (
 				f.title &&
@@ -105,7 +105,24 @@ export const useMovieFilters = defineStore('filters', () => {
 			}
 			return true
 		})
-	)
+
+		// Doubly-link the list. Note that this corrupts the main movie list but it's not a problem
+		if (filtered.length == 1) {
+			filtered[0]!.next = undefined
+			filtered[0]!.previous = undefined
+		} else if (filtered.length > 1) {
+			let prev = filtered[0]!
+			prev.previous = undefined
+			for (let i = 1; i < filtered.length; i++) {
+				prev.next = filtered[i]
+				filtered[i]!.previous = prev
+				prev = filtered[i]!
+			}
+			filtered[filtered.length - 1]!.next = undefined
+		}
+
+		return filtered
+	})
 
 	return {
 		filters,

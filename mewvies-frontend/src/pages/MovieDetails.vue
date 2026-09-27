@@ -2,7 +2,6 @@
 	<div>
 		<div class="v-MovieDetails" v-if="movie">
 			<figure>
-				<!-- TODO: lightbox -->
 				<a v-if="coverUrl" :href="coverUrl">
 					<img
 						:src="`${coverUrl}?w=300`"
@@ -139,10 +138,10 @@
 			</section>
 		</div>
 		<div class="v-MovieDetails__navigation" v-if="movie">
-			<!--<div class="v-MovieDetails__previousLink">
-				<router-link v-if="hasPrevious" :to="`/movies/${movie.id - 1}/view`"
-					:title="$t('button.nav.previous')"><font-awesome-icon icon="arrow-left" /></router-link>
-			</div>-->
+			<div class="v-MovieDetails__previousLink">
+				<router-link v-if="movie.previous" :to="`/movies/${movie.previous.id}/view`"
+					:title="$t('button.nav.previous')"><MdiIcon :path="mdiArrowLeft" /></router-link>
+			</div>
 			<div class="v-MovieDetails__buttons">
 				<router-link :to="`/movies/${movie.id}/edit`" :title="$t('button.movie.edit')">
 					<MdiIcon :path="mdiPencil" />
@@ -151,11 +150,10 @@
 					<MdiIcon :path="mdiDelete" />
 				</span>
 			</div>
-			<!--TODO: fix this and bind key handlers-->
-			<!--<div class="v-MovieDetails__nextLink">
-				<router-link v-if="hasNext" :to="`/movies/${movie.id + 1}/view`"
-					:title="$t('button.nav.next')"><font-awesome-icon icon="arrow-right" /></router-link>
-			</div>-->
+			<div class="v-MovieDetails__nextLink">
+				<router-link v-if="movie.next" :to="`/movies/${movie.next.id}/view`"
+					:title="$t('button.nav.next')"><MdiIcon :path="mdiArrowRight" /></router-link>
+			</div>
 		</div>
 	</div>
 </template>
@@ -165,14 +163,12 @@ import { minutesToHM } from '@/helpers/time'
 import { contextRoot } from '@/myenv'
 import tmdb, { loadTrailers } from '@/services/tmdb'
 import { useMovieStore } from '@/stores/movies'
-import { useUiStore } from '@/stores/ui'
 import type { MovieCredits, MovieDetails, TVAggregateCredits, TVSeriesDetails, VideoItem } from '@lorenzopant/tmdb'
-import { mdiDelete, mdiMovieOpen, mdiPencil } from '@mdi/js'
+import { mdiArrowLeft, mdiArrowRight, mdiDelete, mdiMovieOpen, mdiPencil } from '@mdi/js'
 import { useHead } from '@unhead/vue'
 import { useI18n } from 'vue-i18n'
 import { onBeforeRouteLeave, useRoute, useRouter } from 'vue-router'
 
-const ui = useUiStore()
 const { t, n } = useI18n()
 
 const movie = ref<Movie | undefined>(undefined)
@@ -192,10 +188,6 @@ const tmdbSeriesData = computed(() => {
 const tmdbCredits = ref<MovieCredits | TVAggregateCredits | undefined>(undefined)
 const mainTrailer = ref<VideoItem | undefined>(undefined)
 const otherTrailers = ref<VideoItem[] | undefined>(undefined)
-
-// TODO: use a doubly-linked list
-const hasPrevious = ref(false)
-const hasNext = ref(false)
 
 useHead({
 	title: () => movie.value?.localTitle
@@ -292,12 +284,6 @@ function loadData() {
 	}
 
 	loadFromTMDB()
-
-	// TODO: this is not great, as it relies on IDs being continuous
-	// Fix this but taking the filtering into account. Also include swiping using VueUse's useSwipe
-	// https://vueuse.org/core/useswipe/
-	//this.hasPrevious = !!this.$store.state.indexedMovies[(id - 1).toString()]
-	//this.hasNext = !!this.$store.state.indexedMovies[(id + 1).toString()]
 
 	// Set backdrop color
 	let backdropColor = movie.value.backdropSignificantColor

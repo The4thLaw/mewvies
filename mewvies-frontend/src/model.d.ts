@@ -25,6 +25,8 @@ interface Movie {
 	backdropDominantColor?: string
 	backdropSignificantColor?: string
 	tmdbID?: number
+	previous?: Movie
+	next?: Movie
 }
 
 interface Filters {

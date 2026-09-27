@@ -189,7 +189,7 @@ watch(route, loadData)
 
 const searchTMDB = debounce(async (e) => {
 	if (!e.target.value || e.target.value.length <= 3) {
-		console.log('Value too short to search for')
+		console.debug('Value too short to search for')
 		tmdbSearchResults.value = undefined
 		return
 	}
