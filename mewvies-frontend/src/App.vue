@@ -326,6 +326,15 @@ button.button.is-primary:not(.is-light) {
 	}
 }
 
+.fullscreen-image .icon {
+	svg, svg:hover {
+		color: var(--backdrop-color, var(--mew-default-color)) !important;
+		// Fix conflict between bulma and v-fullscreen-image
+		stroke-width: 2;
+	}
+	cursor: pointer;
+}
+
 /* Inspired from
 https://www.stefanjudis.com/today-i-learned/background-clip-is-configurable-for-every-background-gradient-separately/ */
 @keyframes BackgroundPanning {

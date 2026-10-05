@@ -7,6 +7,8 @@ import { createPinia } from 'pinia'
 import { createApp } from 'vue'
 import { createI18n } from 'vue-i18n'
 
+import { fullscreenImagePlugin } from 'vue-3-fullscreen-image-directive-plugin'
+import 'vue-3-fullscreen-image-directive-plugin/style.css'
 import App from './App.vue'
 import MdiIcon from './components/MdiIcon.vue'
 import router from './router'
@@ -29,5 +31,6 @@ app.use(buefy, {
 	defaultIconPack: undefined
 })
 app.use(createHead())
+app.use(fullscreenImagePlugin)
 
 app.mount('#app')

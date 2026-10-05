@@ -2,14 +2,18 @@
 	<div ref="details">
 		<div class="v-MovieDetails" v-if="movie">
 			<figure>
-				<a v-if="coverUrl" :href="coverUrl">
-					<img
-						:src="`${coverUrl}?w=300`"
-						:srcset="`
-							${coverUrl}?w=400 400w,
-							${coverUrl}?w=600 600w`"
-					>
-				</a>
+				<img
+					v-if="coverUrl"
+					:src="`${coverUrl}?w=300`"
+					:srcset="`
+						${coverUrl}?w=400 400w,
+						${coverUrl}?w=600 600w`"
+					v-fullscreen-image="{
+						imageUrl: coverUrl,
+						withDownload: false,
+						maxHeight: '100vh'
+					}"
+				>
 				<div v-if="!coverUrl" class="v-MovieDetails__defaultCover">
 					<MdiIcon :path="mdiMovieOpen" />
 				</div>
@@ -196,6 +200,7 @@ useHead({
 
 const coverUrl = computed(() => {
 	if (!movie.value?.coverUrl) {
+		console.log('no cover url')
 		return undefined
 	}
 	return (contextRoot === '/' ? '' : contextRoot) + movie.value.coverUrl
@@ -266,12 +271,16 @@ const movieStore = useMovieStore()
 
 watch(() => movieStore.indexedMovies, loadData)
 
-function loadData() {
+async function loadData() {
 	movie.value = undefined
 	tmdbData.value = undefined
 	tmdbCredits.value = undefined
 	mainTrailer.value = undefined
 	otherTrailers.value = undefined
+
+	// We need to wait for the next tick, else the image is not removed and added to the DOM and
+	// f-fullscreen-image is not reset
+	await nextTick()
 
 	const id = parseInt(route.params.id as string, 10)
 	movie.value = movieStore.indexedMovies[id]
@@ -295,14 +304,14 @@ function loadData() {
 	// TODO: use the significant color if contrasted enough
 	//const backdropContrast = (backdropColor !== undefined && isDarkColor(backdropColor)) ? '#fff' : '#000'
 	const backdropContrast = '#fff'
-	const appElement = document.querySelector('#c-App') as HTMLDivElement
-	if (appElement) {
+	const bodyElement = document.querySelector('body') as HTMLBodyElement
+	if (bodyElement) {
 		if (backdropColor) {
-			appElement.style.setProperty('--backdrop-color', backdropColor)
+			bodyElement.style.setProperty('--backdrop-color', backdropColor)
 		} else {
-			appElement.style.removeProperty('--backdrop-color')
+			bodyElement.style.removeProperty('--backdrop-color')
 		}
-		appElement.style.setProperty('--backdrop-contrast-color', backdropContrast)
+		bodyElement.style.setProperty('--backdrop-contrast-color', backdropContrast)
 	}
 }
 
