@@ -20,5 +20,6 @@ declare module 'vue' {
     MovieListItem: typeof import('./src/components/MovieListItem.vue')['default']
     RouterLink: typeof import('vue-router')['RouterLink']
     RouterView: typeof import('vue-router')['RouterView']
+    TmdbWizard: typeof import('./src/components/TmdbWizard.vue')['default']
   }
 }

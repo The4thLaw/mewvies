@@ -285,9 +285,6 @@ async function loadData() {
 	const id = parseInt(route.params.id as string, 10)
 	movie.value = movieStore.indexedMovies[id]
 
-	// TODO: make sure the store is initialized. Maybe make a computed? and a watcher ?
-	// Or rather make a global loading screen
-
 	if (!movie.value) {
 		console.warn('Could not find movie with id', id)
 		return

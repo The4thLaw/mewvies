@@ -191,7 +191,7 @@ a {
 	text-decoration-skip-ink: auto;
 	color: var(--mew-secondary-color);
 
-	&:hover {
+	&:not(.step-link):hover {
 		text-decoration: underline;
 	}
 }
