@@ -37,8 +37,6 @@ import org.the4thlaw.mewvies.backend.service.IImageService;
 
 import de.androidpit.colorthief.ColorThief;
 
-// TODO: delete all covers, backdrops on Movie delete
-
 @Service
 @Transactional(readOnly = true)
 public class ImageService implements IImageService {
@@ -108,12 +106,19 @@ public class ImageService implements IImageService {
 			movie.setBackdropSignificantColor(null);
 		}
 
+		clearThumbnails(movie);
 	}
 
 	@Override
 	public void onDeleteMovie(Movie movie) {
 		deleteImages(coverPath, movie.getId());
 		deleteImages(backdropPath, movie.getId());
+		clearThumbnails(movie);
+	}
+
+	private void clearThumbnails(Movie movie) {
+		deleteImages(directoryService.getThumbnailsDirectory().resolve(coverPath.getFileName()), movie.getId());
+		deleteImages(directoryService.getThumbnailsDirectory().resolve(backdropPath.getFileName()), movie.getId());
 	}
 
 	/**
@@ -294,6 +299,11 @@ public class ImageService implements IImageService {
 	}
 
 	private static void deleteImages(Path root, long id) {
+		if (!Files.isDirectory(root)) {
+			// Silently ignore missing directories
+			return;
+		}
+
 		final PathMatcher pathMatcherRaw = FileSystems.getDefault().getPathMatcher("glob:**/" + id + ".*");
 		final PathMatcher pathMatcherTHumb = FileSystems.getDefault().getPathMatcher("glob:**/" + id + "@*.*");
 
