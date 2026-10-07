@@ -257,6 +257,7 @@ a {
 
 	.App__version {
 		font-size: 60%;
+		text-align: center;
 	}
 }
 

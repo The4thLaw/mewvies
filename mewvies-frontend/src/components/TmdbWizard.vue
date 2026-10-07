@@ -50,8 +50,20 @@
 				</ul>
             </b-step-item>
 
-			<b-step-item step="2" label="Images" :clickable="false">
+			<b-step-item step="2" label="Jaquette" :clickable="activeStep > 0">
+				<img v-for="poster in availablePosters"
+						:src="`https://image.tmdb.org/t/p/w154/${poster.file_path}`"
+						@click="selectPoster(poster)">
 
+				<b-button class="is-primary" @click="activeStep++">
+					{{ $t('tmdb.search.next') }}
+				</b-button>
+            </b-step-item>
+
+			<b-step-item step="3" label="Image de fond" :clickable="activeStep > 0">
+				<img v-for="backdrop in availableBackdrops"
+					:src="`https://image.tmdb.org/t/p/w154/${backdrop.file_path}`"
+					@click="selectBackdrop(backdrop)">
 				<b-button class="is-primary" @click="confirmSelection">
 					{{ $t('tmdb.search.confirm') }}
 				</b-button>
@@ -64,10 +76,10 @@
 </template>
 
 <script setup lang="ts">
-import tmdb from '@/services/tmdb'
-import type { MovieDetails, MovieResultItem, TVSeriesDetails, TVSeriesResultItem } from '@lorenzopant/tmdb'
+import tmdb, { imageLanguages } from '@/services/tmdb'
+import type { ImageItem, MovieDetails, MovieImages, MovieResultItem, TVImages, TVSeriesDetails, TVSeriesResultItem } from '@lorenzopant/tmdb'
 import debounce from 'lodash.debounce'
-import { defineEmits, defineModel, defineProps } from 'vue'
+import { defineEmits, defineModel, defineProps, } from 'vue'
 
 const activeStep = ref(0)
 const isWizardActive = defineModel<boolean>({ required: true })
@@ -84,11 +96,20 @@ const movie = ref<Partial<Movie>>({})
 watch(isWizardActive, () => {
 	movie.value = {}
 	activeStep.value = 0
+	// Reset the search
+	searchInput.value = ''
+	tmdbSearchResults.value = []
 })
+
+type SelectableImageItem =  ImageItem & {
+	selected: boolean
+}
 
 const tmdbSearchResults = ref<MovieResultItem[] | TVSeriesResultItem[] | undefined>(undefined)
 const movieResults = computed(() => tmdbSearchResults.value as MovieResultItem[])
 const tvResults = computed(() => tmdbSearchResults.value as TVSeriesResultItem[])
+const availablePosters = ref<SelectableImageItem[]>([])
+const availableBackdrops = ref<SelectableImageItem[]>([])
 
 const searchTMDB = debounce(async () => {
 	if (!searchInput.value || searchInput.value.length <= 3) {
@@ -129,25 +150,48 @@ async function selectMovie(tmdbId: number) {
 
 	activeStep.value++
 
-	// TODO: we should get images and list them using
-	// https://developers.themoviedb.org/3/movies/get-movie-images
-	//tmdb.movies.images(...)
-	//tmdb.tv_series.images(...)
-	// The user would choose the one he wants
-	if (tmdbData.poster_path) {
-		movie.value.coverUrl = 'https://image.tmdb.org/t/p/original' + tmdbData.poster_path
+	let allImages: MovieImages | TVImages | undefined = undefined
+	if (props.type === 'MOVIE') {
+		allImages = await tmdb.movies.images({
+			movie_id: tmdbData.id,
+			include_image_language: imageLanguages
+		})
 	} else {
-		movie.value.coverUrl = undefined
+		allImages = await tmdb.tv_series.images({
+			series_id: tmdbData.id,
+			include_image_language: imageLanguages
+		})
 	}
-	if (tmdbData.backdrop_path) {
-		movie.value.backdropUrl = 'https://image.tmdb.org/t/p/original' + tmdbData.backdrop_path
+	if (allImages) {
+		availablePosters.value = allImages.posters
+			.slice(0, import.meta.env.VITE_TMDB_MAX_IMAGES)
+			.map(i => ({...i, selected: false}))
+		availableBackdrops.value = allImages.backdrops
+			.slice(0, import.meta.env.VITE_TMDB_MAX_IMAGES)
+			.map(i => ({...i, selected: false}))
 	} else {
-		movie.value.backdropUrl = undefined
+		availablePosters.value = []
+		availableBackdrops.value = []
 	}
 
-	// Reset the search
-	searchInput.value = ''
-	tmdbSearchResults.value = undefined
+	movie.value.coverUrl = undefined
+	movie.value.backdropUrl = undefined
+}
+
+function selectPoster(poster: SelectableImageItem) {
+	availablePosters.value.forEach(i => i.selected = false)
+	poster.selected = true
+	movie.value.coverUrl = 'https://image.tmdb.org/t/p/original' + poster.file_path
+	activeStep.value++
+	console.debug(`Set the cover to ${movie.value.coverUrl}`)
+}
+
+
+function selectBackdrop(backdrop: SelectableImageItem) {
+	availablePosters.value.forEach(i => i.selected = false)
+	backdrop.selected = true
+	movie.value.backdropUrl = 'https://image.tmdb.org/t/p/original' + backdrop.file_path
+	console.debug(`Set the backdrop to ${movie.value.backdropUrl}`)
 }
 
 function confirmSelection() {

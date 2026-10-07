@@ -4,6 +4,12 @@ export default new TMDB(import.meta.env.VITE_TMDB_API_KEY, {
 	language: import.meta.env.VITE_TMDB_LANGUAGE
 })
 
+const imgLang = [import.meta.env.VITE_TMDB_LANGUAGE]
+if (!import.meta.env.VITE_TMDB_LANGUAGE.startsWith('en')) {
+	imgLang.push('en')
+}
+export const imageLanguages = imgLang
+
 async function getTrailers(tmdb: TMDB, id: number, language: string) {
 	const results = (await tmdb.movies.videos({ movie_id: id, language: language as Language })).results
 	return results.filter((t) => t.type === 'Trailer' && t.site === 'YouTube')

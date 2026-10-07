@@ -37,6 +37,7 @@ import lombok.Data;
 @Data
 @Entity
 @Table(name = "MOVIES")
+// TODO: add a version field to help cache bust the images
 public class Movie {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
