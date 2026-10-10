@@ -28,6 +28,7 @@ export default defineConfig({
 				'vue'
 			]
 		}),
+		// TODO: update version, current isn't supported anymore
 		vueI18nPlugin({
 			include: [path.resolve(__dirname, './src/locales/**')]
 		})
