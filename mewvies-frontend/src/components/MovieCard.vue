@@ -23,7 +23,6 @@ import { mdiMovieOpen } from '@mdi/js'
 import { useMediaQuery } from '@vueuse/core'
 import ColorContrastChecker from 'color-contrast-checker'
 import hexToRgba from 'hex-to-rgba'
-import { defineProps, } from 'vue'
 
 const DESIRED_CONTRAST_LEVEL = 2.6
 
