@@ -121,7 +121,8 @@ const DEFAULT_MOVIE: Partial<Movie> = {
 	medium: 'Blu-Ray',
 	originalVersion: true,
 	translated: true,
-	subtitled: true
+	subtitled: true,
+	version: 0
 }
 const getDefaultMovie = () => JSON.parse(JSON.stringify(DEFAULT_MOVIE)) as Partial<Movie>
 

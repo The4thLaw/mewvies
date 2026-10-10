@@ -4,10 +4,10 @@
 			<figure>
 				<img
 					v-if="coverUrl"
-					:src="`${coverUrl}?w=300`"
+					:src="`${coverUrl}&w=300`"
 					:srcset="`
-						${coverUrl}?w=400 400w,
-						${coverUrl}?w=600 600w`"
+						${coverUrl}&w=400 400w,
+						${coverUrl}&w=600 600w`"
 					v-fullscreen-image="{
 						imageUrl: coverUrl,
 						withDownload: false,
@@ -203,14 +203,16 @@ const coverUrl = computed(() => {
 		console.log('no cover url')
 		return undefined
 	}
-	return (contextRoot === '/' ? '' : contextRoot) + movie.value.coverUrl
+	const ctx = contextRoot === '/' ? '' : contextRoot
+	return `${ctx}${movie.value.coverUrl}?v=${movie.value.version}`
 })
 
 const backdropUrl = computed(() => {
 	if (!movie.value?.backdropUrl) {
 		return undefined
 	}
-	return (contextRoot === '/' ? '' : contextRoot) + movie.value.backdropUrl
+	const ctx = contextRoot === '/' ? '' : contextRoot
+	return `${ctx}${movie.value.backdropUrl}?v=${movie.value.version}`
 })
 
 const actualYear = computed(() => {

@@ -1,7 +1,7 @@
 <template>
 	<router-link :to="`/movies/${movie.id}/view`" class="c-MovieCard">
 		<div v-if="coverUrl"
-			:style="`background-color: ${coverColorOpaque}; background-image: image-set(url(${coverUrl}?w=200) 1x, url(${coverUrl}?w=400) 2x)`"
+			:style="`background-color: ${coverColorOpaque}; background-image: image-set(url(${coverUrl}&w=200) 1x, url(${coverUrl}&w=400) 2x)`"
 			class="c-MovieCard__cover">
 		</div>
 		<div v-else class="c-MovieCard__defaultCover">
@@ -23,6 +23,7 @@ import { mdiMovieOpen } from '@mdi/js'
 import { useMediaQuery } from '@vueuse/core'
 import ColorContrastChecker from 'color-contrast-checker'
 import hexToRgba from 'hex-to-rgba'
+import { defineProps, } from 'vue'
 
 const DESIRED_CONTRAST_LEVEL = 2.6
 
@@ -34,7 +35,8 @@ const coverUrl = computed(() => {
 	if (!props.movie.coverUrl) {
 		return null
 	}
-	return (contextRoot === '/' ? '' : contextRoot) + props.movie.coverUrl
+	const ctx = contextRoot === '/' ? '' : contextRoot
+	return `${ctx}${props.movie.coverUrl}?v=${props.movie.version}`
 })
 
 const coverColorOpaque = computed(() => {

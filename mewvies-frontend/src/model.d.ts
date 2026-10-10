@@ -6,7 +6,6 @@ interface Movie {
 	groupingName: string
 	groupingNumber: number
 	orderString: string
-	// TODO: add a sortTitle
 	type: 'MOVIE' | 'TV'
 	duration: number
 	year: number
@@ -27,6 +26,7 @@ interface Movie {
 	tmdbID?: number
 	previous?: Movie
 	next?: Movie
+	version: number
 }
 
 interface Filters {

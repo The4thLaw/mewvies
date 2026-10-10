@@ -11,6 +11,7 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import jakarta.persistence.Version;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
@@ -37,7 +38,6 @@ import lombok.Data;
 @Data
 @Entity
 @Table(name = "MOVIES")
-// TODO: add a version field to help cache bust the images
 public class Movie {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -119,6 +119,10 @@ public class Movie {
 
 	@Column(name = "tmdb_id")
 	private Long tmdbID;
+
+	@Version
+	@Column(name = "change_version")
+	private int version;
 
 	public String getOrderString() {
 		StringBuilder sb = new StringBuilder();
