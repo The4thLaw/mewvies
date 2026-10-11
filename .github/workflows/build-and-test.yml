@@ -26,7 +26,7 @@ jobs:
           servers: |
             [{
                 "id": "github-the4thlaw-commons",
-                "url": "https://maven.pkg.github.com/The4thLaw/java-commons"
+                "url": "https://maven.pkg.github.com/The4thLaw/java-commons",
                 "snapshots": {
                   "enabled": "true"
                 }
