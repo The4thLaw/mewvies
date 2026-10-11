@@ -79,7 +79,6 @@
 import tmdb, { imageLanguages } from '@/services/tmdb'
 import type { ImageItem, MovieDetails, MovieImages, MovieResultItem, TVImages, TVSeriesDetails, TVSeriesResultItem } from '@lorenzopant/tmdb'
 import debounce from 'lodash.debounce'
-import { defineEmits, defineModel, defineProps, } from 'vue'
 
 const activeStep = ref(0)
 const isWizardActive = defineModel<boolean>({ required: true })
