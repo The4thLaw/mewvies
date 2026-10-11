@@ -21,7 +21,8 @@ jobs:
         with:
           java-version: 17
           distribution: temurin
-      - uses: s4u/maven-settings-action@v4.0.0
+      - name: Configure Maven for GitHub packages
+        uses: s4u/maven-settings-action@v4.0.0
         with:
           repositories: |
             [{
