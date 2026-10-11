@@ -33,9 +33,12 @@ jobs:
             }]
           servers: |
             [{
-                "id": "github-the4thlaw-commons",
+                "id": "github-the4thlaw",
                 "username": "The4thLaw",
                 "password": "${{ secrets.GITHUB_TOKEN }}"
+                "repositoryOrigins": {
+                  "repositoryOrigin": "https://maven.pkg.github.com/"
+                }
             }]
       - name: Cache Maven packages
         uses: actions/cache@v5
