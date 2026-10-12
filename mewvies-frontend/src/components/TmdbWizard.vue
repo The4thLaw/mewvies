@@ -52,6 +52,7 @@
 
 			<b-step-item step="2" label="Jaquette" :clickable="activeStep > 0">
 				<img v-for="poster in availablePosters"
+						:key="poster.file_path"
 						:src="`https://image.tmdb.org/t/p/w154/${poster.file_path}`"
 						@click="selectPoster(poster)">
 
@@ -62,6 +63,7 @@
 
 			<b-step-item step="3" label="Image de fond" :clickable="activeStep > 0">
 				<img v-for="backdrop in availableBackdrops"
+					:key="backdrop.file_path"
 					:src="`https://image.tmdb.org/t/p/w154/${backdrop.file_path}`"
 					@click="selectBackdrop(backdrop)">
 				<b-button class="is-primary" @click="confirmSelection">
