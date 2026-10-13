@@ -1,5 +1,5 @@
 <template>
-	<svg class="c-MdiIcon" role="presentation" viewBox="0 0 24 24">
+	<svg class="c-MdiIcon" role="presentation" viewBox="0 0 24 24" :data-iconName="icon">
 		<path :d="svgPath"></path>
 	</svg>
 </template>
@@ -7,7 +7,7 @@
 <script setup lang="ts">
 import {
 	mdiCalendarToday, mdiChevronLeft, mdiChevronRight, mdiCloseCircle, mdiCogs, mdiExport,
-	mdiFile, mdiFilter, mdiImport, mdiMinus, mdiPlus
+	mdiFile, mdiFilter, mdiImport, mdiMinus, mdiPlus, mdiStar
 } from '@mdi/js'
 
 const props = defineProps<{
@@ -36,7 +36,8 @@ const icons: Record<string, string> = {
 	'filter': mdiFilter,
 	'import': mdiImport,
 	'minus': mdiMinus,
-	'plus': mdiPlus
+	'plus': mdiPlus,
+	'star': mdiStar
 }
 
 const svgPath = computed(() => {

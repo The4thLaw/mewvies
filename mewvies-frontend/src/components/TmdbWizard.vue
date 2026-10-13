@@ -13,41 +13,51 @@
 					<b-input v-model="searchInput" @input="searchTMDB" />
 				</b-field>
 
-				<ul v-if="tmdbSearchResults?.length" class="c-TmdbWizard__searchResults">
-					<!-- TODO: change styling, gather more information, paginate -->
-					<template v-if="props.type === 'MOVIE'">
-						<li v-for="searchResult in movieResults" :key="searchResult.id"
-								@click="selectMovie(searchResult.id)">
-							<span class="c-TmdbWizard__resultTitle">
-								{{ searchResult.title }}
-							</span>
-							<span v-if="searchResult.title !== searchResult.original_title"
-								class="c-TmdbWizard__resultOrigTitle">
-								{{ searchResult.original_title }}
-							</span>
-							<span v-if="searchResult.release_date" class="c-TmdbWizard__resultYear">
-								({{ searchResult.release_date.substring(0, 4) }})
-							</span>
-							<img v-if="searchResult.poster_path"
-								:src="`https://image.tmdb.org/t/p/w154/${searchResult.poster_path}`">
-						</li>
-					</template>
-					<template v-else>
-						<li v-for="searchResult in tvResults" :key="searchResult.id"
-								@click="selectMovie(searchResult.id)">
-							<template v-if="props.type === 'TV'">
-								<span class="c-TmdbWizard__resultTitle">
-									{{ searchResult.name }}
-								</span>
-								<span v-if="searchResult.first_air_date" class="c-TmdbWizard__resultYear">
-									({{ searchResult.first_air_date.substring(0, 4) }})
-								</span>
-								<img v-if="searchResult.poster_path"
-									:src="`https://image.tmdb.org/t/p/w154/${searchResult.poster_path}`">
-							</template>
-						</li>
-					</template>
-				</ul>
+				<div v-if="tmdbSearchResults?.length" class="c-TmdbWizard__searchResults">
+					<div
+						v-for="(searchResult, i) in tmdbSearchResults" :key="searchResult.id"
+						class="card"
+						@click="selectMovie(searchResult.id)"
+					>
+						<div class="card-image">
+							<figure class="image">
+							<img
+								:src="`https://image.tmdb.org/t/p/w342/${searchResult.poster_path}`"
+								:alt="$t('tmdb.search.poster.for', {title: searchResult.title })"
+							/>
+							</figure>
+						</div>
+						<div class="card-content">
+							<p class="title is-5" v-if="props.type === 'MOVIE'">
+								{{ (searchResult as MovieResultItem).title }}
+							</p>
+							<p class="title is-5" v-else>
+								{{ (searchResult as TVSeriesResultItem).name }}
+							</p>
+							<p
+								v-if="props.type === 'MOVIE'
+									&& (searchResult as MovieResultItem).title !== (searchResult as MovieResultItem).original_title"
+								class="subtitle is-6">
+								{{ (searchResult as MovieResultItem).original_title }}
+							</p>
+							<p
+								v-if="props.type === 'MOVIE'
+									&& (searchResult as MovieResultItem).release_date"
+									class="subtitle is-6">
+								({{ (searchResult as MovieResultItem).release_date.substring(0, 4) }})
+							</p>
+							<b-rate
+								v-if="searchResult.vote_average"
+								v-model="searchResult.vote_average"
+								:max="5"
+								:disabled="true"
+							/>
+							<p v-if="searchResult.overview">
+								{{ searchResult.overview }}
+							</p>
+						</div>
+					</div>
+				</div>
             </b-step-item>
 
 			<b-step-item step="2" label="Jaquette" :clickable="activeStep > 0">
@@ -125,7 +135,12 @@ const searchTMDB = debounce(async () => {
 	} else {
 		tmdbSearchResults.value = (await tmdb.search.tv_series({query: searchInput.value})).results
 	}
+	// Normalize votes on 5 rather than 10
+	for (let res of tmdbSearchResults.value) {
+		res.vote_average = Math.round(res.vote_average / 2)
+	}
 }, 500)
+
 watch(() => props.type, () => {
 	tmdbSearchResults.value = []
 	searchTMDB()
@@ -204,40 +219,33 @@ function confirmSelection() {
 
 <style lang="scss">
 .c-TmdbWizard {
-	&__searchResults {
-		display: flex;
-		flex-flow: row wrap;
-		margin-top: 0.5em !important;
-		padding: 0.5em !important;
-		border: 1px dashed var(--mew-default-color);
-
-		li {
-			width: 12em;
-			margin-bottom: 1em;
-			margin-right: 1em;
-			cursor: pointer;
-		}
-
-		img {
-			margin-top: .2em;
-		}
-	}
-
-	&__resultTitle {
-		display: block;
-		font-weight: bold;
-		font-size: 90%;
-		margin-bottom: .2em;
-	}
-
-	&__resultOrigTitle,
-	&__resultYear {
-		display: block;
-		font-size: 80%;
-	}
-
 	.is-danger {
 		margin-left: 1rem;
+	}
+
+	.subtitle:has(+ .subtitle) {
+		margin-bottom: 0;
+	}
+
+	.card {
+		display: flex;
+		flex-direction: row;
+		overflow: hidden;
+		width: 100%;
+		cursor: pointer;
+
+		@media(width <= 600px) {
+			flex-direction: column;
+		}
+
+		.card-image {
+			min-width: 200px;
+			flex: 0;
+
+			img {
+				border-radius: 0;
+			}
+		}
 	}
 }
 </style>
