@@ -8,14 +8,14 @@
 			v-if="isWizardActive"
 			:has-navigation="false"
         >
-            <b-step-item step="1" label="Recherche" :clickable="false">
+            <b-step-item step="1" :label="$t('tmdb.wizard.search')" :clickable="false">
                 <b-field :label="$t('tmdb.search.criteria')">
 					<b-input v-model="searchInput" @input="searchTMDB" />
 				</b-field>
 
 				<div v-if="tmdbSearchResults?.length" class="c-TmdbWizard__searchResults">
 					<div
-						v-for="(searchResult, i) in tmdbSearchResults" :key="searchResult.id"
+						v-for="(searchResult) in tmdbSearchResults" :key="searchResult.id"
 						class="card"
 						@click="selectMovie(searchResult.id)"
 					>
@@ -23,7 +23,11 @@
 							<figure class="image">
 							<img
 								:src="`https://image.tmdb.org/t/p/w342/${searchResult.poster_path}`"
-								:alt="$t('tmdb.search.poster.for', {title: searchResult.title })"
+								:alt="$t('tmdb.search.poster.for', {title:
+									props.type === 'MOVIE' ?
+										(searchResult as MovieResultItem).title :
+										(searchResult as TVSeriesResultItem).name
+								})"
 							/>
 							</figure>
 						</div>
@@ -60,25 +64,47 @@
 				</div>
             </b-step-item>
 
-			<b-step-item step="2" label="Jaquette" :clickable="activeStep > 0">
-				<img v-for="poster in availablePosters"
-						:key="poster.file_path"
-						:src="`https://image.tmdb.org/t/p/w154/${poster.file_path}`"
-						@click="selectPoster(poster)">
+			<b-step-item step="2" :label="$t('tmdb.wizard.cover')" :clickable="activeStep > 0">
+				<div class="c-TmdbWizard__artList c-TmdbWizard__artList--covers">
+					<div v-for="(poster, i) in availablePosters">
+						<input
+							type="radio" v-model="selectedPoster"
+							:id="`poster_${i}`"
+							:value="poster.file_path"
+						/>
+						<label
+							:for="`poster_${i}`"
+							@click="activeStep++"
+						>
+							<img :src="`https://image.tmdb.org/t/p/w300/${poster.file_path}`">
+						</label>
+					</div>
+				</div>
 
 				<b-button class="is-primary" @click="activeStep++">
-					{{ $t('tmdb.search.next') }}
+					{{ $t('tmdb.wizard.next') }}
 				</b-button>
             </b-step-item>
 
-			<b-step-item step="3" label="Image de fond" :clickable="activeStep > 0">
-				<img v-for="backdrop in availableBackdrops"
-					:key="backdrop.file_path"
-					:src="`https://image.tmdb.org/t/p/w154/${backdrop.file_path}`"
-					@click="selectBackdrop(backdrop)">
+			<b-step-item step="3" :label="$t('tmdb.wizard.backdrop')" :clickable="activeStep > 0">
+				<div class="c-TmdbWizard__artList c-TmdbWizard__artList--backdrops">
+					<div v-for="(backdrop, i) in availableBackdrops">
+						<input
+							type="radio" v-model="selectedBackdrop"
+							:id="`backdrop_${i}`"
+							:value="backdrop.file_path"
+						/>
+						<label
+							:for="`backdrop_${i}`"
+						>
+							<img :src="`https://image.tmdb.org/t/p/w342/${backdrop.file_path}`">
+						</label>
+					</div>
+				</div>
+
 				<b-button class="is-primary" @click="confirmSelection">
-					{{ $t('tmdb.search.confirm') }}
-				</b-button>
+                    {{ $t('tmdb.wizard.confirm') }}
+                </b-button>
             </b-step-item>
 		</b-steps>
 		<b-button v-if="isWizardActive" class="is-danger" @click="isWizardActive = false">
@@ -112,15 +138,12 @@ watch(isWizardActive, () => {
 	tmdbSearchResults.value = []
 })
 
-type SelectableImageItem =  ImageItem & {
-	selected: boolean
-}
 
 const tmdbSearchResults = ref<MovieResultItem[] | TVSeriesResultItem[] | undefined>(undefined)
-const movieResults = computed(() => tmdbSearchResults.value as MovieResultItem[])
-const tvResults = computed(() => tmdbSearchResults.value as TVSeriesResultItem[])
-const availablePosters = ref<SelectableImageItem[]>([])
-const availableBackdrops = ref<SelectableImageItem[]>([])
+const availablePosters = ref<ImageItem[]>([])
+const availableBackdrops = ref<ImageItem[]>([])
+const selectedPoster = ref('')
+const selectedBackdrop = ref('')
 
 const searchTMDB = debounce(async () => {
 	if (!searchInput.value || searchInput.value.length <= 3) {
@@ -181,10 +204,8 @@ async function selectMovie(tmdbId: number) {
 	if (allImages) {
 		availablePosters.value = allImages.posters
 			.slice(0, import.meta.env.VITE_TMDB_MAX_IMAGES)
-			.map(i => ({...i, selected: false}))
 		availableBackdrops.value = allImages.backdrops
 			.slice(0, import.meta.env.VITE_TMDB_MAX_IMAGES)
-			.map(i => ({...i, selected: false}))
 	} else {
 		availablePosters.value = []
 		availableBackdrops.value = []
@@ -194,23 +215,17 @@ async function selectMovie(tmdbId: number) {
 	movie.value.backdropUrl = undefined
 }
 
-function selectPoster(poster: SelectableImageItem) {
-	availablePosters.value.forEach(i => i.selected = false)
-	poster.selected = true
-	movie.value.coverUrl = 'https://image.tmdb.org/t/p/original' + poster.file_path
-	activeStep.value++
-	console.debug(`Set the cover to ${movie.value.coverUrl}`)
-}
-
-
-function selectBackdrop(backdrop: SelectableImageItem) {
-	availablePosters.value.forEach(i => i.selected = false)
-	backdrop.selected = true
-	movie.value.backdropUrl = 'https://image.tmdb.org/t/p/original' + backdrop.file_path
-	console.debug(`Set the backdrop to ${movie.value.backdropUrl}`)
-}
-
 function confirmSelection() {
+	if (selectedPoster.value) {
+		movie.value.coverUrl = 'https://image.tmdb.org/t/p/original' + selectedPoster.value
+	} else {
+		movie.value.coverUrl = undefined
+	}
+	if (selectedBackdrop.value) {
+		movie.value.backdropUrl = 'https://image.tmdb.org/t/p/original' + selectedBackdrop.value
+	} else {
+		movie.value.backdropUrl = undefined
+	}
 	emit('select', movie.value)
 	isWizardActive.value = false
 }
@@ -246,6 +261,38 @@ function confirmSelection() {
 				border-radius: 0;
 			}
 		}
+	}
+
+	&__artList {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  		gap: 1em;
+
+		&--backdrops {
+			grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+		}
+
+		input {
+			display: none;
+
+			&:checked + label {
+				border-color: var(--mew-default-color);
+				background-color: var(--mew-default-color--variant);
+			}
+		}
+
+		label {
+			display: block;
+			text-align: center;
+			cursor: pointer;
+			padding: 0.5em;
+			border: 1px solid transparent;
+			border-radius: var(--bulma-control-radius);
+		}
+	}
+
+	.b-steps .steps .step-items .step-item.is-previous .step-marker {
+		color: contrast-color(var(--bulma-step-previous-background-color));
 	}
 }
 </style>

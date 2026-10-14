@@ -316,6 +316,12 @@ async function loadData() {
 
 watch(route, loadData)
 
+onUnmounted(() => {
+	const bodyElement = document.querySelector('body') as HTMLBodyElement
+	bodyElement.style.removeProperty('--backdrop-color')
+	bodyElement.style.removeProperty('--backdrop-contrast-color')
+})
+
 async function loadFromTMDB() {
 	tmdbData.value = undefined
 	if (!movie.value?.tmdbID) {

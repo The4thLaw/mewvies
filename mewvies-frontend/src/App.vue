@@ -7,7 +7,6 @@
 				</div>
 				<div class="c-App__logoText">mewvies</div>
 			</div>
-			<!-- TODO: for the index pages, use child router links to that we preserve the search criteria between the two indexes. Or maybe store the filters in the state? -->
 			<router-link to="/">
 				<MdiIcon :path="mdiMovieOpen" />
 				<span class="nav__linkText">{{ $t('nav.top.images') }}</span>

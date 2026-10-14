@@ -127,6 +127,4 @@
 			</plugin>
 		</plugins>
 	</build>
-
-	<!-- TODO: extract node installation to a profile -->
 </project>

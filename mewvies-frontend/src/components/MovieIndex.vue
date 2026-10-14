@@ -87,7 +87,6 @@
 </template>
 
 <script setup lang="ts">
-// TODO: style the filter dialog
 import { useMovieFilters } from '@/stores/filters'
 import { useMovieStore } from '@/stores/movies'
 import { useUiStore } from '@/stores/ui'

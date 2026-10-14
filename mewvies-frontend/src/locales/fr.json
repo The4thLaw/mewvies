@@ -1,8 +1,6 @@
 {
   "app.titleTemplate": "%s — Films",
 
-  "actions.searchTMDB": "Rechercher sur TMDB",
-
   "index.numMatches": "{0} films correspondants aux critères",
 
   "field.movie.localTitle": "Titre",
@@ -73,5 +71,14 @@
   "manage.export.start": "Exporter",
   "manage.import.tab": "Import",
   "manage.import.file": "Fichier",
-  "manage.import.start": "Importer"
+  "manage.import.start": "Importer",
+
+  "tmdb.search.wizard": "Rechercher sur TMDB",
+  "tmdb.search.criteria": "Titre",
+  "tmdb.search.cancel": "Annuler",
+  "tmdb.wizard.search": "Recherche",
+  "tmdb.wizard.cover": "Jaquette",
+  "tmdb.wizard.backdrop": "Image de fond",
+  "tmdb.wizard.next": "Suivant",
+  "tmdb.wizard.confirm": "Valider"
 }
