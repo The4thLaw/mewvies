@@ -25,6 +25,15 @@
 			</div>
 
 			<section>
+				<b-notification
+					v-if="!settings.tmdbKey"
+					type="is-warning"
+					has-icon
+					role="alert"
+				>
+					{{ $t('tmdb.warning.noKey') }}
+				</b-notification>
+
 				<h1 class="v-MovieDetails__title">{{ movie.localTitle }}</h1>
 				<h2 v-if="movie.type === 'MOVIE' && (actualYear || movie.duration > 0)" class="v-MovieDetails__details">
 					({{ actualYear }}<template v-if="actualYear && movie.duration">, </template>
@@ -165,16 +174,19 @@
 <script setup lang="ts">
 import { minutesToHM } from '@/helpers/time'
 import { contextRoot } from '@/myenv'
-import tmdb, { loadTrailers } from '@/services/tmdb'
+import { useTmdb } from '@/services/tmdb'
 import { useMovieStore } from '@/stores/movies'
+import { useSettingsStore } from '@/stores/settings'
 import type { MovieCredits, MovieDetails, TVAggregateCredits, TVSeriesDetails, VideoItem } from '@lorenzopant/tmdb'
 import { mdiArrowLeft, mdiArrowRight, mdiDelete, mdiMovieOpen, mdiPencil } from '@mdi/js'
 import { useHead } from '@unhead/vue'
 import { useSwipe } from '@vueuse/core'
+import { storeToRefs } from 'pinia'
 import { useI18n } from 'vue-i18n'
 import { onBeforeRouteLeave, useRoute, useRouter } from 'vue-router'
 
 const { t, n } = useI18n()
+const { settings } = storeToRefs(useSettingsStore())
 
 const movie = ref<Movie | undefined>(undefined)
 const tmdbData = ref<MovieDetails | TVSeriesDetails | undefined>(undefined)
@@ -322,21 +334,27 @@ onUnmounted(() => {
 	bodyElement.style.removeProperty('--backdrop-contrast-color')
 })
 
+const tmdb = useTmdb()
+
 async function loadFromTMDB() {
+	if (!settings.value.tmdbKey) {
+		return;
+	}
+
 	tmdbData.value = undefined
 	if (!movie.value?.tmdbID) {
 		return
 	}
 	// Re-fetch detailed data
 	if (movie.value.type === 'MOVIE') {
-		tmdbData.value = await tmdb.movies.details({movie_id : movie.value.tmdbID})
-		tmdbCredits.value = await tmdb.movies.credits({movie_id : movie.value.tmdbID})
-		const trailers = await loadTrailers(tmdb, movie.value.tmdbID)
+		tmdbData.value = await tmdb.api.value.movies.details({movie_id : movie.value.tmdbID})
+		tmdbCredits.value = await tmdb.api.value.movies.credits({movie_id : movie.value.tmdbID})
+		const trailers = await tmdb.loadTrailers(movie.value.tmdbID)
 		mainTrailer.value = trailers.mainTrailer
 		otherTrailers.value = trailers.otherTrailers
 	} else {
-		tmdbData.value = await tmdb.tv_series.details({series_id : movie.value.tmdbID})
-		tmdbCredits.value = await tmdb.tv_series.aggregate_credits({series_id : movie.value.tmdbID})
+		tmdbData.value = await tmdb.api.value.tv_series.details({series_id : movie.value.tmdbID})
+		tmdbCredits.value = await tmdb.api.value.tv_series.aggregate_credits({series_id : movie.value.tmdbID})
 	}
 }
 

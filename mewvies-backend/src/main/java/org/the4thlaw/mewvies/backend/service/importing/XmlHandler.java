@@ -25,6 +25,8 @@ public class XmlHandler extends BaseXmlHandler<IDatabaseDao, BaseRelationsHolder
 			case "movie":
 				createLine(localName + "s", attributes);
 				break;
+			case "setting":
+				createLine("app_settings", attributes);
 			default:
 				// Do nothing
 		}

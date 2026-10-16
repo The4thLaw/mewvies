@@ -72,6 +72,9 @@
   "manage.import.tab": "Import",
   "manage.import.file": "Fichier",
   "manage.import.start": "Importer",
+  "manage.settings.tab": "Paramètres",
+  "manage.settings.tmdbKey": "Clé d'API TMDB",
+  "manage.settings.colorMode": "Mode UI",
 
   "tmdb.search.wizard": "Rechercher sur TMDB",
   "tmdb.search.criteria": "Titre",
@@ -80,5 +83,7 @@
   "tmdb.wizard.cover": "Jaquette",
   "tmdb.wizard.backdrop": "Image de fond",
   "tmdb.wizard.next": "Suivant",
-  "tmdb.wizard.confirm": "Valider"
+  "tmdb.wizard.confirm": "Valider",
+  "tmdb.info.getKey": "Pour obtenir une clé d'API, rendez vous sur:",
+  "tmdb.warning.noKey": "Aucune clé d'API TMDB n'a été mentionnée. Les fonctionnalités de l'application sont limitées"
 }

@@ -1,5 +1,13 @@
 <template>
-	<section class="c-TmdbWizard">
+	<b-notification
+		v-if="!settings.tmdbKey"
+		type="is-warning"
+		has-icon
+		role="alert"
+	>
+		{{ $t('tmdb.warning.noKey') }}
+	</b-notification>
+	<section class="c-TmdbWizard" v-else>
 		<b-button v-if="!isWizardActive" class="is-primary" @click="isWizardActive = true">
 			{{ $t('tmdb.search.wizard') }}
 		</b-button>
@@ -114,9 +122,11 @@
 </template>
 
 <script setup lang="ts">
-import tmdb, { imageLanguages } from '@/services/tmdb'
+import { imageLanguages, useTmdb } from '@/services/tmdb'
+import { useSettingsStore } from '@/stores/settings'
 import type { ImageItem, MovieDetails, MovieImages, MovieResultItem, TVImages, TVSeriesDetails, TVSeriesResultItem } from '@lorenzopant/tmdb'
 import debounce from 'lodash.debounce'
+import { storeToRefs } from 'pinia'
 
 const activeStep = ref(0)
 const isWizardActive = defineModel<boolean>({ required: true })
@@ -144,6 +154,8 @@ const availablePosters = ref<ImageItem[]>([])
 const availableBackdrops = ref<ImageItem[]>([])
 const selectedPoster = ref('')
 const selectedBackdrop = ref('')
+const tmdb = useTmdb()
+const { settings } = storeToRefs(useSettingsStore())
 
 const searchTMDB = debounce(async () => {
 	if (!searchInput.value || searchInput.value.length <= 3) {
@@ -154,9 +166,9 @@ const searchTMDB = debounce(async () => {
 
 	// See supported sizes on https://developer.themoviedb.org/reference/configuration-details
 	if (props.type === 'MOVIE') {
-		tmdbSearchResults.value = (await tmdb.search.movies({query: searchInput.value})).results
+		tmdbSearchResults.value = (await tmdb.api.value.search.movies({query: searchInput.value})).results
 	} else {
-		tmdbSearchResults.value = (await tmdb.search.tv_series({query: searchInput.value})).results
+		tmdbSearchResults.value = (await tmdb.api.value.search.tv_series({query: searchInput.value})).results
 	}
 	// Normalize votes on 5 rather than 10
 	for (let res of tmdbSearchResults.value) {
@@ -173,13 +185,13 @@ async function selectMovie(tmdbId: number) {
 	let tmdbData: MovieDetails | TVSeriesDetails
 	// Re-fetch detailed data
 	if (props.type === 'MOVIE') {
-		tmdbData = await tmdb.movies.details({ movie_id: tmdbId })
+		tmdbData = await tmdb.api.value.movies.details({ movie_id: tmdbId })
 		movie.value.localTitle = tmdbData.title
 		movie.value.originalTitle = tmdbData.original_title
 		movie.value.duration = tmdbData.runtime
 		movie.value.year = parseInt(tmdbData.release_date.substring(0, 4))
 	} else {
-		tmdbData = await tmdb.tv_series.details({ series_id: tmdbId })
+		tmdbData = await tmdb.api.value.tv_series.details({ series_id: tmdbId })
 		movie.value.localTitle = tmdbData.name
 		movie.value.originalTitle = tmdbData.original_name
 		movie.value.year = parseInt(tmdbData.first_air_date.substring(0, 4))
@@ -191,12 +203,12 @@ async function selectMovie(tmdbId: number) {
 
 	let allImages: MovieImages | TVImages | undefined = undefined
 	if (props.type === 'MOVIE') {
-		allImages = await tmdb.movies.images({
+		allImages = await tmdb.api.value.movies.images({
 			movie_id: tmdbData.id,
 			include_image_language: imageLanguages
 		})
 	} else {
-		allImages = await tmdb.tv_series.images({
+		allImages = await tmdb.api.value.tv_series.images({
 			series_id: tmdbData.id,
 			include_image_language: imageLanguages
 		})

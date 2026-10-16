@@ -13,7 +13,8 @@ public class MovieDbDao extends BaseDatabaseDao {
 
 	protected MovieDbDao(EntityManager entityManager, DataSource dataSource) {
 		super("flyway_schema_history", new String[] { "movies" },
-				new String[] {}, entityManager, dataSource);
+				new String[]
+				{ "app_settings" }, entityManager, dataSource);
 	}
 
 }

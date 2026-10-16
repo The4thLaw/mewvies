@@ -30,6 +30,7 @@ public class XmlExporter extends BaseXmlExporter {
 
 	@Override
 	protected void exportModels(XMLStreamWriter xsw) throws XMLStreamException {
+		exportModel(xsw, "settings", "setting", "APP_SETTINGS");
 		exportModel(xsw, "movies", "movie", "MOVIES");
 	}
 }

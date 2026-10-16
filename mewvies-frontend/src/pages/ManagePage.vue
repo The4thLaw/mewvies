@@ -1,6 +1,24 @@
 <template>
 	<div>
 		<b-tabs v-model="activeTab">
+			<b-tab-item :label="$t('manage.settings.tab')">
+				<b-field :label="$t('manage.settings.tmdbKey')">
+					<b-input v-model="settingsStore.settings.tmdbKey" />
+				</b-field>
+				<b-notification
+					type="is-info"
+					has-icon
+					:closable="false"
+				>
+					{{ $t('tmdb.info.getKey') }}<br>
+					<a href="https://www.themoviedb.org/settings/api" target="_blank">https://www.themoviedb.org/settings/api</a>
+				</b-notification>
+
+				<b-field :label="$t('manage.settings.colorMode')">
+					<b-input v-model="settingsStore.settings.colorMode" />
+				</b-field>
+            </b-tab-item>
+
             <b-tab-item :label="$t('manage.export.tab')">
 				<form ref="export-form" method="get" :action="`${apiRoot}manage/export`">
 					<b-button
@@ -38,6 +56,7 @@
 <script setup lang="ts">
 import { apiRoot } from '@/myenv'
 import { useMovieStore } from '@/stores/movies'
+import { useSettingsStore } from '@/stores/settings'
 import { useUiStore } from '@/stores/ui'
 import axios from 'axios'
 import { useRouter } from 'vue-router'
@@ -48,6 +67,7 @@ const exportForm = useTemplateRef<HTMLFormElement>('export-form')
 const router = useRouter()
 const movies = useMovieStore()
 const ui = useUiStore();
+const settingsStore = useSettingsStore()
 
 function exportDb() {
 	exportForm.value?.submit()
@@ -81,6 +101,7 @@ async function importDb() {
 	} finally {
 		ui.loading = false
 		router.push('/')
+		settingsStore.load()
 		movies.loadMovies()
 	}
 	return false

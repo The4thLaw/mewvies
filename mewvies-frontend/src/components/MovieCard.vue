@@ -67,7 +67,7 @@ watch(props.movie, setCardTextColor)
 const preferDarkMedia = useMediaQuery('(prefers-color-scheme: dark)')
 watch(preferDarkMedia, setCardTextColor)
 const settingsStore = useSettingsStore()
-watch(() => settingsStore.settings.uiMode, setCardTextColor)
+watch(() => settingsStore.settings.colorMode, setCardTextColor)
 
 </script>
 

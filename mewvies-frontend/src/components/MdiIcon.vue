@@ -6,8 +6,9 @@
 
 <script setup lang="ts">
 import {
+	mdiAlert,
 	mdiCalendarToday, mdiChevronLeft, mdiChevronRight, mdiCloseCircle, mdiCogs, mdiExport,
-	mdiFile, mdiFilter, mdiImport, mdiMinus, mdiPlus, mdiStar
+	mdiFile, mdiFilter, mdiImport, mdiInformation, mdiMinus, mdiPlus, mdiStar
 } from '@mdi/js'
 
 const props = defineProps<{
@@ -26,6 +27,7 @@ const normalizedIconName = computed(() => {
 })
 
 const icons: Record<string, string> = {
+	'alert': mdiAlert,
 	'calendar-today': mdiCalendarToday,
 	'chevron-left': mdiChevronLeft,
 	'chevron-right': mdiChevronRight,
@@ -35,6 +37,7 @@ const icons: Record<string, string> = {
 	'file': mdiFile,
 	'filter': mdiFilter,
 	'import': mdiImport,
+	'information': mdiInformation,
 	'minus': mdiMinus,
 	'plus': mdiPlus,
 	'star': mdiStar

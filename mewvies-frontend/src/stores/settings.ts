@@ -1,20 +1,18 @@
+import settingsService from '@/services/settings-service'
+import { useStorage, watchDebounced } from '@vueuse/core'
 import { defineStore } from 'pinia'
-
-type SettingsUiMode = 'auto' | 'light' | 'dark'
-
-interface Settings {
-	uiMode: SettingsUiMode
-}
+import type { WatchHandle } from 'vue'
 
 const html = document.querySelector('html')!
 const body = document.body
 
 export const useSettingsStore = defineStore('settings', () => {
-	const settings = ref<Settings>({
-		uiMode: 'dark'
+	const settings = useStorage<Settings>('mewvies.settings', {
+		tmdbKey: '',
+		colorMode: 'auto'
 	})
 
-	function setUiMode(mode: SettingsUiMode) {
+	function setColorMode(mode: SettingsColorMode) {
 		html.classList.remove('mew-prefers-light-mode', 'mew-prefers-dark-mode')
 		delete body.dataset['theme']
 		if (mode !== 'auto') {
@@ -23,10 +21,26 @@ export const useSettingsStore = defineStore('settings', () => {
 		}
 	}
 
-	setUiMode(settings.value.uiMode)
-	watch(() => settings.value.uiMode, setUiMode)
+	setColorMode(settings.value.colorMode)
+	watch(() => settings.value.colorMode, setColorMode)
 
-	// TODO: store a copy in the local storage and restore it before contacting the server
+	let autoSaveHandle: WatchHandle | undefined = undefined
+	async function load() {
+		settings.value = await settingsService.getSettings()
 
-	return { settings }
+		if (autoSaveHandle) {
+			autoSaveHandle.stop()
+		}
+
+		// Only set up the watch after the DB settings have been loaded
+		autoSaveHandle = watchDebounced(settings, save, {deep: true, debounce: 500})
+	}
+
+	function save() {
+		settingsService.save(settings.value)
+	}
+
+	load()
+
+	return { settings, load }
 })

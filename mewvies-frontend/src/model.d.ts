@@ -44,3 +44,10 @@ interface Filters {
 	mediumAVI: boolean
 	movieType: string
 }
+
+type SettingsColorMode = 'auto' | 'light' | 'dark'
+
+interface Settings {
+	tmdbKey: string
+	colorMode: SettingsColorMode
+}
