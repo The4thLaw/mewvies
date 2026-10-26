@@ -3,7 +3,7 @@
 		<nav id="nav">
 			<div class="c-App__logo">
 				<div class="c-App__logoIcon">
-					<MdiIcon :path="mdiCat" />
+					<MewviesLogo  />
 				</div>
 				<div class="c-App__logoText">mewvies</div>
 			</div>
@@ -28,14 +28,17 @@
 		</nav>
 		<main id="main">
 			<router-view />
-			<b-loading v-model="ui.loading" />
+			<b-loading v-model="ui.loading">
+				<MewviesLogo />
+			</b-loading>
 		</main>
 	</div>
 </template>
 
 <script setup lang="ts">
+import MewviesLogo from '@/assets/img/logo.svg'
 import { appVersion } from '@/myenv'
-import { mdiCat, mdiFormatColorText, mdiMovieOpen } from '@mdi/js'
+import { mdiFormatColorText, mdiMovieOpen } from '@mdi/js'
 import { useHead } from '@unhead/vue'
 import { useSettingsStore } from './stores/settings'
 import { useUiStore } from './stores/ui'
@@ -195,6 +198,27 @@ a {
 	}
 }
 
+@keyframes logo-reel-rotate {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.loading-overlay svg {
+	color: var(--backdrop-color, var(--mew-default-color));
+	z-index: 1;
+
+	#reel {
+		transform-box: fill-box;
+		animation: logo-reel-rotate 1s linear infinite;
+		transform-origin: 10.4px 10.4px;
+	}
+}
+
+
 #nav {
 	grid-area: app-navigation;
 	height: 100vh;
@@ -222,8 +246,13 @@ a {
 			letter-spacing: .3em;
 		}
 
-		.c-App__logoIcon .c-MdiIcon {
-			height: 48px;
+		.c-App__logoIcon {
+			color: var(--backdrop-color, var(--mew-default-color));
+			transition: color 1s ease;
+
+			svg {
+				max-width: 120px;
+			}
 		}
 	}
 

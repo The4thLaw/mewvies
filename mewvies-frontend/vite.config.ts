@@ -7,6 +7,7 @@ import autoImport from 'unplugin-auto-import/vite'
 import autoComponents from 'unplugin-vue-components/vite'
 import { defineConfig } from 'vite'
 import vueDevTools from 'vite-plugin-vue-devtools'
+import svgLoader from 'vite-svg-loader'
 
 // https://vite.dev/config/
 export default defineConfig({
@@ -18,6 +19,22 @@ export default defineConfig({
 	},
 	plugins: [
 		vue(),
+		svgLoader({
+			svgoConfig: {
+				multipass: true,
+				plugins: [
+					{
+						name: 'preset-default',
+						params: {
+							overrides: {
+								// Keeps the reel group when optimizing
+								cleanupIds: false,
+							}
+						}
+					}
+				]
+			}
+		}),
 		vueDevTools(),
 		autoComponents({
 			dirs: ['src/components', 'src/pages']
@@ -30,7 +47,7 @@ export default defineConfig({
 		}),
 		vueI18nPlugin({
 			include: [path.resolve(import.meta.dirname, './src/locales/**')]
-		})
+		}),
 	],
 	resolve: {
 		alias: {
