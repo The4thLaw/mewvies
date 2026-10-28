@@ -15,17 +15,19 @@ public class WebConfig implements WebMvcConfigurer {
 	public void addResourceHandlers(ResourceHandlerRegistry registry) {
 		Objects.requireNonNull(registry);
 
-		// Fonts and icons are unlikely to change
-		registry.addResourceHandler("/**/*.ttf")
-				.addResourceLocations("classpath:/public/")
-				.setCacheControl(CacheControl.maxAge(60, TimeUnit.DAYS).cachePublic());
-		registry.addResourceHandler("/**/*.ico")
+		registry.addResourceHandler(
+				// Fonts and icons are unlikely to change
+				"/**/*.ttf", "/**/*.ico", "/**/*.svg", "/**/*.png",
+				// App JS/CSS has cache busting built in
+				"/**/assets/index-*",
+				// Workbox does as well
+				"/**/workbox-*")
 				.addResourceLocations("classpath:/public/")
 				.setCacheControl(CacheControl.maxAge(60, TimeUnit.DAYS).cachePublic());
 
-		// App JS/CSS has cache busting built in
-		registry.addResourceHandler("/**/assets/index-*")
+		// However, service worker stuff should never be cached
+		registry.addResourceHandler("/**/sw.js", "/**/registerSW.js", "/**/manifest.webmanifest")
 				.addResourceLocations("classpath:/public/")
-				.setCacheControl(CacheControl.maxAge(60, TimeUnit.DAYS).cachePublic());
+				.setCacheControl(CacheControl.noCache());
 	}
 }
