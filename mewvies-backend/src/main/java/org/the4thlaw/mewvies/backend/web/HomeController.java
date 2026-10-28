@@ -3,12 +3,14 @@ package org.the4thlaw.mewvies.backend.web;
 import java.util.Arrays;
 
 import jakarta.annotation.PostConstruct;
+import jakarta.servlet.http.HttpServletResponse;
 
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.io.Resource;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.servlet.ModelAndView;
 
 @Controller
 public class HomeController {
@@ -30,9 +32,12 @@ public class HomeController {
 	@GetMapping({ "/", // Regular root
 			"/movies/**", // View / edit / add URLs (for deep linking to pages managed by Vue, else you get a 404)
 	})
-	public String index(Model model) {
+	public String index(Model model, HttpServletResponse response) {
+		ModelAndView v;
 		model.addAttribute("appJsFilename", appJsFilename);
 		model.addAttribute("appCssFilename", appCssFilename);
+		// Needed for proper PWA usage: we need to know if the app files change
+		response.addHeader("Cache-Control", "no-cache");
 		return "index";
 	}
 

@@ -28,7 +28,7 @@ public class ImageController {
 			@RequestParam(name = "w", required = false) Optional<Integer> width) {
 		Resource res = service.getCover(name, width);
 		return ResponseEntity.ok()//
-				.cacheControl(CacheControl.maxAge(30, TimeUnit.DAYS).cachePublic())//
+				.cacheControl(CacheControl.maxAge(60, TimeUnit.DAYS).cachePublic())//
 				.contentType(MediaTypeFactory.getMediaType(res).get()).body(res);
 	}
 
@@ -37,7 +37,7 @@ public class ImageController {
 			@RequestParam(name = "w", required = false) Optional<Integer> width) {
 		Resource res = service.getBackdrop(name, width);
 		return ResponseEntity.ok()//
-				.cacheControl(CacheControl.maxAge(30, TimeUnit.DAYS).cachePublic())//
+				.cacheControl(CacheControl.maxAge(60, TimeUnit.DAYS).cachePublic())//
 				.contentType(MediaTypeFactory.getMediaType(res).get()).body(res);
 	}
 }
