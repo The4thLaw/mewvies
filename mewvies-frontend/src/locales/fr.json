@@ -75,6 +75,10 @@
   "manage.settings.tab": "Paramètres",
   "manage.settings.tmdbKey": "Clé d'API TMDB",
   "manage.settings.colorMode": "Mode UI",
+  "manage.settings.colorMode.auto.light": "Automatique (actuellement: clair)",
+  "manage.settings.colorMode.auto.dark": "Automatique (actuellement: sombre)",
+  "manage.settings.colorMode.light": "Clair",
+  "manage.settings.colorMode.dark": "Sombre",
 
   "tmdb.search.wizard": "Rechercher sur TMDB",
   "tmdb.search.criteria": "Titre",

@@ -15,7 +15,11 @@
 				</b-notification>
 
 				<b-field :label="$t('manage.settings.colorMode')">
-					<b-input v-model="settingsStore.settings.colorMode" />
+					<b-select v-model="settingsStore.settings.colorMode">
+						<option value="auto">{{ $t(`manage.settings.colorMode.auto.${isBrowserDark?'dark':'light'}`) }}</option>
+						<option value="light">{{ $t('manage.settings.colorMode.light') }}</option>
+						<option value="dark">{{ $t('manage.settings.colorMode.dark') }}</option>
+					</b-select>
 				</b-field>
             </b-tab-item>
 
@@ -58,6 +62,7 @@ import { apiRoot } from '@/myenv'
 import { useMovieStore } from '@/stores/movies'
 import { useSettingsStore } from '@/stores/settings'
 import { useUiStore } from '@/stores/ui'
+import { usePreferredDark } from '@vueuse/core'
 import axios from 'axios'
 import { useRouter } from 'vue-router'
 
@@ -68,6 +73,7 @@ const router = useRouter()
 const movies = useMovieStore()
 const ui = useUiStore();
 const settingsStore = useSettingsStore()
+const isBrowserDark = usePreferredDark()
 
 function exportDb() {
 	exportForm.value?.submit()
@@ -78,7 +84,6 @@ async function importDb() {
 	if (!file) {
 		return
 	}
-	console.debug('Going to upload', file)
 
 	const data = new FormData()
 	data.append('importFile', file)
