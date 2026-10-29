@@ -24,6 +24,12 @@
 				<span class="nav__linkText">{{ $t('nav.manage') }}</span>
 			</router-link>
 			<div class="App__spacer" />
+			<!-- TODO: extract to a specific component -->
+			<div class="App__uiMode">
+				<MdiIcon :path="mdiBrightness5" />
+				<b-switch v-model="isSelectedDark" size="is-small"></b-switch>
+				<MdiIcon :path="mdiBrightness2" />
+			</div>
 			<span class="App__version">v{{ appVersion }}</span>
 		</nav>
 		<main id="main">
@@ -38,13 +44,32 @@
 <script setup lang="ts">
 import MewviesLogo from '@/assets/img/logo.svg'
 import { appVersion } from '@/myenv'
-import { mdiFormatColorText, mdiMovieOpen } from '@mdi/js'
+import { mdiBrightness2, mdiBrightness5, mdiFormatColorText, mdiMovieOpen } from '@mdi/js'
 import { useHead } from '@unhead/vue'
+import { usePreferredDark } from '@vueuse/core'
 import { useSettingsStore } from './stores/settings'
 import { useUiStore } from './stores/ui'
 
 const ui = useUiStore()
-useSettingsStore()
+const settingsStore = useSettingsStore()
+
+const isPrefDark = usePreferredDark()
+const isSelectedDark = ref(true)
+
+function setSelectedDark() {
+	isSelectedDark.value = settingsStore.settings.colorMode === 'dark'
+		|| settingsStore.settings.colorMode === 'auto' && isPrefDark.value
+}
+setSelectedDark()
+watch(isPrefDark, setSelectedDark)
+watch(() => settingsStore.settings.colorMode, setSelectedDark)
+watch(isSelectedDark, (isDark) => {
+	if ((isDark && isPrefDark.value) || (!isDark && !isPrefDark.value)) {
+		settingsStore.settings.colorMode = 'auto'
+	} else {
+		settingsStore.settings.colorMode = isDark ? 'dark' : 'light'
+	}
+})
 
 useHead({
 	titleTemplate: (title) => !title ? 'Mewvies' : `${title} – Mewvies`
@@ -283,6 +308,21 @@ a {
 		flex: 1;
 	}
 
+	.App__uiMode {
+		margin-bottom: 1em;
+		display: flex;
+		justify-content: center;
+
+		.switch input[type="checkbox"]:checked + .check {
+			background: var(--bulma-switch-background-color);
+		}
+
+		.c-MdiIcon {
+			height: 24px;
+			color: inherit;
+		}
+	}
+
 	.App__version {
 		font-size: 60%;
 		text-align: center;
@@ -328,6 +368,10 @@ a {
 				color: contrast-color(var(--backdrop-color, var(--mew-default-color)));
 				transition: color 1s ease;
 			}
+		}
+
+		.App__uiMode {
+			display: none;
 		}
 	}
 
