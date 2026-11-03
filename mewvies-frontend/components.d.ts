@@ -11,6 +11,7 @@ export {}
 /* prettier-ignore */
 declare module 'vue' {
   export interface GlobalComponents {
+    DarkModeSwitch: typeof import('./src/components/DarkModeSwitch.vue')['default']
     ManagePage: typeof import('./src/pages/ManagePage.vue')['default']
     MdiIcon: typeof import('./src/components/MdiIcon.vue')['default']
     MovieCard: typeof import('./src/components/MovieCard.vue')['default']
