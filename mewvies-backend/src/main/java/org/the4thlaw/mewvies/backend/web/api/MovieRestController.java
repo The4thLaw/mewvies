@@ -1,6 +1,5 @@
 package org.the4thlaw.mewvies.backend.web.api;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -20,8 +19,11 @@ import org.the4thlaw.mewvies.backend.service.IMovieService;
 @RestController
 @RequestMapping("/api/movies")
 public class MovieRestController {
-	@Autowired
-	private IMovieService service;
+	private final IMovieService service;
+
+	public MovieRestController(IMovieService service) {
+		this.service = service;
+	}
 
 	@GetMapping(value = { "", "/" }, produces = MediaType.APPLICATION_JSON_VALUE)
 	public Iterable<Movie> listMovies() {

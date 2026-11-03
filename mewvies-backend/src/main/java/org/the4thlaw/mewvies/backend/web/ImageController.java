@@ -3,25 +3,25 @@ package org.the4thlaw.mewvies.backend.web;
 import java.util.Optional;
 import java.util.concurrent.TimeUnit;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.core.io.Resource;
 import org.springframework.http.CacheControl;
 import org.springframework.http.MediaTypeFactory;
 import org.springframework.http.ResponseEntity;
-import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.ResponseBody;
+import org.springframework.web.bind.annotation.RestController;
 
 import org.the4thlaw.mewvies.backend.service.IImageService;
 
-@Controller
+@RestController
 @RequestMapping("/images")
-@ResponseBody
 public class ImageController {
-	@Autowired
-	private IImageService service;
+	private final IImageService service;
+
+	public ImageController(IImageService service) {
+		this.service = service;
+	}
 
 	@RequestMapping("/covers/{name}")
 	public ResponseEntity<Resource> getCover(@PathVariable String name,
