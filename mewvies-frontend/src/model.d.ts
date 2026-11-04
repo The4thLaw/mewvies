@@ -29,6 +29,12 @@ interface Movie {
 	version: number
 }
 
+interface Watcher {
+	id: number
+	name: string
+	avatar: string
+}
+
 interface Filters {
 	title: string
 	groupingName: string

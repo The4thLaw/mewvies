@@ -22,5 +22,8 @@ declare module 'vue' {
     RouterLink: typeof import('vue-router')['RouterLink']
     RouterView: typeof import('vue-router')['RouterView']
     TmdbWizard: typeof import('./src/components/TmdbWizard.vue')['default']
+    WatcherAvatar: typeof import('./src/components/WatcherAvatar.vue')['default']
+    WatcherEdit: typeof import('./src/pages/WatcherEdit.vue')['default']
+    WatcherList: typeof import('./src/pages/WatcherList.vue')['default']
   }
 }

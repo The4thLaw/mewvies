@@ -14,6 +14,8 @@ import jakarta.persistence.ManyToMany;
 import jakarta.persistence.Table;
 import jakarta.validation.constraints.NotBlank;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
 import lombok.Data;
 
 @Data
@@ -33,11 +35,13 @@ public class Watcher {
 	@NotBlank
 	private String avatar;
 
+	@JsonIgnore
 	@ManyToMany(fetch = FetchType.LAZY)
 	@JoinTable(name = "watchers_favourite_movies", joinColumns = @JoinColumn(name = "watcher_id"), //
 			inverseJoinColumns = @JoinColumn(name = "movie_id"))
 	private Set<Movie> favouriteMovies;
 
+	@JsonIgnore
 	@ManyToMany(fetch = FetchType.LAZY)
 	@JoinTable(name = "watchers_watch_list", joinColumns = @JoinColumn(name = "watcher_id"), //
 			inverseJoinColumns = @JoinColumn(name = "movie_id"))

@@ -6,7 +6,7 @@
 
 <script setup lang="ts">
 import {
-	mdiAlert,
+	mdiAlert, mdiAutorenew,
 	mdiCalendarToday, mdiChevronLeft, mdiChevronRight, mdiCloseCircle, mdiCogs, mdiExport,
 	mdiFile, mdiFilter, mdiImport, mdiInformation, mdiMinus, mdiPlus, mdiStar
 } from '@mdi/js'
@@ -28,6 +28,7 @@ const normalizedIconName = computed(() => {
 
 const icons: Record<string, string> = {
 	'alert': mdiAlert,
+	'autorenew': mdiAutorenew,
 	'calendar-today': mdiCalendarToday,
 	'chevron-left': mdiChevronLeft,
 	'chevron-right': mdiChevronRight,

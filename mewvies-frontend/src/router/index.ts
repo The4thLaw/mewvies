@@ -2,10 +2,13 @@ import MovieIndex from '@/components/MovieIndex.vue'
 import ManagePage from '@/pages/ManagePage.vue'
 import MovieDetails from '@/pages/MovieDetails.vue'
 import MovieEdit from '@/pages/MovieEdit.vue'
+import WatcherEdit from '@/pages/WatcherEdit.vue'
+import WatcherList from '@/pages/WatcherList.vue'
 import { createRouter, createWebHistory } from 'vue-router'
 
 const router = createRouter({
 	history: createWebHistory(import.meta.env.BASE_URL),
+
 	scrollBehavior(_to, _from, savedPosition) {
 		const mainElement = document.querySelector('#main')
 		if (mainElement) {
@@ -17,6 +20,7 @@ const router = createRouter({
 			return { top: 0 }
 		}
 	},
+
 	routes: [
 		{
 			path: '/images',
@@ -56,11 +60,37 @@ const router = createRouter({
 			path: '/movies/:id/edit',
 			component: MovieEdit
 		},
+
+		{
+			path: '/login',
+			component: WatcherList
+		},
+		{
+			path: '/watchers/new',
+			component: WatcherEdit
+		},
+		{
+			path: '/watchers/:id/edit',
+			component: WatcherEdit
+		},
+
 		{
 			path: '/manage',
 			component: ManagePage
 		}
 	]
+})
+
+router.beforeEach((to) => {
+	if (to.path === '/login' || /^\/watchers\/.*/.test(to.path)) {
+		return
+	}
+
+	const watcher = localStorage.getItem('mewvies.watcher')
+	if (!watcher) {
+		console.debug('No watcher selected, redirecting to the login page')
+		return '/login'
+	}
 })
 
 export default router

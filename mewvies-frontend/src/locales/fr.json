@@ -48,6 +48,13 @@
   "field.movie.budget": "Budget",
   "field.movie.overview": "Synopsis",
 
+  "field.watcher.name": "Nom",
+  "field.watcher.avatar": "Avatar",
+  "field.watcher.avatar.style": "Style",
+  "field.watcher.avatar.value": "Modèle",
+  "field.watcher.avatar.value.new": "Nouveau modèle",
+  "button.watcher.save": "Enregistrer",
+
   "nav.top.home": "Accueil",
   "nav.top.images": "Jaquettes",
   "nav.top.text": "Titre",

@@ -16,6 +16,8 @@
     "sync-pom-version": "sync-pom-version"
   },
   "dependencies": {
+    "@dicebear/core": "^10.7.0",
+    "@dicebear/styles": "^10.6.0",
     "@intlify/unplugin-vue-i18n": "^11.2.5",
     "@lorenzopant/tmdb": "^2.1.0",
     "@mdi/js": "^7.4.47",
