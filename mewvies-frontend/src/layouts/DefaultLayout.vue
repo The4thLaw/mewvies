@@ -24,6 +24,9 @@
 				<span class="nav__linkText">{{ $t('nav.manage') }}</span>
 			</router-link>
 			<div class="App__spacer" />
+			<div class="App__watcher">
+				<WatcherAvatar :data="watcher.avatar" size="small" to="/login" />
+			</div>
 			<DarkModeSwitch  />
 			<span class="App__version">v{{ appVersion }}</span>
 		</nav>
@@ -44,6 +47,7 @@ import { mdiFormatColorText, mdiMovieOpen } from '@mdi/js'
 import { useHead } from '@unhead/vue'
 
 const ui = useUiStore()
+const watcher = ref(JSON.parse(localStorage.getItem('mewvies.watcher')!) as Watcher)
 
 useHead({
 	titleTemplate: (title) => !title ? 'Mewvies' : `${title} – Mewvies`
@@ -89,20 +93,17 @@ useHead({
 			color: var(--backdrop-color, var(--mew-default-color));
 			transition: color 1s ease;
 
+			a {
+				color: inherit;
+			}
+
 			svg {
 				max-width: 120px;
 			}
 		}
 	}
 
-
-	.c-MdiIcon {
-		color: var(--backdrop-color, var(--mew-default-color));
-		transition: color 1s ease;
-		margin-right: .5em;
-	}
-
-	a {
+	> a {
 		display: flex;
 		align-items: center;
 		margin-top: 1.5em;
@@ -111,6 +112,9 @@ useHead({
 
 		.c-MdiIcon {
 			height: 16px;
+			color: var(--backdrop-color, var(--mew-default-color));
+			transition: color 1s ease;
+			margin-right: .5em;
 		}
 
 		.nav__linkText {
@@ -120,6 +124,12 @@ useHead({
 
 	.App__spacer {
 		flex: 1;
+	}
+
+	.App__watcher {
+		display: flex;
+		justify-content: center;
+		margin-bottom: 1em;
 	}
 
 	.c-DarkModeSwitch .c-MdiIcon {
@@ -169,7 +179,7 @@ useHead({
 		}
 	}
 
-	.c-App__logo, .nav__linkText, .App__spacer, .App__version {
+	.c-App__logo, .nav__linkText, .App__spacer, .App__version, .App_watcher {
 		color: var(--mew-menu-fg-color);
 		display: none;
 	}

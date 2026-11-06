@@ -1,14 +1,30 @@
 <template>
-	<section id="v-WatcherList">
-		<div class="v-WatcherList__avatars">
+	<section class="v-WatcherList">
+		<h1>{{ $t('watcher.list.who') }}</h1>
+		<div class="v-WatcherList__avatars" :class="{ 'v-WatcherList__avatars--modify': isEdit || isDelete }">
 			<div v-for="watcher of watchers" :key="watcher.id" class="v-WatcherList__avatar">
-				<WatcherAvatar :data="watcher.avatar" :to="`watchers/${watcher.id}/edit`"/>
+				<WatcherAvatar
+					:data="watcher.avatar" :to="isEdit ? `/watchers/${watcher.id}/edit` : undefined"
+					clickable @click="handleClick(watcher)"
+				/>
 				<div class="v-WatcherList__name">{{watcher.name}}</div>
 			</div>
 
-			<div class="v-WatcherList__avatar">
+			<div class="v-WatcherList__avatar v-WatcherList__avatar--add">
 				<WatcherAvatar data="+" to="/watchers/new" />
 			</div>
+		</div>
+
+		<div class="v-WatcherList__actions">
+			<b-button v-if="!isEdit && !isDelete" @click="isEdit = true">
+				{{ $t('button.watcher.edit') }}
+			</b-button>
+			<b-button v-if="!isEdit && !isDelete" @click="isDelete = true">
+				{{ $t('button.watcher.delete') }}
+			</b-button>
+			<b-button v-if="isEdit || isDelete" @click="isEdit = false; isDelete = false">
+				{{ $t('button.watcher.cancel') }}
+			</b-button>
 		</div>
 	</section>
 </template>
@@ -16,10 +32,31 @@
 <script setup lang="ts">
 // TODO: loading pane
 // TODO: layout
-// TODO: edit/delete buttons
 import watcherService from '@/services/watcher-service'
+import { useI18n } from 'vue-i18n'
+import { useRouter } from 'vue-router'
 
+const isEdit = ref(false)
+const isDelete = ref(false)
 const watchers = ref<Watcher[]>([])
+
+const router = useRouter()
+const { t } = useI18n()
+
+async function handleClick(watcher: Watcher) {
+	if (isEdit.value) {
+		// Handled by a regular link
+	} else if (isDelete.value) {
+		if (confirm(t('button.watcher.delete.confirm'))) {
+			await watcherService.delete(watcher)
+			isDelete.value = false
+			setup()
+		}
+	} else {
+		localStorage.setItem('mewvies.watcher', JSON.stringify(watcher))
+		router.push('/')
+	}
+}
 
 async function setup() {
 	watchers.value = await watcherService.findAll()
@@ -30,12 +67,22 @@ setup()
 
 <style lang="scss">
 .v-WatcherList {
+	h1 {
+		text-align: center;
+	}
+
 	&__avatars {
 		display: flex;
 		gap: 2em;
 		flex-direction: row;
 		justify-content: center;
 		margin-top: 4em;
+
+		&--modify :not(.v-WatcherList__avatar--add) {
+			.c-WatcherAvatar {
+				animation: shake .3s linear infinite;
+			}
+		}
 	}
 	&__avatar {
 		display: flex;
@@ -46,6 +93,31 @@ setup()
 	&__name {
 		font-size: 150%;
 		margin-top: 0.5em;
+	}
+
+	&__actions {
+		margin-top: 3em;
+		display: flex;
+		gap: 2em;
+		justify-content: center;
+	}
+}
+
+@keyframes shake {
+	from {
+		transform: rotate(0deg);
+	}
+
+	25% {
+		transform: rotate(10deg);
+	}
+
+	75% {
+		transform: rotate(-10deg);
+	}
+
+	to {
+		transform: rotate(0deg);
 	}
 }
 </style>

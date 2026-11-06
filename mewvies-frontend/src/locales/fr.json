@@ -48,12 +48,12 @@
   "field.movie.budget": "Budget",
   "field.movie.overview": "Synopsis",
 
+  "watcher.list.who": "Qui est-ce ?",
   "field.watcher.name": "Nom",
   "field.watcher.avatar": "Avatar",
   "field.watcher.avatar.style": "Style",
   "field.watcher.avatar.value": "Modèle",
   "field.watcher.avatar.value.new": "Nouveau modèle",
-  "button.watcher.save": "Enregistrer",
 
   "nav.top.home": "Accueil",
   "nav.top.images": "Jaquettes",
@@ -63,9 +63,15 @@
 
   "button.movie.edit": "Modifier",
   "button.movie.delete": "Supprimer",
+  "button.movie.delete.confirm": "Supprimer ce film ?",
   "button.movie.save": "Enregistrer",
   "button.nav.next": "Suivant",
   "button.nav.previous": "Précédent",
+  "button.watcher.save": "Enregistrer",
+  "button.watcher.edit": "Modifier",
+  "button.watcher.delete": "Supprimer",
+  "button.watcher.delete.confirm": "Supprimer cette personne ?",
+  "button.watcher.cancel": "Annuler",
 
   "button.grouping.add": "Ajouter",
   "button.grouping.cancel": "Annuler",

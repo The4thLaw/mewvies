@@ -1,5 +1,8 @@
 <template>
-	<div class="c-WatcherAvatar" :class="{'c-WatcherAvatar__link': !!to}">
+	<div class="c-WatcherAvatar" :class="{
+		'c-WatcherAvatar__link': !!to || clickable,
+		'c-WatcherAvatar__small': size === 'small'
+	}">
 		<router-link v-if="to" :to="to"
 		>
 			<template v-if="data === '+'">+</template>
@@ -20,10 +23,16 @@ import critters from '@dicebear/styles/critters.json'
 import sprouts from '@dicebear/styles/sprouts.json'
 import type { RouteLocationRaw } from 'vue-router'
 
-const props = defineProps<{
+const props = withDefaults(defineProps<{
 	data: string
-	to?: RouteLocationRaw
-}>()
+	clickable?: boolean
+	to?: RouteLocationRaw,
+	size?: 'small' | 'large'
+}>(), {
+	clickable: false,
+	to: undefined,
+	size: 'large'
+})
 
 const styles: Record<string, unknown> = {
 	'bottts-neutral': botttsNeutral,
@@ -49,7 +58,7 @@ const avatarSvg = computed(() => avatarObject.value?.toString())
 .c-WatcherAvatar {
 	font-size: 10rem;
 	height: 12rem;
-	width: 12rem;
+	aspect-ratio: 1/1;
 	border-radius: 6rem;
 	line-height: 10.5rem;
 	text-align: center;
@@ -64,8 +73,14 @@ const avatarSvg = computed(() => avatarObject.value?.toString())
 	}
 
 	a, a:hover {
-		text-decoration: none;
+		text-decoration: none !important;
 		color: inherit;
+	}
+
+	&__small {
+		height: 3rem;
+		line-height: 3rem;
+		font-size: 3rem;
 	}
 }
 </style>

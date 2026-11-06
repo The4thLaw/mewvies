@@ -372,7 +372,7 @@ useSwipe(swipeTarget, {
 })
 
 async function deleteMovie() {
-	if (movie.value && confirm('Supprimer ce film ?')) {
+	if (movie.value && confirm(t('button.movie.delete.confirm'))) {
 		await movieStore.deleteMovie(movie.value)
 		router.push('/')
 	}

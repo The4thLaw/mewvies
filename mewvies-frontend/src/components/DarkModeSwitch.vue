@@ -36,9 +36,13 @@ watch(isSelectedDark, (isDark) => {
 	margin-bottom: 1em;
 	display: flex;
 	justify-content: center;
+	gap: .5em;
 
-	.switch input[type="checkbox"]:checked + .check {
-		background: var(--bulma-switch-background-color);
+	.switch {
+		margin-inline-end: 0;
+		input[type="checkbox"]:checked + .check {
+			background: var(--bulma-switch-background-color);
+		}
 	}
 
 	.c-MdiIcon {
