@@ -193,6 +193,10 @@ a {
 }
 
 @media screen and (max-width: 450px) {
+	body {
+		max-width: 100vw;
+	}
+
 	#main {
 		padding: calc(1em + env(safe-area-inset-top))
 			calc(.5em + env(safe-area-inset-right))
