@@ -1,4 +1,5 @@
 import MovieIndex from '@/components/MovieIndex.vue'
+import PlainLayout from '@/layouts/PlainLayout.vue'
 import ManagePage from '@/pages/ManagePage.vue'
 import MovieDetails from '@/pages/MovieDetails.vue'
 import MovieEdit from '@/pages/MovieEdit.vue'
@@ -63,15 +64,24 @@ const router = createRouter({
 
 		{
 			path: '/login',
-			component: WatcherList
+			component: WatcherList,
+			meta: {
+				layout: PlainLayout
+			}
 		},
 		{
 			path: '/watchers/new',
-			component: WatcherEdit
+			component: WatcherEdit,
+			meta: {
+				layout: PlainLayout
+			}
 		},
 		{
 			path: '/watchers/:id/edit',
-			component: WatcherEdit
+			component: WatcherEdit,
+			meta: {
+				layout: PlainLayout
+			}
 		},
 
 		{
