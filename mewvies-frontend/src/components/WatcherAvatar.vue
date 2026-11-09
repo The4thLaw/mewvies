@@ -1,6 +1,7 @@
 <template>
 	<div class="c-WatcherAvatar" :class="{
 		'c-WatcherAvatar__link': !!to || clickable,
+		'c-WatcherAvatar__medium': size === 'medium',
 		'c-WatcherAvatar__small': size === 'small'
 	}">
 		<router-link v-if="to" :to="to"
@@ -27,7 +28,7 @@ const props = withDefaults(defineProps<{
 	data: string
 	clickable?: boolean
 	to?: RouteLocationRaw,
-	size?: 'small' | 'large'
+	size?: 'small' | 'medium' | 'large'
 }>(), {
 	clickable: false,
 	to: undefined,
@@ -63,6 +64,7 @@ const avatarSvg = computed(() => avatarObject.value?.toString())
 	line-height: 10.5rem;
 	text-align: center;
 	background: var(--mew-menu-bg-color);
+	overflow: hidden;
 
 	&__link {
 		cursor: pointer;
@@ -77,10 +79,16 @@ const avatarSvg = computed(() => avatarObject.value?.toString())
 		color: inherit;
 	}
 
-	&__small {
+	&__medium {
 		height: 3rem;
 		line-height: 3rem;
 		font-size: 3rem;
+	}
+
+	&__small {
+		height: 2rem;
+		line-height: 2rem;
+		font-size: 2rem;
 	}
 }
 </style>

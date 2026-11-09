@@ -25,7 +25,10 @@
 			</router-link>
 			<div class="App__spacer" />
 			<div class="App__watcher">
-				<WatcherAvatar :data="watcher.avatar" size="small" to="/login" />
+				<WatcherAvatar :data="watcherStore.watcher.avatar" size="medium" to="/login" />
+			</div>
+			<div class="App__watcher--mobile">
+				<WatcherAvatar :data="watcherStore.watcher.avatar" size="small" to="/login" />
 			</div>
 			<DarkModeSwitch  />
 			<span class="App__version">v{{ appVersion }}</span>
@@ -43,11 +46,13 @@
 import MewviesLogo from '@/assets/img/logo.svg'
 import { appVersion } from '@/myenv'
 import { useUiStore } from '@/stores/ui'
+import { useWatcherStore } from '@/stores/watcher'
 import { mdiFormatColorText, mdiMovieOpen } from '@mdi/js'
 import { useHead } from '@unhead/vue'
 
 const ui = useUiStore()
-const watcher = ref(JSON.parse(localStorage.getItem('mewvies.watcher')!) as Watcher)
+const watcherStore = useWatcherStore()
+watcherStore.revalidate()
 
 useHead({
 	titleTemplate: (title) => !title ? 'Mewvies' : `${title} – Mewvies`
@@ -131,6 +136,9 @@ useHead({
 		justify-content: center;
 		margin-bottom: 1em;
 	}
+	.App__watcher--mobile {
+		display: none;
+	}
 
 	.c-DarkModeSwitch .c-MdiIcon {
 		color: inherit;
@@ -171,17 +179,22 @@ useHead({
 				color: var(--backdrop-contrast-color, var(--mew-default-contrast));
 				color: contrast-color(var(--backdrop-color, var(--mew-default-color)));
 				transition: color 1s ease;
+				margin: 0;
 			}
 		}
 
 		.c-DarkModeSwitch {
 			display: none;
 		}
-	}
 
-	.c-App__logo, .nav__linkText, .App__spacer, .App__version, .App_watcher {
-		color: var(--mew-menu-fg-color);
-		display: none;
+		.c-App__logo, .nav__linkText, .App__spacer, .App__version, .App__watcher {
+			color: var(--mew-menu-fg-color);
+			display: none;
+		}
+
+		.App__watcher--mobile {
+			display: flex;
+		}
 	}
 }
 </style>

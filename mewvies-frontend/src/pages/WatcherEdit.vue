@@ -33,9 +33,11 @@
 
 <script setup lang="ts">
 import watcherService from '@/services/watcher-service'
-import { useRouter } from 'vue-router'
+import { useUiStore } from '@/stores/ui'
+import { useWatcherStore } from '@/stores/watcher'
+import { useRoute, useRouter } from 'vue-router'
 
-const avatarSeed = ref(self.crypto.randomUUID())
+const avatarSeed = ref<string>(self.crypto.randomUUID())
 function newSeed() {
 	avatarSeed.value = self.crypto.randomUUID()
 }
@@ -46,7 +48,31 @@ const avatarData = computed(() => `${avatarStyleName.value}:${avatarSeed.value}`
 const watcher = ref<Partial<Watcher>>({})
 const form = useTemplateRef('form')
 
+const ui = useUiStore()
+const route = useRoute()
 const router = useRouter()
+const watcherStore = useWatcherStore()
+
+async function loadData() {
+	ui.loading = true
+	watcher.value = {}
+
+	const id = parseInt(route.params.id as string, 10)
+	if (id) {
+		const loaded = await watcherService.findById(id)
+		if (!loaded) {
+			console.warn('Could not find watcher with id', id)
+			return
+		}
+		watcher.value = loaded
+		avatarStyleName.value = watcher.value.avatar?.split(':')[0] ?? 'bottts-neutral'
+		avatarSeed.value = watcher.value.avatar?.split(':')[1] ?? self.crypto.randomUUID()
+	}
+	ui.loading = false
+}
+
+loadData()
+watch(route, loadData)
 
 async function saveWatcher() {
 	if (!form.value?.checkValidity()) {
@@ -57,7 +83,7 @@ async function saveWatcher() {
 	const isNew = watcher.value.id === undefined
 	watcher.value.id = await watcherService.save(watcher.value)
 	if (isNew) {
-		localStorage.setItem('mewvies.watcher', JSON.stringify(watcher.value))
+		watcherStore.selectWatcher(watcher.value as Watcher)
 		router.push('/')
 	} else {
 		router.push('/login')

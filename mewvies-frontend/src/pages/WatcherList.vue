@@ -30,9 +30,10 @@
 </template>
 
 <script setup lang="ts">
-// TODO: loading pane
-// TODO: layout
 import watcherService from '@/services/watcher-service'
+import { useUiStore } from '@/stores/ui'
+import { useWatcherStore } from '@/stores/watcher'
+import { useHead } from '@unhead/vue'
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
 
@@ -40,26 +41,35 @@ const isEdit = ref(false)
 const isDelete = ref(false)
 const watchers = ref<Watcher[]>([])
 
+const ui = useUiStore()
 const router = useRouter()
 const { t } = useI18n()
+const watcherStore = useWatcherStore()
+
+useHead({
+	title: t('watcher.list.who')
+})
 
 async function handleClick(watcher: Watcher) {
 	if (isEdit.value) {
 		// Handled by a regular link
 	} else if (isDelete.value) {
 		if (confirm(t('button.watcher.delete.confirm'))) {
+			ui.loading = true
 			await watcherService.delete(watcher)
 			isDelete.value = false
 			setup()
 		}
 	} else {
-		localStorage.setItem('mewvies.watcher', JSON.stringify(watcher))
+		watcherStore.selectWatcher(watcher)
 		router.push('/')
 	}
 }
 
 async function setup() {
+	ui.loading = true
 	watchers.value = await watcherService.findAll()
+	ui.loading = false
 }
 
 setup()
@@ -75,6 +85,7 @@ setup()
 		display: flex;
 		gap: 2em;
 		flex-direction: row;
+		flex-wrap: wrap;
 		justify-content: center;
 		margin-top: 4em;
 

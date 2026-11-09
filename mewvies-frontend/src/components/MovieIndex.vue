@@ -113,28 +113,31 @@ const { filters, filteredMovieList } = storeToRefs(movieFilters)
 const { resetFilters } = movieFilters
 
 const ITEMS_PER_PAGE = 10
-const scrollable = ref(document.getElementById('main'))
 const infinitePage = ref([] as Movie[])
 const canLoadMore = computed(() => infinitePage.value.length < filteredMovieList.value.length)
-if (props.type === 'image') {
-	const { reset } = useInfiniteScroll(scrollable,
-		() => {
-			const toAdd: Movie[] = filteredMovieList.value.slice(infinitePage.value.length, infinitePage.value.length + ITEMS_PER_PAGE)
-			if (toAdd?.length) {
-				infinitePage.value.push(...toAdd)
-			}
-		},
-		{
-			distance: 600, // Must be greater than the height of a card
-			canLoadMore: () => canLoadMore.value
-		}
-	)
+onMounted(() => {
+	const scrollable = ref(document.getElementById('main'))
 
-	watch(filteredMovieList, () => {
-		infinitePage.value = []
-		reset()
-	})
-}
+	if (props.type === 'image') {
+		const { reset } = useInfiniteScroll(scrollable,
+			() => {
+				const toAdd: Movie[] = filteredMovieList.value.slice(infinitePage.value.length, infinitePage.value.length + ITEMS_PER_PAGE)
+				if (toAdd?.length) {
+					infinitePage.value.push(...toAdd)
+				}
+			},
+			{
+				distance: 600, // Must be greater than the height of a card
+				canLoadMore: () => canLoadMore.value
+			}
+		)
+
+		watch(filteredMovieList, () => {
+			infinitePage.value = []
+			reset()
+		})
+	}
+})
 
 </script>
 
@@ -149,6 +152,7 @@ if (props.type === 'image') {
 @media screen and (max-width: 450px) {
 	.c-MovieIndex__filterBtn {
 		bottom: 4em;
+		position: absolute;
 	}
 }
 
@@ -169,6 +173,7 @@ if (props.type === 'image') {
 .c-MovieIndex__fieldGroup {
 	display: flex;
 	align-items: center;
+	flex-wrap: wrap;
 	gap: 1em;
 }
 
