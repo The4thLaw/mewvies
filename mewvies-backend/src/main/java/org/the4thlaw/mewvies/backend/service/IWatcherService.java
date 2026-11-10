@@ -1,5 +1,8 @@
 package org.the4thlaw.mewvies.backend.service;
 
+import java.util.List;
+import java.util.Map;
+
 import org.the4thlaw.mewvies.backend.exception.NoSuchWatcherException;
 import org.the4thlaw.mewvies.backend.model.Watcher;
 
@@ -44,4 +47,46 @@ public interface IWatcherService {
 	 * @throws NoSuchWatcherException if the watcher isn't found.
 	 */
 	void delete(long id);
+
+	/**
+	 * Gets the watch list for all watchers.
+	 */
+	Map<Long, List<Long>> getWatchList();
+
+	/**
+	 * Adds a movie to a watcher's watch list.
+	 * 
+	 * @param watcherId The watcher ID
+	 * @param movieId The movie ID
+	 */
+	void addToWatchList(long watcherId, long movieId);
+
+	/**
+	 * Removes a movie from a watcher's watch list.
+	 * 
+	 * @param watcherId The watcher ID
+	 * @param movieId The movie ID
+	 */
+	void removeFromWatchList(long watcherId, long movieId);
+
+	/**
+	 * Gets the favourites for all watchers.
+	 */
+	Map<Long, List<Long>> getFavourites();
+
+	/**
+	 * Adds a movie to a watcher's favourites.
+	 * 
+	 * @param watcherId The watcher ID
+	 * @param movieId The movie ID
+	 */
+	void addToFavourites(long watcherId, long movieId);
+
+	/**
+	 * Removes a movie from a watcher's favourites.
+	 * 
+	 * @param watcherId The watcher ID
+	 * @param movieId The movie ID
+	 */
+	void removeFromFavourites(long watcherId, long movieId);
 }

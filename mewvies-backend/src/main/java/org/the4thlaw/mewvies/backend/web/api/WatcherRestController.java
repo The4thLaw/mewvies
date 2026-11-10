@@ -1,5 +1,8 @@
 package org.the4thlaw.mewvies.backend.web.api;
 
+import java.util.List;
+import java.util.Map;
+
 import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -49,5 +52,63 @@ public class WatcherRestController {
 	@DeleteMapping(value = "/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
 	public void deleteWatcher(@PathVariable("id") Long id) {
 		service.delete(id);
+	}
+
+	/**
+	 * Gets the watch list for all watchers.
+	 */
+	public Map<Long, List<Long>> getWatchList() {
+		return service.getWatchList();
+	}
+
+	/**
+	 * Adds a movie to a watcher's watch list.
+	 * 
+	 * @param watcherId The watcher ID
+	 * @param movieId The movie ID
+	 */
+	@PostMapping("/{watcher}/watch-list")
+	public void addToWatchList(@PathVariable("watcher") long watcherId, @RequestBody long movieId) {
+		service.addToWatchList(watcherId, movieId);
+	}
+
+	/**
+	 * Removes a movie from a watcher's watch list.
+	 * 
+	 * @param watcherId The watcher ID
+	 * @param movieId The movie ID
+	 */
+	@DeleteMapping("/{watcher}/watch-list/{movie}")
+	public void removeFromWatchList(@PathVariable("watcher") long watcherId, @PathVariable("movie") long movieId) {
+		service.removeFromWatchList(watcherId, movieId);
+	}
+
+	/**
+	 * Gets the favourites for all watchers.
+	 */
+	public Map<Long, List<Long>> getFavourites() {
+		return service.getFavourites();
+	}
+
+	/**
+	 * Adds a movie to a watcher's favourites.
+	 * 
+	 * @param watcherId The watcher ID
+	 * @param movieId The movie ID
+	 */
+	@PostMapping("/{watcher}/favourites")
+	public void addToFavourites(@PathVariable("watcher") long watcherId, @RequestBody long movieId) {
+		service.addToFavourites(watcherId, movieId);
+	}
+
+	/**
+	 * Removes a movie from a watcher's favourites.
+	 * 
+	 * @param watcherId The watcher ID
+	 * @param movieId The movie ID
+	 */
+	@DeleteMapping("/{watcher}/favourites/{movie}")
+	public void removeFromFavourites(@PathVariable("watcher") long watcherId, @PathVariable("movie") long movieId) {
+		service.removeFromFavourites(watcherId, movieId);
 	}
 }

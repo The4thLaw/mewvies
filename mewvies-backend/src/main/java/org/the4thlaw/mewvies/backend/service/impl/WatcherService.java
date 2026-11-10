@@ -1,6 +1,9 @@
 package org.the4thlaw.mewvies.backend.service.impl;
 
+import java.util.List;
+import java.util.Map;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
@@ -8,6 +11,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import org.the4thlaw.mewvies.backend.exception.NoSuchWatcherException;
 import org.the4thlaw.mewvies.backend.model.Watcher;
+import org.the4thlaw.mewvies.backend.model.WatcherMovie;
 import org.the4thlaw.mewvies.backend.repo.IWatcherRepo;
 import org.the4thlaw.mewvies.backend.service.IWatcherService;
 
@@ -50,5 +54,48 @@ public class WatcherService implements IWatcherService {
 	public void delete(long id) {
 		assertWatcherExists(id);
 		repo.deleteById(id);
+	}
+
+	private static Map<Long, List<Long>> toWatcherList(List<WatcherMovie> raw) {
+		return raw.stream()
+				.collect(Collectors.groupingBy(WatcherMovie::getWatcherId,
+						Collectors.mapping(WatcherMovie::getMovieId,
+								Collectors.toList())));
+	}
+
+	@Override
+	public Map<Long, List<Long>> getWatchList() {
+		List<WatcherMovie> raw = repo.getWatchList();
+		return toWatcherList(raw);
+	}
+
+	@Override
+	@Transactional(readOnly = false, rollbackFor = Exception.class)
+	public void addToWatchList(long watcherId, long movieId) {
+		repo.addToWatchList(watcherId, movieId);
+	}
+
+	@Override
+	@Transactional(readOnly = false, rollbackFor = Exception.class)
+	public void removeFromWatchList(long watcherId, long movieId) {
+		repo.removeFromWatchList(watcherId, movieId);
+	}
+
+	@Override
+	public Map<Long, List<Long>> getFavourites() {
+		List<WatcherMovie> raw = repo.getFavourites();
+		return toWatcherList(raw);
+	}
+
+	@Override
+	@Transactional(readOnly = false, rollbackFor = Exception.class)
+	public void addToFavourites(long watcherId, long movieId) {
+		repo.addToFavourites(watcherId, movieId);
+	}
+
+	@Override
+	@Transactional(readOnly = false, rollbackFor = Exception.class)
+	public void removeFromFavourites(long watcherId, long movieId) {
+		repo.removeFromFavourites(watcherId, movieId);
 	}
 }
