@@ -66,10 +66,6 @@
 					<b-checkbox v-model="movie.subtitled">{{ $t('field.movie.versions.value.subtitled') }}</b-checkbox>
 				</b-field>
 
-				<b-field>
-					<b-checkbox v-model="movie.viewed">{{ $t('field.movie.viewed') }}</b-checkbox>
-				</b-field>
-
 				<b-field :label="$t('field.movie.comment')">
 					<b-input v-model="movie.comment" />
 				</b-field>

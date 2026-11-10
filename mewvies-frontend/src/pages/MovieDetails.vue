@@ -77,8 +77,9 @@
 				<div class="v-MovieDetails__field">
 					<label>{{ $t('field.movie.viewed') }}</label>
 					<div class="v-MovieDetails__value">
-						<span v-if="movie.viewed">{{ $t('field.movie.viewed.value.true') }}</span>
-						<span v-if="!movie.viewed">{{ $t('field.movie.viewed.value.false') }}</span>
+						<!--TODO: reimplement this based on the watch list-->
+						<!--<span v-if="movie.viewed">{{ $t('field.movie.viewed.value.true') }}</span>
+						<span v-if="!movie.viewed">{{ $t('field.movie.viewed.value.false') }}</span>-->
 					</div>
 				</div>
 

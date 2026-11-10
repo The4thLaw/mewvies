@@ -94,9 +94,10 @@ export const useMovieFilters = defineStore('filters', () => {
 			if (f.subtitled && !movie.subtitled) {
 				return false
 			}
-			if (f.viewed && movie.viewed) {
+			// TODO: reimplement this based on the watch list
+			/*if (f.viewed && movie.viewed) {
 				return false
-			}
+			}*/
 			if (!availableMedia.value.includes(movie.medium)) {
 				return false
 			}

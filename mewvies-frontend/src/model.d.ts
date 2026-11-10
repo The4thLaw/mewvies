@@ -13,7 +13,6 @@ interface Movie {
 	originalVersion: boolean
 	translated: boolean
 	subtitled: boolean
-	viewed: boolean
 	comment?: string
 	loanedTo?: string
 	loanDate?: Date
