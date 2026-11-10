@@ -12,9 +12,10 @@ import org.the4thlaw.common.dao.impl.BaseDatabaseDao;
 public class MovieDbDao extends BaseDatabaseDao {
 
 	protected MovieDbDao(EntityManager entityManager, DataSource dataSource) {
-		super("flyway_schema_history", new String[] { "movies" },
+		super("flyway_schema_history", new String[] { "movies", "watchers" },
 				new String[]
-				{ "app_settings" }, entityManager, dataSource);
+				{ "app_settings", "watchers_favourite_movies", "watchers_watch_list" },
+				entityManager, dataSource);
 	}
 
 }

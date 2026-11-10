@@ -12,10 +12,14 @@ import org.springframework.transaction.annotation.Transactional;
 import org.the4thlaw.common.dao.IDatabaseDao;
 import org.the4thlaw.commons.exception.CommonException;
 import org.the4thlaw.commons.services.exporting.BaseXmlExporter;
+import org.the4thlaw.commons.services.exporting.ManyToManyRelation;
 import org.the4thlaw.commons.services.io.IDirectoryService;
 
 @Component
 public class XmlExporter extends BaseXmlExporter {
+	private static final String READER_KEY = "WATCHER_ID";
+	private static final String SERIES_KEY = "MOVIE_ID";
+
 	public XmlExporter(IDatabaseDao databaseDao, IDirectoryService directoryService,
 			@Value("${mewvies.application.version}") String version) {
 		super("Mewvies", version, "mea", directoryService, databaseDao);
@@ -32,5 +36,10 @@ public class XmlExporter extends BaseXmlExporter {
 	protected void exportModels(XMLStreamWriter xsw) throws XMLStreamException {
 		exportModel(xsw, "settings", "setting", "APP_SETTINGS");
 		exportModel(xsw, "movies", "movie", "MOVIES");
+		exportModel(xsw, "watchers", "watcher", "WATCHERS",
+				new ManyToManyRelation("favourite-movies", "favourite-movie", READER_KEY, SERIES_KEY,
+						databaseDao.getRawRecords("WATCHERS_FAVOURITE_MOVIES")),
+				new ManyToManyRelation("watch-list", "to-watch", READER_KEY, SERIES_KEY,
+						databaseDao.getRawRecords("WATCHERS_WATCH_LIST")));
 	}
 }
