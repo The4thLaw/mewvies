@@ -11,7 +11,7 @@
 					:closable="false"
 				>
 					{{ $t('tmdb.info.getKey') }}<br>
-					<a href="https://www.themoviedb.org/settings/api" target="_blank">https://www.themoviedb.org/settings/api</a>
+					<a href="https://www.themoviedb.org/settings/api" class="link" target="_blank">https://www.themoviedb.org/settings/api</a>
 				</b-notification>
 
 				<b-field :label="$t('manage.settings.colorMode')">

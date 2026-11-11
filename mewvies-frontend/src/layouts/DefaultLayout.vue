@@ -113,7 +113,11 @@ useHead({
 		align-items: center;
 		margin-top: 1.5em;
 		margin-right: 2em;
-		text-decoration-color: var(--backdrop-color, var(--mew-default-color));
+		text-decoration-line: none;
+
+		&:hover {
+			text-decoration-line: underline;
+		}
 
 		.c-MdiIcon {
 			height: 16px;

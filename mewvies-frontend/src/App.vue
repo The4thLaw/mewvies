@@ -69,10 +69,6 @@ const layout = computed(() => route.meta.layout ?? DefaultLayout)
 		.loading-overlay {
 			--bulma-loading-background: rgba(50, 50, 50, 0.5);
 		}
-		.file.is-primary {
-			--bulma-file-name-color-l: 100%;
-			--bulma-file-cta-color-l: 100%;
-		}
 	}
 }
 
@@ -111,10 +107,6 @@ html.mew-prefers-dark-mode {
 	.loading-overlay {
 		--bulma-loading-background: rgba(50, 50, 50, 0.5);
 	}
-	.file.is-primary {
-		--bulma-file-name-color-l: 100%;
-		--bulma-file-cta-color-l: 100%;
-	}
 }
 
 :root {
@@ -126,6 +118,19 @@ html.mew-prefers-dark-mode {
 }
 html {
 	background: var(--mew-background-color);
+}
+
+.b-checkbox {
+	--bulma-checkbox-checkmark-color: white;
+}
+
+.datepicker {
+	--bulma-datepicker-today-border: solid 1px var(--mew-default-color);
+}
+
+.file.is-primary {
+	--bulma-file-name-color-l: 100%;
+	--bulma-file-cta-color-l: 100%;
 }
 
 .dialog {
@@ -156,9 +161,29 @@ a {
 	text-decoration: none;
 	text-decoration-skip-ink: auto;
 	color: var(--mew-secondary-color);
+}
 
-	&:not(.step-link):hover {
-		text-decoration: underline;
+a.link {
+	--link-color: var(--backdrop-color, var(--mew-default-color));
+	color: var(--mew-text-color);
+	text-decoration-line: underline;
+	text-decoration-color: var(--link-color);
+
+	// Style inspired by https://css-tricks.com/cool-hover-effects-using-background-properties/
+	background: linear-gradient(var(--link-color) 0 0) var(--p, 0) / var(--p, 0) no-repeat;
+	transition: .3s, background-position 0s;
+
+	&:hover {
+		--p: 100%;
+		color: contrast-color(var(--link-color));
+	}
+
+	.notification & {
+		color: inherit;
+
+		&:hover {
+			color: contrast-color(var(--link-color));
+		}
 	}
 }
 

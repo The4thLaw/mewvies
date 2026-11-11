@@ -72,8 +72,10 @@ watch(() => settingsStore.settings.colorMode, setCardTextColor)
 </script>
 
 <style lang="scss">
-a.c-MovieCard:hover {
-	text-decoration: none;
+#main {
+	a.c-MovieCard {
+		text-decoration: none;
+	}
 }
 
 .c-MovieCard {

@@ -143,7 +143,7 @@
 					<label>{{ $t('field.movie.otherTrailers') }}</label>
 					<ul>
 						<li v-for="t in otherTrailers" :key="t.key">
-							<a :href="`https://www.youtube.com/watch?v=${t.key}`" target="_blank">
+							<a :href="`https://www.youtube.com/watch?v=${t.key}`" class="link" target="_blank">
 								{{ t.name }}
 							</a>
 						</li>
