@@ -7,7 +7,7 @@
 <script setup lang="ts">
 import {
 	mdiAlert, mdiAutorenew,
-	mdiCalendarToday, mdiChevronLeft, mdiChevronRight, mdiCloseCircle, mdiCogs, mdiExport,
+	mdiCalendarToday, mdiChevronLeft, mdiChevronRight, mdiCloseCircle, mdiCogs, mdiDotsVertical, mdiExport,
 	mdiFile, mdiFilter, mdiImport, mdiInformation, mdiMinus, mdiPlus, mdiStar
 } from '@mdi/js'
 
@@ -34,6 +34,7 @@ const icons: Record<string, string> = {
 	'chevron-right': mdiChevronRight,
 	'close-circle': mdiCloseCircle,
 	'cogs': mdiCogs,
+	'dots-vertical': mdiDotsVertical,
 	'export': mdiExport,
 	'file': mdiFile,
 	'filter': mdiFilter,
@@ -43,6 +44,7 @@ const icons: Record<string, string> = {
 	'plus': mdiPlus,
 	'star': mdiStar
 }
+
 
 const svgPath = computed(() => {
 	if (props.path) {
@@ -69,6 +71,10 @@ const svgPath = computed(() => {
 	.datepicker & {
 		height: 24px;
 		color: var(--mew-default-color);
+	}
+
+	.dropdown-item &, .dropdown-menu .has-link & {
+		height: 22px;
 	}
 }
 </style>

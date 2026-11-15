@@ -34,6 +34,8 @@ interface Watcher {
 	avatar: string
 }
 
+type WatcherList = Record<number, number[]>
+
 interface Filters {
 	title: string
 	groupingName: string

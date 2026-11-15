@@ -24,6 +24,30 @@ class WatcherService {
 	delete(watcher: Watcher): Promise<void> {
 		return axios.delete(`${apiRoot}watchers/${watcher.id}`)
 	}
+
+	async loadFavourites(): Promise<WatcherList> {
+		return (await axios.get(`${apiRoot}watchers/favourites`)).data
+	}
+
+	addToFavourites(w: Watcher, m: Movie): Promise<void> {
+		return axios.post(`${apiRoot}watchers/${w.id}/favourites/${m.id}`)
+	}
+
+	removeFromFavourites(w: Watcher, m: Movie): Promise<void> {
+		return axios.delete(`${apiRoot}watchers/${w.id}/favourites/${m.id}`)
+	}
+
+	async loadWatchList(): Promise<WatcherList> {
+		return (await axios.get(`${apiRoot}watchers/watch-list`)).data
+	}
+
+	addToWatchList(w: Watcher, m: Movie): Promise<void> {
+		return axios.post(`${apiRoot}watchers/${w.id}/favourites/${m.id}`)
+	}
+
+	removeFromWatchList(w: Watcher, m: Movie): Promise<void> {
+		return axios.delete(`${apiRoot}watchers/${w.id}/favourites/${m.id}`)
+	}
 }
 
 export default new WatcherService()

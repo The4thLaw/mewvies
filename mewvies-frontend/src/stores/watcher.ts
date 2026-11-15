@@ -2,10 +2,15 @@ import watcherService from '@/services/watcher-service'
 import { defineStore } from 'pinia'
 import { useRouter } from 'vue-router'
 
+type ParsedWatcherList = Record<number, Set<number>>
+
 export const useWatcherStore = defineStore('watcher', () => {
 	const router = useRouter()
 
 	const watcher = ref({} as Watcher)
+	const watchers = ref<Watcher[]>([])
+	const favourites = ref<ParsedWatcherList>({})
+	const watchList = ref<ParsedWatcherList>({})
 
 	const fromLocalStorage = JSON.parse(localStorage.getItem('mewvies.watcher') ?? '{}')
 	if (!fromLocalStorage?.id) {
@@ -18,6 +23,7 @@ export const useWatcherStore = defineStore('watcher', () => {
 		try {
 			const loaded = await watcherService.findById(watcher.value.id)
 			watcher.value = loaded
+			loadWatchers()
 		} catch (e: any) {
 			console.warn('Watcher from local storage is no longer valid, requesting new selection')
 			router.push('/login')
@@ -30,5 +36,51 @@ export const useWatcherStore = defineStore('watcher', () => {
 		revalidate()
 	}
 
-	return { watcher, revalidate, selectWatcher }
+	async function loadWatchers() {
+		watchers.value = await watcherService.findAll()
+		favourites.value = toParsedWatcherList(await watcherService.loadFavourites())
+		watchList.value = toParsedWatcherList(await watcherService.loadWatchList())
+	}
+
+	function toParsedWatcherList(wl: WatcherList): ParsedWatcherList {
+		const ret: ParsedWatcherList = {}
+		for (const w in wl) {
+			if (wl[w]?.length) {
+				ret[w] = new Set(wl[w])
+			}
+		}
+		console.log('parsed', {wl, ret})
+		return ret
+	}
+
+	async function addToFavourites(m: Movie) {
+		await watcherService.addToFavourites(watcher.value, m)
+		addTo(favourites, m)
+	}
+
+	async function addToWatchList(m: Movie) {
+		await watcherService.addToWatchList(watcher.value, m)
+		addTo(watchList, m)
+	}
+
+	function addTo(list: Ref<ParsedWatcherList>, m: Movie) {
+		if (list.value[watcher.value.id] === undefined) {
+			list.value[watcher.value.id] = new Set()
+		}
+		list.value[watcher.value.id]!.add(m.id)
+	}
+
+	function isFavouriteOfCurrentWatcher(m: Movie): boolean {
+		return isInList(favourites, m)
+	}
+
+	function isInList(list: Ref<ParsedWatcherList>, m: Movie): boolean {
+		return list.value[watcher.value.id]?.has(m.id) ?? false
+	}
+
+	return {
+		watcher, watchers, revalidate, selectWatcher,
+		addToFavourites, isFavouriteOfCurrentWatcher,
+		favourites, watchList
+	 }
 })

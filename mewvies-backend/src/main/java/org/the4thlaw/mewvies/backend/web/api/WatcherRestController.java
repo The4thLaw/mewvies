@@ -57,6 +57,7 @@ public class WatcherRestController {
 	/**
 	 * Gets the watch list for all watchers.
 	 */
+	@GetMapping("/watch-list")
 	public Map<Long, List<Long>> getWatchList() {
 		return service.getWatchList();
 	}
@@ -67,8 +68,8 @@ public class WatcherRestController {
 	 * @param watcherId The watcher ID
 	 * @param movieId The movie ID
 	 */
-	@PostMapping("/{watcher}/watch-list")
-	public void addToWatchList(@PathVariable("watcher") long watcherId, @RequestBody long movieId) {
+	@PostMapping(value = "/{watcher}/watch-list/{movie}", consumes = "*/*", produces = MediaType.APPLICATION_JSON_VALUE)
+	public void addToWatchList(@PathVariable("watcher") long watcherId, @PathVariable("movie") long movieId) {
 		service.addToWatchList(watcherId, movieId);
 	}
 
@@ -86,6 +87,7 @@ public class WatcherRestController {
 	/**
 	 * Gets the favourites for all watchers.
 	 */
+	@GetMapping("/favourites")
 	public Map<Long, List<Long>> getFavourites() {
 		return service.getFavourites();
 	}
@@ -96,8 +98,8 @@ public class WatcherRestController {
 	 * @param watcherId The watcher ID
 	 * @param movieId The movie ID
 	 */
-	@PostMapping("/{watcher}/favourites")
-	public void addToFavourites(@PathVariable("watcher") long watcherId, @RequestBody long movieId) {
+	@PostMapping(value = "/{watcher}/favourites/{movie}", consumes = "*/*", produces = MediaType.APPLICATION_JSON_VALUE)
+	public void addToFavourites(@PathVariable("watcher") long watcherId, @PathVariable("movie") long movieId) {
 		service.addToFavourites(watcherId, movieId);
 	}
 

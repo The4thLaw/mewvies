@@ -117,6 +117,7 @@ useHead({
 
 		&:hover {
 			text-decoration-line: underline;
+			text-decoration-color: var(--backdrop-color, var(--mew-default-color));
 		}
 
 		.c-MdiIcon {

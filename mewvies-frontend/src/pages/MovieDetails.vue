@@ -1,5 +1,43 @@
 <template>
 	<div ref="details">
+		<div v-if="movie?.id" class="v-MovieDetails__editMenu">
+			<b-dropdown position="is-bottom-left" aria-role="list">
+				<template #trigger>
+					<b-button icon-right="dots-vertical" />
+				</template>
+
+				<b-dropdown-item v-if="!watcherStore.isFavouriteOfCurrentWatcher(movie)" aria-role="listitem" @click="addToFavourites">
+					<MdiIcon :path="mdiHeart" />
+					{{ $t('button.movie.addFavourite') }}
+				</b-dropdown-item>
+				<b-dropdown-item v-else aria-role="listitem" @click="addToFavourites">
+					<MdiIcon :path="mdiHeart" />
+					{{ $t('button.movie.removeFavourite') }}
+				</b-dropdown-item>
+
+				<b-dropdown-item aria-role="listitem" @click="deleteMovie">
+					<MdiIcon :path="mdiEye" />
+					{{ $t('button.movie.addWatch') }}
+				</b-dropdown-item>
+				<b-dropdown-item aria-role="listitem" @click="deleteMovie">
+					<MdiIcon :path="mdiEye" />
+					{{ $t('button.movie.removeWatch') }}
+				</b-dropdown-item>
+
+				<b-dropdown-item has-link aria-role="listitem">
+					<router-link :to="`/movies/${movie.id}/edit`" >
+						<MdiIcon :path="mdiPencil" />
+						{{ $t('button.movie.edit') }}
+					</router-link>
+				</b-dropdown-item>
+
+				<b-dropdown-item aria-role="listitem" @click="deleteMovie">
+					<MdiIcon :path="mdiDelete" />
+					{{ $t('button.movie.delete') }}
+				</b-dropdown-item>
+			</b-dropdown>
+
+		</div>
 		<div class="v-MovieDetails" v-if="movie">
 			<figure>
 				<img
@@ -156,14 +194,6 @@
 				<router-link v-if="movie.previous" :to="`/movies/${movie.previous.id}/view`"
 					:title="$t('button.nav.previous')"><MdiIcon :path="mdiArrowLeft" /></router-link>
 			</div>
-			<div class="v-MovieDetails__buttons">
-				<router-link :to="`/movies/${movie.id}/edit`" :title="$t('button.movie.edit')">
-					<MdiIcon :path="mdiPencil" />
-				</router-link>
-				<span :title="$t('button.movie.delete')" class="v-MovieDetails__deleteLink" @click="deleteMovie">
-					<MdiIcon :path="mdiDelete" />
-				</span>
-			</div>
 			<div class="v-MovieDetails__nextLink">
 				<router-link v-if="movie.next" :to="`/movies/${movie.next.id}/view`"
 					:title="$t('button.nav.next')"><MdiIcon :path="mdiArrowRight" /></router-link>
@@ -178,8 +208,9 @@ import { contextRoot } from '@/myenv'
 import { useTmdb } from '@/services/tmdb'
 import { useMovieStore } from '@/stores/movies'
 import { useSettingsStore } from '@/stores/settings'
+import { useWatcherStore } from '@/stores/watcher'
 import type { MovieCredits, MovieDetails, TVAggregateCredits, TVSeriesDetails, VideoItem } from '@lorenzopant/tmdb'
-import { mdiArrowLeft, mdiArrowRight, mdiDelete, mdiMovieOpen, mdiPencil } from '@mdi/js'
+import { mdiArrowLeft, mdiArrowRight, mdiDelete, mdiEye, mdiHeart, mdiMovieOpen, mdiPencil } from '@mdi/js'
 import { useHead } from '@unhead/vue'
 import { useSwipe } from '@vueuse/core'
 import { storeToRefs } from 'pinia'
@@ -283,6 +314,7 @@ const directors = computed(() => {
 
 const route = useRoute()
 const movieStore = useMovieStore()
+const watcherStore = useWatcherStore()
 
 watch(() => movieStore.indexedMovies, loadData)
 
@@ -372,6 +404,11 @@ useSwipe(swipeTarget, {
 	},
 })
 
+
+async function addToFavourites() {
+	return watcherStore.addToFavourites(movie.value!)
+}
+
 async function deleteMovie() {
 	if (movie.value && confirm(t('button.movie.delete.confirm'))) {
 		await movieStore.deleteMovie(movie.value)
@@ -442,6 +479,21 @@ body {
 		}
 	}
 
+	&__editMenu {
+		float: right;
+
+		.dropdown-trigger button {
+			background-color: var(--backdrop-color, var(--mew-default-color));
+			color: contrast-color(var(--backdrop-color, var(--mew-default-color)));
+		}
+
+		.dropdown-item, .has-link {
+			display: flex;
+			gap: .5em;
+			align-items: center;
+		}
+	}
+
 	&__defaultCover {
 		color: #999;
 		font-size: 500%;
@@ -482,10 +534,6 @@ body {
 		line-height: 1.35;
 	}
 
-	&__deleteLink {
-		cursor: pointer;
-	}
-
 	&__navigation {
 		margin-top: 1em;
 		display: flex;
@@ -520,11 +568,6 @@ body {
 
 		.v-MovieDetails__nextLink {
 			text-align: right;
-		}
-
-		.v-MovieDetails__buttons {
-			display: flex;
-			justify-content: space-around;
 		}
 	}
 
