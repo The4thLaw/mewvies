@@ -42,11 +42,11 @@ class WatcherService {
 	}
 
 	addToWatchList(w: Watcher, m: Movie): Promise<void> {
-		return axios.post(`${apiRoot}watchers/${w.id}/favourites/${m.id}`)
+		return axios.post(`${apiRoot}watchers/${w.id}/watch-list/${m.id}`)
 	}
 
 	removeFromWatchList(w: Watcher, m: Movie): Promise<void> {
-		return axios.delete(`${apiRoot}watchers/${w.id}/favourites/${m.id}`)
+		return axios.delete(`${apiRoot}watchers/${w.id}/watch-list/${m.id}`)
 	}
 }
 
