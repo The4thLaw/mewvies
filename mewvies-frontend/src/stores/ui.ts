@@ -3,5 +3,11 @@ import { defineStore } from 'pinia'
 export const useUiStore = defineStore('ui', () => {
 	const loading = ref(false)
 
-	return { loading }
+	async function withLoading(callback: () => void) {
+		loading.value = true
+		await callback()
+		loading.value = false
+	}
+
+	return { loading, withLoading }
 })

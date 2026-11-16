@@ -6,20 +6,32 @@
 					<b-button icon-right="dots-vertical" />
 				</template>
 
-				<b-dropdown-item v-if="!watcherStore.isFavouriteOfCurrentWatcher(movie)" aria-role="listitem" @click="addToFavourites">
+				<b-dropdown-item
+					v-if="!watcherStore.isFavouriteOfCurrentWatcher(movie)" aria-role="listitem"
+					@click="watcherStore.addToFavourites(movie)"
+				>
 					<MdiIcon :path="mdiHeart" />
 					{{ $t('button.movie.addFavourite') }}
 				</b-dropdown-item>
-				<b-dropdown-item v-else aria-role="listitem" @click="addToFavourites">
+				<b-dropdown-item
+					v-else aria-role="listitem"
+					@click="watcherStore.removeFromFavourites(movie)"
+				>
 					<MdiIcon :path="mdiHeart" />
 					{{ $t('button.movie.removeFavourite') }}
 				</b-dropdown-item>
 
-				<b-dropdown-item aria-role="listitem" @click="deleteMovie">
+				<b-dropdown-item
+					v-if="!watcherStore.isInWatchListOfCurrentWatcher(movie)" aria-role="listitem"
+					@click="watcherStore.addToWatchList(movie)"
+				>
 					<MdiIcon :path="mdiEye" />
 					{{ $t('button.movie.addWatch') }}
 				</b-dropdown-item>
-				<b-dropdown-item aria-role="listitem" @click="deleteMovie">
+				<b-dropdown-item
+					v-else aria-role="listitem"
+					@click="watcherStore.removeFromWatchList(movie)"
+				>
 					<MdiIcon :path="mdiEye" />
 					{{ $t('button.movie.removeWatch') }}
 				</b-dropdown-item>
@@ -92,6 +104,8 @@
 
 				<blockquote v-if="movie.type === 'MOVIE' && tmdbMovieData?.tagline">{{ tmdbMovieData.tagline }}</blockquote>
 
+				<!-- TODO: favourite of -->
+
 				<div class="v-MovieDetails__field">
 					<label>{{ $t('field.movie.originalTitle') }}</label>
 					<div class="v-MovieDetails__value">{{ movie.originalTitle }}</div>
@@ -115,9 +129,9 @@
 				<div class="v-MovieDetails__field">
 					<label>{{ $t('field.movie.viewed') }}</label>
 					<div class="v-MovieDetails__value">
-						<!--TODO: reimplement this based on the watch list-->
-						<!--<span v-if="movie.viewed">{{ $t('field.movie.viewed.value.true') }}</span>
-						<span v-if="!movie.viewed">{{ $t('field.movie.viewed.value.false') }}</span>-->
+						<span>
+							{{ $t(`field.movie.viewed.value.${!watcherStore.isInWatchListOfCurrentWatcher(movie)}`) }}
+						</span>
 					</div>
 				</div>
 
@@ -208,6 +222,7 @@ import { contextRoot } from '@/myenv'
 import { useTmdb } from '@/services/tmdb'
 import { useMovieStore } from '@/stores/movies'
 import { useSettingsStore } from '@/stores/settings'
+import { useUiStore } from '@/stores/ui'
 import { useWatcherStore } from '@/stores/watcher'
 import type { MovieCredits, MovieDetails, TVAggregateCredits, TVSeriesDetails, VideoItem } from '@lorenzopant/tmdb'
 import { mdiArrowLeft, mdiArrowRight, mdiDelete, mdiEye, mdiHeart, mdiMovieOpen, mdiPencil } from '@mdi/js'
@@ -315,6 +330,7 @@ const directors = computed(() => {
 const route = useRoute()
 const movieStore = useMovieStore()
 const watcherStore = useWatcherStore()
+const ui = useUiStore()
 
 watch(() => movieStore.indexedMovies, loadData)
 
@@ -404,10 +420,6 @@ useSwipe(swipeTarget, {
 	},
 })
 
-
-async function addToFavourites() {
-	return watcherStore.addToFavourites(movie.value!)
-}
 
 async function deleteMovie() {
 	if (movie.value && confirm(t('button.movie.delete.confirm'))) {

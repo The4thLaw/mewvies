@@ -72,6 +72,10 @@
   "button.watcher.delete": "Supprimer",
   "button.watcher.delete.confirm": "Supprimer cette personne ?",
   "button.watcher.cancel": "Annuler",
+  "button.movie.addFavourite": "Ajouter aux favoris",
+  "button.movie.removeFavourite": "Retirer des favoris",
+  "button.movie.addWatch": "Marquer comme 'à voir'",
+  "button.movie.removeWatch": "Marquer comme vu",
 
   "button.grouping.add": "Ajouter",
   "button.grouping.cancel": "Annuler",

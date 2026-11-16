@@ -1,11 +1,13 @@
 import watcherService from '@/services/watcher-service'
 import { defineStore } from 'pinia'
 import { useRouter } from 'vue-router'
+import { useUiStore } from './ui'
 
 type ParsedWatcherList = Record<number, Set<number>>
 
 export const useWatcherStore = defineStore('watcher', () => {
 	const router = useRouter()
+	const ui = useUiStore()
 
 	const watcher = ref({} as Watcher)
 	const watchers = ref<Watcher[]>([])
@@ -53,14 +55,18 @@ export const useWatcherStore = defineStore('watcher', () => {
 		return ret
 	}
 
-	async function addToFavourites(m: Movie) {
-		await watcherService.addToFavourites(watcher.value, m)
-		addTo(favourites, m)
+	function addToFavourites(m: Movie): Promise<void> {
+		return ui.withLoading(async () => {
+			await watcherService.addToFavourites(watcher.value, m)
+			addTo(favourites, m)
+		})
 	}
 
-	async function addToWatchList(m: Movie) {
-		await watcherService.addToWatchList(watcher.value, m)
-		addTo(watchList, m)
+	async function addToWatchList(m: Movie): Promise<void> {
+		return ui.withLoading(async () => {
+			await watcherService.addToWatchList(watcher.value, m)
+			addTo(watchList, m)
+		})
 	}
 
 	function addTo(list: Ref<ParsedWatcherList>, m: Movie) {
@@ -70,8 +76,30 @@ export const useWatcherStore = defineStore('watcher', () => {
 		list.value[watcher.value.id]!.add(m.id)
 	}
 
+	async function removeFromFavourites(m: Movie): Promise<void> {
+		return ui.withLoading(async () => {
+			await watcherService.removeFromFavourites(watcher.value, m)
+			removeFrom(favourites, m)
+		})
+	}
+
+	async function removeFromWatchList(m: Movie): Promise<void> {
+		return ui.withLoading(async () => {
+			await watcherService.removeFromWatchList(watcher.value, m)
+			removeFrom(watchList, m)
+		})
+	}
+
+	function removeFrom(list: Ref<ParsedWatcherList>, m: Movie) {
+		list.value[watcher.value.id]?.delete(m.id)
+	}
+
 	function isFavouriteOfCurrentWatcher(m: Movie): boolean {
 		return isInList(favourites, m)
+	}
+
+	function isInWatchListOfCurrentWatcher(m: Movie): boolean {
+		return isInList(watchList, m)
 	}
 
 	function isInList(list: Ref<ParsedWatcherList>, m: Movie): boolean {
@@ -80,7 +108,8 @@ export const useWatcherStore = defineStore('watcher', () => {
 
 	return {
 		watcher, watchers, revalidate, selectWatcher,
-		addToFavourites, isFavouriteOfCurrentWatcher,
+		addToFavourites, removeFromFavourites, isFavouriteOfCurrentWatcher,
+		addToWatchList, removeFromWatchList, isInWatchListOfCurrentWatcher,
 		favourites, watchList
 	 }
 })
