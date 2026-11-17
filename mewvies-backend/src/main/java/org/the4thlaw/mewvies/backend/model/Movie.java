@@ -1,5 +1,6 @@
 package org.the4thlaw.mewvies.backend.model;
 
+import java.text.Normalizer;
 import java.util.Date;
 import java.util.Locale;
 
@@ -121,20 +122,27 @@ public class Movie {
 	@Column(name = "change_version")
 	private int version;
 
+	private static String normalize(String input) {
+		if (input == null) {
+			return null;
+		}
+		return Normalizer.normalize(input, Normalizer.Form.NFKD).replaceAll("\\p{M}", "");
+	}
+
 	public String getOrderString() {
 		StringBuilder sb = new StringBuilder();
 
 		if (StringUtils.isNotBlank(groupingName)) {
-			sb.append(groupingName)
+			sb.append(normalize(groupingName))
 					.append("_")
 					.append(String.format("%05d", groupingNumber))
 					.append("_");
 		}
 
 		if (StringUtils.isNotBlank(sortTitle)) {
-			sb.append(sortTitle);
+			sb.append(normalize(sortTitle));
 		} else {
-			sb.append(localTitle);
+			sb.append(normalize(localTitle));
 		}
 
 		sb.append("_")
