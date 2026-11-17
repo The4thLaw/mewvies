@@ -30,6 +30,7 @@ public class XmlHandler extends BaseXmlHandler<IDatabaseDao, RelationsHolder> {
 				break;
 			case "setting":
 				createLine("app_settings", attributes);
+				break;
 			case "favourite-movie":
 				relations.addWatcherFavourite(watcherId, attributes);
 				break;
