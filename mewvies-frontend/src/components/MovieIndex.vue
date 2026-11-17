@@ -57,7 +57,8 @@
 						</b-field>
 						<b-field :label="$t('field.movie.various')">
 							<b-checkbox v-model="filters.subtitled">{{ $t('field.movie.versions.value.subtitled') }}</b-checkbox>
-							<b-checkbox v-model="filters.viewed">{{ $t('field.movie.viewed.negate') }}</b-checkbox>
+							<b-checkbox v-model="filters.notViewed">{{ $t('field.movie.viewed.negate') }}</b-checkbox>
+							<b-checkbox v-model="filters.favourite">{{ $t('field.movie.favourite') }}</b-checkbox>
 						</b-field>
 						<div class="c-MovieIndex__actions">
 							<b-button type="is-primary" @click="showFilters = false">

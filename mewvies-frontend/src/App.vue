@@ -124,6 +124,13 @@ html {
 	--bulma-checkbox-checkmark-color: white;
 }
 
+.b-tooltip {
+	.tooltip-content {
+		--bulma-tooltip-color: contrast-color(var(--bulma-tooltip-background-color));
+		--bulma-tooltip-background-color: var(--backdrop-color, var(--mew-default-color));
+	}
+}
+
 .datepicker {
 	--bulma-datepicker-today-border: solid 1px var(--mew-default-color);
 }

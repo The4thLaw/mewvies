@@ -1,6 +1,7 @@
 import { useDebounceFn } from '@vueuse/core'
 import { defineStore } from 'pinia'
 import { useMovieStore } from './movies'
+import { useWatcherStore } from './watcher'
 
 // Inspired by vueUse but working on objects
 function refDebouncedDeep<T>(value: Ref<T>, ms: MaybeRefOrGetter<number> = 300): Ref<T> {
@@ -23,7 +24,8 @@ const DEFAULT_FILTERS: Filters = {
 	minYear: undefined,
 	maxYear: undefined,
 	subtitled: false,
-	viewed: false,
+	notViewed: false,
+	favourite: false,
 	mediumBD: true,
 	mediumDVD: true,
 	mediumDVDRip: false,
@@ -37,6 +39,7 @@ function getDefaultFilters() {
 
 export const useMovieFilters = defineStore('filters', () => {
 	const movieStore = useMovieStore()
+	const watcherStore = useWatcherStore()
 
 	const filters = ref<Filters>(getDefaultFilters())
 
@@ -94,10 +97,12 @@ export const useMovieFilters = defineStore('filters', () => {
 			if (f.subtitled && !movie.subtitled) {
 				return false
 			}
-			// TODO: reimplement this based on the watch list
-			/*if (f.viewed && movie.viewed) {
+			if (f.notViewed && !watcherStore.isInWatchListOfCurrentWatcher(movie)) {
 				return false
-			}*/
+			}
+			if (f.favourite && !watcherStore.isFavouriteOfCurrentWatcher(movie)) {
+				return false
+			}
 			if (!availableMedia.value.includes(movie.medium)) {
 				return false
 			}

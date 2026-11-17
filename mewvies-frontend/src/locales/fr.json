@@ -3,6 +3,8 @@
 
   "index.numMatches": "{0} films correspondants aux critères",
 
+  "field.movie.favouriteOf": "Un favori de",
+  "field.movie.favourite": "Favori",
   "field.movie.localTitle": "Titre",
   "field.movie.originalTitle": "Titre original",
   "field.movie.sortTitle": "Titre pour le tri",

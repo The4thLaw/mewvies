@@ -3,8 +3,14 @@
 		<div v-if="coverUrl"
 			:style="`background-color: ${coverColorOpaque}; background-image: image-set(url(${coverUrl}&w=200) 1x, url(${coverUrl}&w=400) 2x)`"
 			class="c-MovieCard__cover">
+			<div v-if="watcherStore.isFavouriteOfCurrentWatcher(movie)" class="c-MovieCard__favouriteFlag">
+				<MdiIcon :path="mdiHeart"  />
+			</div>
 		</div>
 		<div v-else class="c-MovieCard__defaultCover">
+			<div v-if="watcherStore.isFavouriteOfCurrentWatcher(movie)" class="c-MovieCard__favouriteFlag">
+				<MdiIcon :path="mdiHeart"  />
+			</div>
 			<MdiIcon :path="mdiMovieOpen" />
 		</div>
 		<legend :style="`color: ${cardTextColor}`">
@@ -19,12 +25,15 @@
 import { minutesToHM } from '@/helpers/time'
 import { contextRoot } from '@/myenv'
 import { useSettingsStore } from '@/stores/settings'
-import { mdiMovieOpen } from '@mdi/js'
+import { useWatcherStore } from '@/stores/watcher'
+import { mdiHeart, mdiMovieOpen } from '@mdi/js'
 import { useMediaQuery } from '@vueuse/core'
 import ColorContrastChecker from 'color-contrast-checker'
 import hexToRgba from 'hex-to-rgba'
 
 const DESIRED_CONTRAST_LEVEL = 2.6
+
+const watcherStore = useWatcherStore()
 
 const props = defineProps<{
 	movie: Movie
@@ -126,6 +135,12 @@ watch(() => settingsStore.settings.colorMode, setCardTextColor)
 	}
 }
 
+.c-MovieCard__favouriteFlag {
+	float: right;
+	margin-top: 0.5em;
+	margin-right: 0.5em;
+}
+
 .c-MovieCard.c-MovieCard--skeleton {
 	min-height: 280px;
 	height: initial;
@@ -138,12 +153,19 @@ watch(() => settingsStore.settings.colorMode, setCardTextColor)
 	text-align: center;
 	width: var(--mew-movie-card-width);
 	display: flex;
+	position: relative;
 	flex-direction: column;
 	justify-content: space-around;
 	background: var(--mew-menu-bg-color);
 
-	.c-MdiIcon {
+	> .c-MdiIcon {
 		height: 96px;
+	}
+
+	.c-MovieCard__favouriteFlag {
+		position: absolute;
+		top: 0;
+		right: 0;
 	}
 }
 </style>

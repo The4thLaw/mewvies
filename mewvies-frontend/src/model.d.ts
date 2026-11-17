@@ -44,7 +44,8 @@ interface Filters {
 	minYear?: number
 	maxYear?: number
 	subtitled: boolean
-	viewed: boolean
+	notViewed: boolean
+	favourite: boolean
 	mediumBD: boolean
 	mediumDVD: boolean
 	mediumDVDRip: boolean

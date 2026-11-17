@@ -1,6 +1,7 @@
 import watcherService from '@/services/watcher-service'
 import { defineStore } from 'pinia'
 import { useRouter } from 'vue-router'
+import { useMovieFilters } from './filters'
 import { useUiStore } from './ui'
 
 type ParsedWatcherList = Record<number, Set<number>>
@@ -8,6 +9,7 @@ type ParsedWatcherList = Record<number, Set<number>>
 export const useWatcherStore = defineStore('watcher', () => {
 	const router = useRouter()
 	const ui = useUiStore()
+	const filters = useMovieFilters()
 
 	const watcher = ref({} as Watcher)
 	const watchers = ref<Watcher[]>([])
@@ -36,6 +38,7 @@ export const useWatcherStore = defineStore('watcher', () => {
 		watcher.value = w
 		localStorage.setItem('mewvies.watcher', JSON.stringify(w))
 		revalidate()
+		filters.resetFilters()
 	}
 
 	async function loadWatchers() {
@@ -51,7 +54,6 @@ export const useWatcherStore = defineStore('watcher', () => {
 				ret[w] = new Set(wl[w])
 			}
 		}
-		console.log('parsed', {wl, ret})
 		return ret
 	}
 
@@ -102,14 +104,28 @@ export const useWatcherStore = defineStore('watcher', () => {
 		return isInList(watchList, m)
 	}
 
-	function isInList(list: Ref<ParsedWatcherList>, m: Movie): boolean {
-		return list.value[watcher.value.id]?.has(m.id) ?? false
+	function isInList(list: Ref<ParsedWatcherList>, m: Movie, w?: Watcher): boolean {
+		if (w === undefined) {
+			w = watcher.value
+		}
+		return list.value[w.id]?.has(m.id) ?? false
+	}
+
+	function watchersWhoFavourited(m: Movie) {
+		const ret: Watcher[] = []
+		for (const w of watchers.value) {
+			if (isInList(favourites, m, w)) {
+				ret.push(w)
+			}
+		}
+		return ret.sort((w1, w2) => w1.name.localeCompare(w2.name))
 	}
 
 	return {
 		watcher, watchers, revalidate, selectWatcher,
 		addToFavourites, removeFromFavourites, isFavouriteOfCurrentWatcher,
 		addToWatchList, removeFromWatchList, isInWatchListOfCurrentWatcher,
-		favourites, watchList
+		favourites, watchList,
+		watchersWhoFavourited
 	 }
 })

@@ -104,7 +104,19 @@
 
 				<blockquote v-if="movie.type === 'MOVIE' && tmdbMovieData?.tagline">{{ tmdbMovieData.tagline }}</blockquote>
 
-				<!-- TODO: favourite of -->
+				<div
+					v-if="watcherStore.watchersWhoFavourited(movie).length"
+					class="v-MovieDetails__field v-MovieDetails__favourite"
+				>
+					<label>{{ $t('field.movie.favouriteOf') }}</label>
+					<div class="v-MovieDetails__value">
+						<b-tooltip
+							v-for="w in watcherStore.watchersWhoFavourited(movie)" :key="w.id"
+							:label="w.name">
+							<WatcherAvatar :data="w.avatar" size="small" />
+						</b-tooltip>
+					</div>
+				</div>
 
 				<div class="v-MovieDetails__field">
 					<label>{{ $t('field.movie.originalTitle') }}</label>
@@ -535,6 +547,11 @@ body {
 		label {
 			font-weight: bold;
 		}
+	}
+
+	&__favourite &__value {
+		display: flex;
+		gap: .5em;
 	}
 
 	&__value {
