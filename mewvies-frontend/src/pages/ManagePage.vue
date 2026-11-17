@@ -62,6 +62,7 @@ import { apiRoot } from '@/myenv'
 import { useMovieStore } from '@/stores/movies'
 import { useSettingsStore } from '@/stores/settings'
 import { useUiStore } from '@/stores/ui'
+import { useWatcherStore } from '@/stores/watcher'
 import { usePreferredDark } from '@vueuse/core'
 import axios from 'axios'
 import { useRouter } from 'vue-router'
@@ -71,6 +72,7 @@ const importFile = ref<File | null>(null)
 const exportForm = useTemplateRef<HTMLFormElement>('export-form')
 const router = useRouter()
 const movies = useMovieStore()
+const watcherStore = useWatcherStore()
 const ui = useUiStore();
 const settingsStore = useSettingsStore()
 const isBrowserDark = usePreferredDark()
@@ -106,6 +108,7 @@ async function importDb() {
 	} finally {
 		ui.loading = false
 		router.push('/')
+		watcherStore.revalidate()
 		settingsStore.load()
 		movies.loadMovies()
 	}
