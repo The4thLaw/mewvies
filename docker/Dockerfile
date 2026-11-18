@@ -1,0 +1,28 @@
+FROM maven:3.9-eclipse-temurin-17 AS mvn-build
+# Generate m2 settings with a secret and access to the GitHub packages
+RUN mkdir ~/.m2
+RUN --mount=type=secret,id=GITHUB_PKG_TOKEN \
+	export GITHUB_PKG_TOKEN=$(cat /run/secrets/GITHUB_PKG_TOKEN) && \
+	echo "<settings><servers><server><id>github-the4thlaw</id><username>The4thLaw</username><password>$GITHUB_PKG_TOKEN</password></server></servers></settings>" > ~/.m2/settings.xml
+# Copy the sources
+WORKDIR /mvn-app
+COPY . .
+# Run the build
+RUN mvn clean install -DskipTests
+
+FROM eclipse-temurin:17-jre-alpine
+RUN adduser -D mewvies
+USER mewvies
+WORKDIR /home/mewvies
+COPY --from=mvn-build /mvn-app/mewvies-backend/target/mewvies-backend-*.war ./
+COPY --from=mvn-build /mvn-app/mewvies-backend/target/legacy-h2-versions/* legacy-h2-versions/
+RUN mkdir data
+ENV LOG_LEVEL_CORE "INFO"
+ENV LOG_LEVEL_3RD_PARTY = "WARN"
+CMD java -Xmx512m \
+	-Dmewvies.data.directory=/home/mewvies/data \
+	-Dmewvies.logging.level.core=${LOG_LEVEL_CORE} \
+	-Dmewvies.logging.level.3rdParty=${LOG_LEVEL_3RD_PARTY} \
+	-jar mewvies-backend-*.war --server.port=8080
+
+EXPOSE 8080

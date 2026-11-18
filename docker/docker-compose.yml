@@ -1,0 +1,10 @@
+services:
+  mewvies:
+    image: the4thlaw/mewvies:latest
+    ports:
+      - 8080:8080
+    volumes:
+      - mewvies-data:/home/mewvies/data
+
+volumes:
+  mewvies-data:
