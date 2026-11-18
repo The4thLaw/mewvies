@@ -8,6 +8,12 @@
       "group": "build"
     },
     {
+      "label": "Maven clean install (skip tests)",
+      "type": "shell",
+      "command": "./mvnw -B clean install '-Dstyle.color=always' -DskipTests",
+      "group": "build"
+    },
+    {
       "label": "Maven install (skip tests, skip npm)",
       "type": "shell",
       "command": "./mvnw -B install '-Dstyle.color=always' -DskipTests -Dskip.npm",
