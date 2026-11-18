@@ -80,4 +80,18 @@
 		</pluginManagement>
 	</build>
 
+	<repositories>
+		<repository>
+			<id>github-the4thlaw</id>
+			<name>GitHub The4thLaw Maven Packages</name>
+			<url>https://maven.pkg.github.com/The4thLaw/*</url>
+			<releases>
+				<enabled>true</enabled>
+			</releases>
+			<snapshots>
+				<enabled>true</enabled>
+			</snapshots>
+		</repository>
+	</repositories>
+
 </project>
