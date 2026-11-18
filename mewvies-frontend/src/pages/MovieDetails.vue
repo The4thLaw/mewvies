@@ -91,8 +91,7 @@
 				</h2>
 				<h2 v-if="movie.type === 'TV' && (actualYear || (tmdbSeriesData?.number_of_episodes && tmdbSeriesData?.number_of_seasons))"
 					class="v-MovieDetails__details">
-					({{ actualYear }}
-					<template v-if="actualYear && (tmdbSeriesData?.number_of_episodes && tmdbSeriesData?.number_of_seasons)">,
+					({{ actualYear }}<template v-if="actualYear && (tmdbSeriesData?.number_of_episodes && tmdbSeriesData?.number_of_seasons)">,
 					</template>
 					<template v-if="tmdbSeriesData?.number_of_episodes && tmdbSeriesData?.number_of_seasons">
 						{{ $t('field.movie.episodesAndSeasons', {
