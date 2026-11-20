@@ -95,6 +95,7 @@ import { useHead } from '@unhead/vue'
 import { useInfiniteScroll } from '@vueuse/core'
 import { storeToRefs } from 'pinia'
 import { useI18n } from 'vue-i18n'
+import { useRoute } from 'vue-router'
 
 const { t } = useI18n()
 
@@ -112,10 +113,13 @@ const movieFilters = useMovieFilters()
 const ui = useUiStore()
 const { filters, filteredMovieList } = storeToRefs(movieFilters)
 const { resetFilters } = movieFilters
+const route = useRoute()
 
 const ITEMS_PER_PAGE = 10
 const infinitePage = ref([] as Movie[])
+// TODO: reset infinite on page change (covers -> scroll -> text -> covers)
 const canLoadMore = computed(() => infinitePage.value.length < filteredMovieList.value.length)
+
 onMounted(() => {
 	const scrollable = ref(document.getElementById('main'))
 
@@ -134,6 +138,11 @@ onMounted(() => {
 		)
 
 		watch(filteredMovieList, () => {
+			infinitePage.value = []
+			reset()
+		})
+
+		watch(route, () => {
 			infinitePage.value = []
 			reset()
 		})
