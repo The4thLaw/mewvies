@@ -12,7 +12,11 @@ Run
 
 ## Publishing
 
-TODO
+Run
+
+```
+./publish.sh
+```
 
 ## Running
 
