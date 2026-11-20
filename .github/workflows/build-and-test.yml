@@ -21,6 +21,12 @@ jobs:
         with:
           java-version: 17
           distribution: temurin
+      - name: Cache Maven packages
+        uses: actions/cache@v6.1.0
+        with:
+          path: ~/.m2
+          key: ${{ runner.os }}-m2-${{ hashFiles('**/pom.xml') }}
+          restore-keys: ${{ runner.os }}-m2
       - name: Configure Maven for GitHub packages
         uses: s4u/maven-settings-action@v4.0.0
         with:
@@ -28,13 +34,11 @@ jobs:
             [{
                 "id": "github-the4thlaw",
                 "username": "The4thLaw",
-                "password": "${{ secrets.T4L_PKG_TOKEN }}"
+                "password": "${{ secrets.T4L_PKG_TOKEN }}",
+                "repositoryOrigins": {
+                  "repositoryOrigin": "https://maven.pkg.github.com/"
+                }
             }]
-      - name: Cache Maven packages
-        uses: actions/cache@v6.1.0
-        with:
-          path: ~/.m2
-          key: ${{ runner.os }}-m2-${{ hashFiles('**/pom.xml') }}
-          restore-keys: ${{ runner.os }}-m2
+          githubServer: false
       - name: Build
         run: mvn -B clean verify
