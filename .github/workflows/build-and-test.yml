@@ -36,7 +36,7 @@ jobs:
             [{
                 "id": "github-the4thlaw",
                 "username": "The4thLaw",
-                "password": "${{ secrets.GITHUB_TOKEN }}",
+                "password": "${{ secrets.T4L_PKG_TOKEN }}",
                 "repositoryOrigins": {
                   "repositoryOrigin": "https://maven.pkg.github.com/"
                 }
