@@ -73,8 +73,8 @@ export const useMovieFilters = defineStore('filters', () => {
 			if (
 				f.title &&
 				!(
-					(movie.localTitle && movie.localTitle.search(new RegExp(f.title, 'i')) >= 0) ||
-					(movie.originalTitle && movie.originalTitle.search(new RegExp(f.title, 'i')) >= 0)
+					(movie.localTitle && movie.localTitle.toLocaleLowerCase().includes(f.title.toLocaleLowerCase())) ||
+					(movie.originalTitle && movie.originalTitle.toLocaleLowerCase().includes(f.title.toLocaleLowerCase()))
 				)
 			) {
 				return false
