@@ -8,7 +8,7 @@ RUN --mount=type=secret,id=GITHUB_PKG_TOKEN \
 WORKDIR /mvn-app
 COPY . .
 # Run the build
-RUN mvn clean install -DskipTests
+RUN mvn clean install -DskipTests -U
 
 FROM eclipse-temurin:17-jre-alpine
 RUN adduser -D mewvies
@@ -18,7 +18,7 @@ COPY --from=mvn-build /mvn-app/mewvies-backend/target/mewvies-backend-*.war ./
 COPY --from=mvn-build /mvn-app/mewvies-backend/target/legacy-h2-versions/* legacy-h2-versions/
 RUN mkdir data
 ENV LOG_LEVEL_CORE "INFO"
-ENV LOG_LEVEL_3RD_PARTY = "WARN"
+ENV LOG_LEVEL_3RD_PARTY "WARN"
 CMD java -Xmx512m \
 	-Dmewvies.data.directory=/home/mewvies/data \
 	-Dmewvies.logging.level.core=${LOG_LEVEL_CORE} \
