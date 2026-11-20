@@ -28,10 +28,7 @@ jobs:
             [{
                 "id": "github-the4thlaw",
                 "username": "The4thLaw",
-                "password": "${{ secrets.T4L_PKG_TOKEN }}",
-                "repositoryOrigins": {
-                  "repositoryOrigin": "https://maven.pkg.github.com/"
-                }
+                "password": "${{ secrets.T4L_PKG_TOKEN }}"
             }]
       - name: Cache Maven packages
         uses: actions/cache@v6.1.0
