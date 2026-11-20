@@ -135,7 +135,8 @@ public class Movie {
 		if (StringUtils.isNotBlank(groupingName)) {
 			sb.append(normalize(groupingName))
 					.append("_")
-					.append(String.format("%05d", groupingNumber))
+					// Base the number on 1000 to allow negative numbers in case we forget something
+					.append(String.format("%05d", 1000 + groupingNumber))
 					.append("_");
 		}
 
