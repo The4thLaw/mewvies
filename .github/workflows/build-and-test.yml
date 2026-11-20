@@ -24,14 +24,6 @@ jobs:
       - name: Configure Maven for GitHub packages
         uses: s4u/maven-settings-action@v4.0.0
         with:
-          repositories: |
-            [{
-                "id": "github-the4thlaw-commons",
-                "url": "https://maven.pkg.github.com/The4thLaw/java-commons",
-                "snapshots": {
-                  "enabled": "true"
-                }
-            }]
           servers: |
             [{
                 "id": "github-the4thlaw",
