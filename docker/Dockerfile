@@ -19,7 +19,8 @@ COPY --from=mvn-build /mvn-app/mewvies-backend/target/legacy-h2-versions/* legac
 RUN mkdir data
 ENV LOG_LEVEL_CORE "INFO"
 ENV LOG_LEVEL_3RD_PARTY "WARN"
-CMD java -Xmx512m \
+ENV JAVA_HEAP_SIZE "1024m"
+CMD java -Xmx${JAVA_HEAP_SIZE} \
 	-Dmewvies.data.directory=/home/mewvies/data \
 	-Dmewvies.logging.level.core=${LOG_LEVEL_CORE} \
 	-Dmewvies.logging.level.3rdParty=${LOG_LEVEL_3RD_PARTY} \
