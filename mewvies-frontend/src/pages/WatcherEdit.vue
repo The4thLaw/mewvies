@@ -35,11 +35,12 @@
 import watcherService from '@/services/watcher-service'
 import { useUiStore } from '@/stores/ui'
 import { useWatcherStore } from '@/stores/watcher'
+import { v4 as uuidv4 } from 'uuid'
 import { useRoute, useRouter } from 'vue-router'
 
-const avatarSeed = ref<string>(self.crypto.randomUUID())
+const avatarSeed = ref<string>(uuidv4())
 function newSeed() {
-	avatarSeed.value = self.crypto.randomUUID()
+	avatarSeed.value = uuidv4()
 }
 const avatarStyleName = ref('bottts-neutral')
 
@@ -66,7 +67,7 @@ async function loadData() {
 		}
 		watcher.value = loaded
 		avatarStyleName.value = watcher.value.avatar?.split(':')[0] ?? 'bottts-neutral'
-		avatarSeed.value = watcher.value.avatar?.split(':')[1] ?? self.crypto.randomUUID()
+		avatarSeed.value = watcher.value.avatar?.split(':')[1] ?? uuidv4()
 	}
 	ui.loading = false
 }
