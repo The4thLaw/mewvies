@@ -62,8 +62,10 @@ export default defineConfig({
 				theme_color: '#8237cd',
 				background_color: '#000000',
 				display: 'standalone',
+				display_override: ['fullscreen', 'minimal-ui'],
 				lang: 'fr',
 				orientation: 'any',
+				// TODO: add screenshot with form_factor: 'wide'
 				icons: [
 					{
 						src: 'pwa-192x192.png',
