@@ -1,0 +1,38 @@
+{
+  "name": "Java 25, Node.js 24",
+  "build": {
+    "dockerfile": "Containerfile"
+  },
+  "remoteUser": "ubuntu",
+  "updateRemoteUserUID": true,
+  "runArgs": ["--name", "mewvies_devcontainer"],
+  "mounts": [
+    "source=${localEnv:HOME}${localEnv:USERPROFILE}/.m2/settings.xml,target=/opt/m2/settings.xml,readonly,type=bind"
+  ],
+  "forwardPorts": ["5173:5173", "16073:16073"],
+  "postCreateCommand": "bash -i /workspaces/mewvies/.devcontainer/scripts/m2-settings.sh",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        // Infra
+        "ms-azuretools.vscode-containers",
+        // Backend
+        "DotJoshJohnson.xml",
+        "vscjava.vscode-java-pack",
+        "vmware.vscode-boot-dev-pack",
+        "redhat.vscode-xml",
+        // Frontend
+        "anteprimorac.html-end-tag-labels",
+        "formulahendry.auto-close-tag",
+        "formulahendry.auto-rename-tag",
+        "lokalise.i18n-ally",
+        // Linting
+        "dbaeumer.vscode-eslint",
+        "EditorConfig.EditorConfig",
+        "esbenp.prettier-vscode",
+        "stylelint.vscode-stylelint",
+        "Vue.volar"
+      ]
+    }
+  }
+}
