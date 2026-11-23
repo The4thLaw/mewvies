@@ -65,7 +65,14 @@ export default defineConfig({
 				display_override: ['fullscreen', 'minimal-ui'],
 				lang: 'fr',
 				orientation: 'any',
-				// TODO: add screenshot with form_factor: 'wide'
+				screenshots: [
+					{
+						src: 'screenshot-desktop-1.png',
+						sizes: '1789x977',
+						form_factor: 'wide',
+						type: 'image/png'
+					}
+				],
 				icons: [
 					{
 						src: 'pwa-192x192.png',
