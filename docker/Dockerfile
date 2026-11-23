@@ -1,4 +1,4 @@
-FROM maven:3.9-eclipse-temurin-17 AS mvn-build
+FROM maven:3.10-eclipse-temurin-25 AS mvn-build
 # Generate m2 settings with a secret and access to the GitHub packages
 RUN mkdir ~/.m2
 RUN --mount=type=secret,id=GITHUB_PKG_TOKEN \
@@ -10,7 +10,7 @@ COPY . .
 # Run the build
 RUN mvn clean install -DskipTests -U
 
-FROM eclipse-temurin:17-jre-alpine
+FROM eclipse-temurin:25-jre-alpine
 RUN adduser -D mewvies
 USER mewvies
 WORKDIR /home/mewvies
