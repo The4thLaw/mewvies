@@ -1,4 +1,4 @@
-# Docker integration
+# OCI integration
 
 ## Building
 
@@ -20,4 +20,4 @@ Run
 
 ## Running
 
-A docker-compose file example is available in `docker-compose.yml`.
+A docker-compose file example is available in `docker-compose.yml`. The image is in OCI format and is compatible with Docker and Podman.

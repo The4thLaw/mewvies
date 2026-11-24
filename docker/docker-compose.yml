@@ -5,6 +5,12 @@ services:
       - 8080:8080
     volumes:
       - mewvies-data:/home/mewvies/data
+    healthcheck:
+      test: wget -q -O - http://localhost:8080/ |  grep '<title>Mewvies</title>' > /dev/null 2>&1
+      interval: 1m
+      timeout: 5s
+      retries: 3
+      start_period: 45s
 
 volumes:
   mewvies-data:

@@ -18,9 +18,6 @@ COPY --from=mvn-build /mvn-app/mewvies-backend/target/mewvies-backend-*.war ./
 COPY --from=mvn-build /mvn-app/mewvies-backend/target/legacy-h2-versions/* legacy-h2-versions/
 RUN mkdir data
 
-HEALTHCHECK --interval=60s --timeout=5s --start-period=45s --retries=3 \
-	CMD wget -q -O - http://localhost:8080/ |  grep '<title>Mewvies</title>2' > /dev/null 2>&1
-
 ENV LOG_LEVEL_CORE "INFO"
 ENV LOG_LEVEL_3RD_PARTY "WARN"
 ENV JAVA_HEAP_SIZE "1024m"
