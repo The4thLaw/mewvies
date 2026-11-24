@@ -16,6 +16,16 @@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core"%>
     />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta
+      name="theme-color"
+      content="#dddddd"
+      media="(prefers-color-scheme: light)"
+    />
+    <meta
+      name="theme-color"
+      content="#333333"
+      media="(prefers-color-scheme: dark)"
+    />
     <title>Mewvies</title>
     <script
       type="module"
