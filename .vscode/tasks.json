@@ -42,6 +42,12 @@
       "type": "shell",
       "command": "./mvnw -B site check-deps '-Dstyle.color=always' -DskipTests",
       "group": "build"
+    },
+    {
+      "label": "Mewvies (hot reload)",
+      "type": "shell",
+      "command": "./mvnw -f mewvies-backend spring-boot:run -Dspring-boot.run.arguments='--mewvies.h2.cacheDirectoryName=target/legacy-h2-versions'",
+      "group": "test"
     }
   ]
 }
