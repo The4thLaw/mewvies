@@ -15,7 +15,8 @@ export default defineConfig({
 	server: {
 		proxy: {
 			'/api/': 'http://localhost:16073/',
-			'/images': 'http://localhost:16073/'
+			'/images': 'http://localhost:16073/',
+			'/manifest.webmanifest': 'http://localhost:16073/'
 		}
 	},
 	plugins: [
@@ -54,52 +55,7 @@ export default defineConfig({
 				enabled: true
 			},
 			includeAssets: ['favicon.*', '*.png', '*.svg', '*.ttf'],
-			manifest: {
-				id: 'org.the4thlaw.mewvies',
-				name: 'Mewvies',
-				short_name: 'Mewvies',
-				description: 'Gestionnaire de collection de films',
-				theme_color: '#dddddd',
-				background_color: '#000000',
-				display: 'standalone',
-				display_override: ['fullscreen', 'minimal-ui'],
-				lang: 'fr',
-				orientation: 'any',
-				screenshots: [
-					{
-						src: 'screenshot-desktop-1.png',
-						sizes: '1789x977',
-						form_factor: 'wide',
-						type: 'image/png'
-					}
-				],
-				icons: [
-					{
-						src: 'pwa-192x192.png',
-						sizes: '192x192',
-						type: 'image/png',
-						purpose: 'any'
-					},
-					{
-						src: 'pwa-512x512.png',
-						sizes: '512x512',
-						type: 'image/png',
-						purpose: 'any'
-					},
-					{
-						src: 'pwa-maskable-192x192.png',
-						sizes: '192x192',
-						type: 'image/png',
-						purpose: 'maskable'
-					},
-					{
-						src: 'pwa-maskable-512x512.png',
-						sizes: '512x512',
-						type: 'image/png',
-						purpose: 'maskable'
-					}
-				]
-			},
+			manifest: false,
 			workbox: {
 				runtimeCaching: [
 					{

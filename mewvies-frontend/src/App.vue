@@ -9,10 +9,28 @@
 <script setup lang="ts">
 import DefaultLayout from '@/layouts/DefaultLayout.vue'
 import { useHead } from '@unhead/vue'
+import { usePreferredDark } from '@vueuse/core'
 import { useRoute } from 'vue-router'
+import { useSettingsStore } from './stores/settings'
+
+const settings = useSettingsStore()
 
 useHead({
-	titleTemplate: (title) => !title ? 'Mewvies' : `${title} – Mewvies`
+	titleTemplate: (title) => !title ? 'Mewvies' : `${title} – Mewvies`,
+	meta() {
+		const uiMode = settings.settings.colorMode
+		const dark = usePreferredDark()
+		let theme = '#dddddd'
+		if (uiMode === 'dark' || (uiMode === 'auto' && dark.value)) {
+			theme = '#333333'
+		}
+		return [
+			{
+				name: 'theme-color',
+				content: theme
+			}
+		]
+	}
 })
 
 const route = useRoute()

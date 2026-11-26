@@ -233,7 +233,6 @@ import { contextRoot } from '@/myenv'
 import { useTmdb } from '@/services/tmdb'
 import { useMovieStore } from '@/stores/movies'
 import { useSettingsStore } from '@/stores/settings'
-import { useUiStore } from '@/stores/ui'
 import { useWatcherStore } from '@/stores/watcher'
 import type { MovieCredits, MovieDetails, TVAggregateCredits, TVSeriesDetails, VideoItem } from '@lorenzopant/tmdb'
 import { mdiArrowLeft, mdiArrowRight, mdiDelete, mdiEye, mdiHeart, mdiMovieOpen, mdiPencil } from '@mdi/js'
@@ -264,8 +263,29 @@ const tmdbCredits = ref<MovieCredits | TVAggregateCredits | undefined>(undefined
 const mainTrailer = ref<VideoItem | undefined>(undefined)
 const otherTrailers = ref<VideoItem[] | undefined>(undefined)
 
+const backdropColor = computed(() => {
+	// Set backdrop color
+	let backdropColor = movie.value?.coverSignificantColor
+	if (!backdropColor) {
+		// Use the cover color as fallback
+		backdropColor = movie.value?.backdropSignificantColor
+	}
+	return backdropColor
+})
+
 useHead({
-	title: () => movie.value?.localTitle
+	title: () => movie.value?.localTitle,
+	meta() {
+		if (backdropColor.value) {
+			return [
+				{
+					name: 'theme-color',
+					content: backdropColor.value
+				}
+			]
+		}
+		return []
+	}
 })
 
 const coverUrl = computed(() => {
@@ -341,7 +361,6 @@ const directors = computed(() => {
 const route = useRoute()
 const movieStore = useMovieStore()
 const watcherStore = useWatcherStore()
-const ui = useUiStore()
 
 watch(() => movieStore.indexedMovies, loadData)
 
@@ -366,19 +385,13 @@ async function loadData() {
 
 	loadFromTMDB()
 
-	// Set backdrop color
-	let backdropColor = movie.value.coverSignificantColor
-	if (!backdropColor) {
-		// Use the cover color as fallback
-		backdropColor = movie.value.backdropSignificantColor
-	}
 	// TODO: use the significant color if contrasted enough
 	//const backdropContrast = (backdropColor !== undefined && isDarkColor(backdropColor)) ? '#fff' : '#000'
 	const backdropContrast = '#fff'
 	const bodyElement = document.querySelector('body') as HTMLBodyElement
 	if (bodyElement) {
-		if (backdropColor) {
-			bodyElement.style.setProperty('--backdrop-color', backdropColor)
+		if (backdropColor.value) {
+			bodyElement.style.setProperty('--backdrop-color', backdropColor.value)
 		} else {
 			bodyElement.style.removeProperty('--backdrop-color')
 		}

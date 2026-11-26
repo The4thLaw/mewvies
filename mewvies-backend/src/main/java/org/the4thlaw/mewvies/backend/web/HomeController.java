@@ -6,7 +6,11 @@ import jakarta.annotation.PostConstruct;
 import jakarta.servlet.http.HttpServletResponse;
 
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.core.io.ClassPathResource;
 import org.springframework.core.io.Resource;
+import org.springframework.http.CacheControl;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -23,6 +27,9 @@ public class HomeController {
 	private Resource[] appCss;
 	private String appCssFilename;
 
+	@Value("${mewvies.application.buildTime}")
+	private String buildTime;
+
 	@PostConstruct
 	private void init() {
 		appJsFilename = assertAndGetResource(appJs, "index-*.js");
@@ -36,9 +43,19 @@ public class HomeController {
 		ModelAndView v;
 		model.addAttribute("appJsFilename", appJsFilename);
 		model.addAttribute("appCssFilename", appCssFilename);
+		model.addAttribute("buildTime", buildTime);
 		// Needed for proper PWA usage: we need to know if the app files change
 		response.addHeader("Cache-Control", "no-cache");
 		return "index";
+	}
+
+	@GetMapping({ "manifest.json", "manifest.webmanifest" })
+	public ResponseEntity<Resource> getManifest() {
+		Resource manifest = new ClassPathResource("manifest.webmanifest");
+		return ResponseEntity.ok()
+				.cacheControl(CacheControl.noCache())
+				.contentType(MediaType.APPLICATION_JSON)
+				.body(manifest);
 	}
 
 	private static String assertAndGetResource(Resource[] resources, String name) {
