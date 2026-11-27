@@ -166,10 +166,10 @@ useHead({
 		flex-direction: row;
 		justify-content: space-around;
 		padding: .5em
-			calc(.25em + env(safe-area-inset-right))
-			calc(.25em + env(safe-area-inset-bottom))
-			calc(.25em + env(safe-area-inset-left));
-		background: var(--backdrop-color, var(--mew-default-color));
+			calc(.5em + env(safe-area-inset-right))
+			calc(.5em + env(safe-area-inset-bottom))
+			calc(.5em + env(safe-area-inset-left));
+		background: var(--backdrop-color, var(--mew-menu-bg-color));
 		transition: background-color 1s ease;
 
 		a {
@@ -177,9 +177,7 @@ useHead({
 
 			.c-MdiIcon {
 				height: 32px;
-				// First is a fallback
-				color: var(--backdrop-contrast-color, var(--mew-default-contrast));
-				color: contrast-color(var(--backdrop-color, var(--mew-default-color)));
+				color: contrast-color(var(--backdrop-color, var(--mew-menu-bg-color)));
 				transition: color 1s ease;
 				margin: 0;
 			}
