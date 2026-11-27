@@ -129,7 +129,9 @@
 
 				<div class="v-MovieDetails__field">
 					<label>{{ $t('field.movie.medium') }}</label>
-					<div class="v-MovieDetails__value">{{ movie.medium }}</div>
+					<div class="v-MovieDetails__value" v-if="movie.medium !== 'AVI'">{{ movie.medium }}</div>
+					<div class="v-MovieDetails__value" v-else>{{ $t('field.movie.medium.value.AVI') }}</div>
+
 				</div>
 
 				<div v-if="versions" class="v-MovieDetails__field">

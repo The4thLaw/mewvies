@@ -42,7 +42,7 @@
 							<b-checkbox v-model="filters.mediumBD">Blu-Ray</b-checkbox>
 							<b-checkbox v-model="filters.mediumDVD">DVD</b-checkbox>
 							<b-checkbox v-model="filters.mediumDVDRip">DVD Rip</b-checkbox>
-							<b-checkbox v-model="filters.mediumAVI">AVI</b-checkbox>
+							<b-checkbox v-model="filters.mediumFile">{{ $t('field.movie.medium.value.AVI') }}</b-checkbox>
 						</b-field>
 						<b-field :label="$t('field.movie.type')">
 							<b-radio v-model="filters.movieType" name="movieType" native-value="MOVIE">

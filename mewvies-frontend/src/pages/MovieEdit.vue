@@ -53,10 +53,10 @@
 
 				<b-field :label="$t('field.movie.medium')">
 					<b-select v-model="movie.medium" required>
-							<option value="Blu-Ray">Blu-Ray</option>
-							<option value="DVD">DVD</option>
-							<option value="DVD Rip">DVD Rip</option>
-							<option value="AVI">AVI</option>
+							<option>Blu-Ray</option>
+							<option>DVD</option>
+							<option>DVD Rip</option>
+							<option value="AVI">{{ $t('field.movie.medium.value.AVI') }}</option>
 					</b-select>
 				</b-field>
 

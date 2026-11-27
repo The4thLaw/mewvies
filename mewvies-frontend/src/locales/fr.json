@@ -27,6 +27,7 @@
   "field.movie.year.filter.and": "et",
   "field.movie.episodesAndSeasons": "{ep} épisodes, {se} saisons",
   "field.movie.medium": "Format",
+  "field.movie.medium.value.AVI": "Fichier (MP4, MKV, AVI...)",
   "field.movie.versions": "Versions",
   "field.movie.versions.value.original": "VO",
   "field.movie.versions.value.translated": "VF",

@@ -49,7 +49,7 @@ interface Filters {
 	mediumBD: boolean
 	mediumDVD: boolean
 	mediumDVDRip: boolean
-	mediumAVI: boolean
+	mediumFile: boolean
 	movieType: string
 }
 

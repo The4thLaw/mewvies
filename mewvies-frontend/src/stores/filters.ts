@@ -29,7 +29,7 @@ const DEFAULT_FILTERS: Filters = {
 	mediumBD: true,
 	mediumDVD: true,
 	mediumDVDRip: false,
-	mediumAVI: false,
+	mediumFile: false,
 	movieType: ''
 }
 
@@ -52,7 +52,7 @@ export const useMovieFilters = defineStore('filters', () => {
 		if (deferredFilters.value.mediumBD) media.push('Blu-Ray')
 		if (deferredFilters.value.mediumDVD) media.push('DVD')
 		if (deferredFilters.value.mediumDVDRip) media.push('DVD Rip')
-		if (deferredFilters.value.mediumAVI) media.push('AVI')
+		if (deferredFilters.value.mediumFile) media.push('AVI')
 		return media
 	})
 
