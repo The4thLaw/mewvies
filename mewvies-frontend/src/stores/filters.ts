@@ -43,7 +43,13 @@ export const useMovieFilters = defineStore('filters', () => {
 
 	const filters = ref<Filters>(getDefaultFilters())
 
-	const resetFilters = () => (filters.value = getDefaultFilters())
+	const resetFilters = () => {
+		const defaults = getDefaultFilters()
+		if (JSON.stringify(defaults) !== JSON.stringify(filters.value)) {
+			// Avoid triggering change events if we don't have an actual change
+			filters.value = getDefaultFilters()
+		}
+	}
 
 	const deferredFilters = refDebouncedDeep(filters)
 

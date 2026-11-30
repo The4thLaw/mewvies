@@ -25,7 +25,7 @@ const router = createRouter({
 	routes: [
 		{
 			path: '/images',
-			alias: '/',
+			alias: ['/', '/index.html'],
 			name: 'image-index',
 			// route level code-splitting
 			// this generates a separate chunk (image-index.[hash].js) for this route

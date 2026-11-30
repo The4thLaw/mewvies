@@ -25,11 +25,12 @@ import sprouts from '@dicebear/styles/sprouts.json'
 import type { RouteLocationRaw } from 'vue-router'
 
 const props = withDefaults(defineProps<{
-	data: string
+	data?: string
 	clickable?: boolean
 	to?: RouteLocationRaw,
 	size?: 'small' | 'medium' | 'large'
 }>(), {
+	data: undefined,
 	clickable: false,
 	to: undefined,
 	size: 'large'
@@ -42,8 +43,8 @@ const styles: Record<string, unknown> = {
 	sprouts
 }
 
-const avatarStyleName = computed(() => props.data === '+' ? undefined : props.data.split(':')[0])
-const avatarSeed = computed(() => props.data === '+' ? undefined : props.data.split(':')[1])
+const avatarStyleName = computed(() => !props.data || props.data === '+' ? undefined : props.data.split(':')[0])
+const avatarSeed = computed(() => !props.data || props.data === '+' ? undefined : props.data.split(':')[1])
 
 const avatarStyleObject = computed(() => avatarStyleName.value ? new Style(styles[avatarStyleName.value]) : undefined)
 const avatarObject = computed(() => avatarStyleName.value ? new Avatar(avatarStyleObject.value, {

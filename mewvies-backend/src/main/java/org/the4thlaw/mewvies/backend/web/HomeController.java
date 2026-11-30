@@ -36,8 +36,9 @@ public class HomeController {
 		appCssFilename = assertAndGetResource(appCss, "index-*.css");
 	}
 
-	@GetMapping({ "/", // Regular root
-			"/movies/**", // View / edit / add URLs (for deep linking to pages managed by Vue, else you get a 404)
+	@GetMapping({ "/", "/index.html", // Regular root
+			"/login", "/watchers/**", // Watcher pages
+			"/movies/**" // View / edit / add URLs (for deep linking to pages managed by Vue, else you get a 404)
 	})
 	public String index(Model model, HttpServletResponse response) {
 		ModelAndView v;

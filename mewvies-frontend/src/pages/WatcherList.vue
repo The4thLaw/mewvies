@@ -4,10 +4,11 @@
 		<div class="v-WatcherList__avatars" :class="{ 'v-WatcherList__avatars--modify': isEdit || isDelete }">
 			<div v-for="watcher of watchers" :key="watcher.id" class="v-WatcherList__avatar">
 				<WatcherAvatar
+					v-if="watcher.avatar"
 					:data="watcher.avatar" :to="isEdit ? `/watchers/${watcher.id}/edit` : undefined"
 					clickable @click="handleClick(watcher)"
 				/>
-				<div class="v-WatcherList__name">{{watcher.name}}</div>
+				<div v-if="watcher.name" class="v-WatcherList__name">{{watcher.name}}</div>
 			</div>
 
 			<div class="v-WatcherList__avatar v-WatcherList__avatar--add">

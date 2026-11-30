@@ -24,6 +24,11 @@ export const useWatcherStore = defineStore('watcher', () => {
 	watcher.value = fromLocalStorage as Watcher
 
 	async function revalidate() {
+		if (!watcher.value.id) {
+			console.warn('Watcher from local storage is no longer valid (no ID), requesting new selection')
+			router.push('/login')
+			return
+		}
 		try {
 			const loaded = await watcherService.findById(watcher.value.id)
 			watcher.value = loaded
