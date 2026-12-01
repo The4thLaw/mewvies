@@ -236,9 +236,9 @@ import { useTmdb } from '@/services/tmdb'
 import { useMovieStore } from '@/stores/movies'
 import { useSettingsStore } from '@/stores/settings'
 import { useWatcherStore } from '@/stores/watcher'
-import type { MovieCredits, MovieDetails, TVAggregateCredits, TVSeriesDetails, VideoItem } from '@lorenzopant/tmdb'
+import { type MovieCredits, type MovieDetails, type TVAggregateCredits, type TVSeriesDetails, type VideoItem } from '@lorenzopant/tmdb'
 import { mdiArrowLeft, mdiArrowRight, mdiDelete, mdiEye, mdiHeart, mdiMovieOpen, mdiPencil } from '@mdi/js'
-import { useHead } from '@unhead/vue'
+import { useHead, type ResolvableLink } from '@unhead/vue'
 import { useSwipe } from '@vueuse/core'
 import { storeToRefs } from 'pinia'
 import { useI18n } from 'vue-i18n'
@@ -287,6 +287,22 @@ useHead({
 			]
 		}
 		return []
+	},
+	link() {
+		const links: ResolvableLink[] = []
+		if (movie.value?.previous) {
+			links.push({
+				rel: 'prefetch',
+				href: router.resolve(`/movies/${movie.value.previous.id}/view`).href
+			})
+		}
+		if (movie.value?.next) {
+			links.push({
+				rel: 'prefetch',
+				href: router.resolve(`/movies/${movie.value.next.id}/view`).href
+			})
+		}
+		return links
 	}
 })
 
