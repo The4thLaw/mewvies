@@ -12,6 +12,10 @@ jobs:
 
     runs-on: ubuntu-latest
 
+    permissions:
+     id-token: write # Lets the job request a GitHub OIDC identity token for Sonar
+     contents: read
+
     steps:
       - uses: actions/checkout@v7
         with:
@@ -21,6 +25,12 @@ jobs:
         with:
           java-version: 25
           distribution: temurin
+      - name: Cache SonarQube packages
+        uses: actions/cache@v6.1.0
+        with:
+          path: ~/.sonar/cache
+          key: ${{ runner.os }}-sonar
+          restore-keys: ${{ runner.os }}-sonar
       - name: Cache Maven packages
         uses: actions/cache@v6.1.0
         with:
@@ -40,5 +50,7 @@ jobs:
                 }
             }]
           githubServer: false
+      - name: Set up tokenless Sonar analysis
+        uses: SonarSource/sonarqube-auth-action@v1
       - name: Build
-        run: mvn -B clean verify
+        run: mvn -B clean verify org.sonarsource.scanner.maven:sonar-maven-plugin:sonar
