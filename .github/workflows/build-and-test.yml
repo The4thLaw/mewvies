@@ -51,6 +51,7 @@ jobs:
             }]
           githubServer: false
       - name: Set up tokenless Sonar analysis
+        id: auth
         uses: SonarSource/sonarqube-auth-action@v1
       - name: Build
         run: mvn -B clean verify org.sonarsource.scanner.maven:sonar-maven-plugin:sonar -Dsonar.organization=${{ steps.auth.outputs.organization }} -Dsonar.projectKey=${{ steps.auth.outputs.project-key }}
