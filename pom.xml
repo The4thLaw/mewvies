@@ -28,8 +28,6 @@
 		<js.node.version>v24.18.0</js.node.version>
 		<org.the4thlaw.commons.version>1.5.0</org.the4thlaw.commons.version>
 		<org.springframework.boot.version>4.0.7</org.springframework.boot.version>
-
-		<sonar.organization>the4thlaw</sonar.organization>
 	</properties>
 
 	<modules>
