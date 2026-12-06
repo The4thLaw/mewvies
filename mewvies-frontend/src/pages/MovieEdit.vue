@@ -133,7 +133,7 @@ async function loadData() {
 	ui.loading = true
 	movie.value = getDefaultMovie()
 
-	const id = parseInt(route.params.id as string, 10)
+	const id = Number.parseInt(route.params.id as string, 10)
 	if (id) {
 		const loaded = await movieService.findById(id)
 		if (!loaded) {

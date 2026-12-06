@@ -177,7 +177,7 @@ const searchTMDB = debounce(async () => {
 
 watch(() => props.type, () => {
 	tmdbSearchResults.value = []
-	searchTMDB()
+	void searchTMDB()
 })
 
 async function selectMovie(tmdbId: number) {
@@ -188,12 +188,12 @@ async function selectMovie(tmdbId: number) {
 		movie.value.localTitle = tmdbData.title
 		movie.value.originalTitle = tmdbData.original_title
 		movie.value.duration = tmdbData.runtime
-		movie.value.year = parseInt(tmdbData.release_date.substring(0, 4))
+		movie.value.year = Number.parseInt(tmdbData.release_date.substring(0, 4))
 	} else {
 		tmdbData = await tmdb.api.value.tv_series.details({ series_id: tmdbId })
 		movie.value.localTitle = tmdbData.name
 		movie.value.originalTitle = tmdbData.original_name
-		movie.value.year = parseInt(tmdbData.first_air_date.substring(0, 4))
+		movie.value.year = Number.parseInt(tmdbData.first_air_date.substring(0, 4))
 	}
 
 	movie.value.tmdbID = tmdbData.id

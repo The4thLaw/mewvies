@@ -399,7 +399,7 @@ async function loadData() {
 	// f-fullscreen-image is not reset
 	await nextTick()
 
-	const id = parseInt(route.params.id as string, 10)
+	const id = Number.parseInt(route.params.id as string, 10)
 	movie.value = movieStore.indexedMovies[id]
 
 	if (!movie.value) {

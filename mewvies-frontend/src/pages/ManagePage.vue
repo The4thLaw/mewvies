@@ -108,9 +108,9 @@ async function importDb() {
 	} finally {
 		ui.loading = false
 		router.push('/')
-		watcherStore.revalidate()
-		settingsStore.load()
-		movies.loadMovies()
+		await watcherStore.revalidate()
+		void settingsStore.load()
+		await movies.loadMovies()
 	}
 	return false
 }

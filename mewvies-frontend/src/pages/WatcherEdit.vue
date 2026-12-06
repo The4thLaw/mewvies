@@ -58,7 +58,7 @@ async function loadData() {
 	ui.loading = true
 	watcher.value = {}
 
-	const id = parseInt(route.params.id as string, 10)
+	const id = Number.parseInt(route.params.id as string, 10)
 	if (id) {
 		const loaded = await watcherService.findById(id)
 		if (!loaded) {
