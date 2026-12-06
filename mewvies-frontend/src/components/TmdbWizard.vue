@@ -70,7 +70,7 @@
 
 			<b-step-item step="2" :label="$t('tmdb.wizard.cover')" :clickable="activeStep > 0">
 				<div class="c-TmdbWizard__artList c-TmdbWizard__artList--covers">
-					<div v-for="(poster, i) in availablePosters">
+					<div v-for="(poster, i) in availablePosters" :key="poster.file_path">
 						<input
 							type="radio" v-model="selectedPoster"
 							:id="`poster_${i}`"
@@ -95,7 +95,7 @@
 
 			<b-step-item step="3" :label="$t('tmdb.wizard.backdrop')" :clickable="activeStep > 0">
 				<div class="c-TmdbWizard__artList c-TmdbWizard__artList--backdrops">
-					<div v-for="(backdrop, i) in availableBackdrops">
+					<div v-for="(backdrop, i) in availableBackdrops" :key="backdrop.file_path">
 						<input
 							type="radio" v-model="selectedBackdrop"
 							:id="`backdrop_${i}`"
@@ -170,7 +170,7 @@ const searchTMDB = debounce(async () => {
 		tmdbSearchResults.value = (await tmdb.api.value.search.tv_series({query: searchInput.value})).results
 	}
 	// Normalize votes on 5 rather than 10
-	for (let res of tmdbSearchResults.value) {
+	for (const res of tmdbSearchResults.value) {
 		res.vote_average = Math.round(res.vote_average / 2)
 	}
 }, 500)

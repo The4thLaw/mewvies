@@ -247,6 +247,9 @@ import { storeToRefs } from 'pinia'
 import { useI18n } from 'vue-i18n'
 import { onBeforeRouteLeave, useRoute, useRouter } from 'vue-router'
 
+const CSS_VAR_BACKDROP_CONTRAST_COLOR = '--backdrop-contrast-color'
+const CSS_VAR_BACKDROP_COLOR = '--backdrop-color'
+
 const { t, n } = useI18n()
 const { settings } = storeToRefs(useSettingsStore())
 
@@ -412,11 +415,11 @@ async function loadData() {
 	const bodyElement = document.querySelector('body') as HTMLBodyElement
 	if (bodyElement) {
 		if (backdropColor.value) {
-			bodyElement.style.setProperty('--backdrop-color', backdropColor.value)
+			bodyElement.style.setProperty(CSS_VAR_BACKDROP_COLOR, backdropColor.value)
 		} else {
-			bodyElement.style.removeProperty('--backdrop-color')
+			bodyElement.style.removeProperty(CSS_VAR_BACKDROP_COLOR)
 		}
-		bodyElement.style.setProperty('--backdrop-contrast-color', backdropContrast)
+		bodyElement.style.setProperty(CSS_VAR_BACKDROP_CONTRAST_COLOR, backdropContrast)
 	}
 }
 
@@ -424,8 +427,8 @@ watch(route, loadData)
 
 onUnmounted(() => {
 	const bodyElement = document.querySelector('body') as HTMLBodyElement
-	bodyElement.style.removeProperty('--backdrop-color')
-	bodyElement.style.removeProperty('--backdrop-contrast-color')
+	bodyElement.style.removeProperty(CSS_VAR_BACKDROP_COLOR)
+	bodyElement.style.removeProperty(CSS_VAR_BACKDROP_CONTRAST_COLOR)
 })
 
 const tmdb = useTmdb()
@@ -478,8 +481,8 @@ loadData()
 onBeforeRouteLeave((to, from, next) => {
 	const appElement = document.querySelector('#c-App') as HTMLDivElement
 	if (appElement) {
-		appElement.style.removeProperty('--backdrop-color')
-		appElement.style.removeProperty('--backdrop-contrast-color')
+		appElement.style.removeProperty(CSS_VAR_BACKDROP_COLOR)
+		appElement.style.removeProperty(CSS_VAR_BACKDROP_CONTRAST_COLOR)
 	}
 	next()
 })

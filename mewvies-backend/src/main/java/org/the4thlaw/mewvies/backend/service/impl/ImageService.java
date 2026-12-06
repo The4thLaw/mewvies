@@ -16,6 +16,7 @@ import java.nio.file.PathMatcher;
 import java.nio.file.StandardOpenOption;
 import java.util.Optional;
 import java.util.regex.Pattern;
+import java.util.stream.Stream;
 
 import javax.imageio.ImageIO;
 
@@ -315,8 +316,8 @@ public class ImageService implements IImageService {
 		final PathMatcher pathMatcherRaw = FileSystems.getDefault().getPathMatcher("glob:**/" + id + ".*");
 		final PathMatcher pathMatcherTHumb = FileSystems.getDefault().getPathMatcher("glob:**/" + id + "@*.*");
 
-		try {
-			Files.list(root)//
+		try (Stream<Path> pathStream = Files.list(root)) {
+			pathStream//
 					.filter(path -> pathMatcherRaw.matches(path) || pathMatcherTHumb.matches(path))//
 					.forEach(ImageService::deleteImage);
 		} catch (IOException e) {
