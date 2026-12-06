@@ -227,9 +227,8 @@ a.link {
 
 	#reel {
 		transform-box: fill-box;
-		animation: logo-reel-rotate 1s linear infinite;
-		@media (prefers-reduced-motion: reduce) {
-			animation: logo-reel-rotate 5s linear infinite;
+		@media (prefers-reduced-motion: no-preference) {
+			animation: logo-reel-rotate 1s linear infinite;
 		}
 		transform-origin: 10.4px 10.4px;
 	}

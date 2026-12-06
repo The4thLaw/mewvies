@@ -67,21 +67,24 @@ class MovieRestControllerIT {
 	@Test
 	void saveNewMovie() throws Exception {
 		mvc.perform(post("/api/movies/").contentType(MediaType.APPLICATION_JSON).content(//
-				"{ \"tmdbid\": 38050,\n" + //
-						"\"localTitle\": \"L'Agence\",\n" + //
-						"\"originalTitle\": \"The Adjustment Bureau\",\n" + //
-						"\"type\": \"MOVIE\",\n" + //
-						"\"duration\": 105,\n" + //
-						"\"year\": 2011,\n" + //
-						"\"medium\": \"Blu-Ray\",\n" + //
-						"\"originalVersion\": true,\n" + //
-						"\"translated\": true,\n" + //
-						"\"subtitled\": true,\n" + //
-						"\"viewed\": false,\n" + //
-						"\"loanedTo\": \"X\",\n" + //
-						"\"loanDate\": \"2018-12-31\",\n" + //
-						"\"thumbnail\": \"URL1\",\n" + //
-						"\"cover\": \"URL2\" }"))
+				"""
+						{
+							"tmdbid": 38050,
+							"localTitle": "L'Agence",
+							"originalTitle": "The Adjustment Bureau",
+							"type": "MOVIE",
+							"duration": 105,
+							"year": 2011,
+							"medium": "Blu-Ray",
+							"originalVersion": true,
+							"translated": true,
+							"subtitled": true,
+							"viewed": false,
+							"loanedTo": "X",
+							"loanDate": "2018-12-31",
+							"thumbnail": "URL1",
+							"cover": "URL2"
+						}"""))
 
 				.andExpect(status().isOk())//
 				.andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_JSON))//

@@ -72,7 +72,7 @@ async function loadData() {
 	ui.loading = false
 }
 
-loadData()
+void loadData()
 watch(route, loadData)
 
 async function saveWatcher() {
@@ -85,9 +85,9 @@ async function saveWatcher() {
 	watcher.value.id = await watcherService.save(watcher.value)
 	if (isNew) {
 		watcherStore.selectWatcher(watcher.value as Watcher)
-		router.push('/')
+		void router.push('/')
 	} else {
-		router.push('/login')
+		void router.push('/login')
 	}
 }
 </script>

@@ -120,7 +120,7 @@ const DEFAULT_MOVIE: Partial<Movie> = {
 	subtitled: true,
 	version: 0
 }
-const getDefaultMovie = () => JSON.parse(JSON.stringify(DEFAULT_MOVIE)) as Partial<Movie>
+const getDefaultMovie = () => structuredClone(DEFAULT_MOVIE)
 
 const movie = ref<Partial<Movie>>(getDefaultMovie())
 const isWizardActive = ref(false)
@@ -145,7 +145,7 @@ async function loadData() {
 	ui.loading = false
 }
 
-loadData()
+void loadData()
 watch(route, loadData)
 
 function selectMovie(selected: Partial<Movie>) {
@@ -174,9 +174,8 @@ function inferSortTitle(title: string | undefined): string {
 	return ''
 }
 
-watch(() => movie.value.localTitle, (newVal, oldVal) => {
+watch(() => movie.value.localTitle, (newVal, oldVal = '') => {
 	// Normalize sort values
-	oldVal = oldVal ?? ''
 	const currentSort = movie.value.sortTitle ?? ''
 
 	const oldSort = inferSortTitle(oldVal)

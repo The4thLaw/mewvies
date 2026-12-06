@@ -89,6 +89,7 @@ async function importDb() {
 
 	const data = new FormData()
 	data.append('importFile', file)
+	let hasError = false
 
 	try {
 		ui.loading = true
@@ -105,13 +106,14 @@ async function importDb() {
 		}
 	} catch (e) {
 		console.warn('Failed to import:', e)
+		hasError = true
 	} finally {
 		ui.loading = false
 		await router.push('/')
 		await watcherStore.revalidate()
 		void settingsStore.load()
 		await movies.loadMovies()
+		return hasError
 	}
-	return false
 }
 </script>

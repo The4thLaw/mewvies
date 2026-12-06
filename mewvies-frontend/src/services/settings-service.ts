@@ -3,13 +3,11 @@ import axios from 'axios'
 
 class SettingsService {
 	async getSettings(): Promise<Settings> {
-		const resp = await axios.get(`${apiRoot}settings`)
-		return resp.data
+		return (await axios.get(`${apiRoot}settings`)).data
 	}
 
 	async save(settings: Settings): Promise<Settings> {
-		const saved = (await axios.put(`${apiRoot}settings`, settings)).data
-		return saved
+		return (await axios.put(`${apiRoot}settings`, settings)).data
 	}
 }
 

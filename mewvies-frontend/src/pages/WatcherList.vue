@@ -59,11 +59,11 @@ async function handleClick(watcher: Watcher) {
 			ui.loading = true
 			await watcherService.delete(watcher)
 			isDelete.value = false
-			setup()
+			void setup()
 		}
 	} else {
 		watcherStore.selectWatcher(watcher)
-		router.push('/')
+		void 	router.push('/')
 	}
 }
 
@@ -73,7 +73,7 @@ async function setup() {
 	ui.loading = false
 }
 
-setup()
+void setup()
 </script>
 
 <style lang="scss">
@@ -90,9 +90,11 @@ setup()
 		justify-content: center;
 		margin-top: 4em;
 
-		&--modify :not(.v-WatcherList__avatar--add) {
-			.c-WatcherAvatar {
-				animation: shake .3s linear infinite;
+		@media (prefers-reduced-motion: no-preference) {
+			&--modify :not(.v-WatcherList__avatar--add) {
+				.c-WatcherAvatar {
+					animation: shake .3s linear infinite;
+				}
 			}
 		}
 	}

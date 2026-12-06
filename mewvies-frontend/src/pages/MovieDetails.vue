@@ -460,10 +460,10 @@ const swipeTarget = useTemplateRef('details')
 useSwipe(swipeTarget, {
 	onSwipeEnd(e, direction) {
 		if (direction === 'left' && movie.value?.next) {
-			router.push(`/movies/${movie.value.next.id}/view`)
+			void router.push(`/movies/${movie.value.next.id}/view`)
 		}
-		if (direction === 'right' && movie.value?.previous) {
-			router.push(`/movies/${movie.value.previous.id}/view`)
+		else if (direction === 'right' && movie.value?.previous) {
+			void router.push(`/movies/${movie.value.previous.id}/view`)
 		}
 	},
 })
@@ -472,11 +472,11 @@ useSwipe(swipeTarget, {
 async function deleteMovie() {
 	if (movie.value && confirm(t('button.movie.delete.confirm'))) {
 		await movieStore.deleteMovie(movie.value)
-		router.push('/')
+		void router.push('/')
 	}
 }
 
-loadData()
+void loadData()
 
 onBeforeRouteLeave((to, from, next) => {
 	const appElement = document.querySelector('#c-App') as HTMLDivElement
