@@ -13,8 +13,8 @@
 	<version>1.6.0-SNAPSHOT</version>
 	<packaging>pom</packaging>
 
-	<name>SPA Movie Manager parent POM</name>
-	<description>This is the parent POM for the SPA Movie Manager project</description>
+	<name>Mewvies</name>
+	<description>This is the parent POM for the Mewvies project</description>
 	<scm>
 		<url>https://github.com/The4thLaw/spa-movie-manager</url>
 		<connection>scm:git:https://github.com/The4thLaw/spa-movie-manager.git</connection>
