@@ -1,4 +1,4 @@
-import { version } from '../package.json'
+export { version as appVersion } from '../package.json'
 
 function getDataWithDefault(key: string, defaultValue: string): string {
 	const dataValue = document.body.dataset[key]
@@ -25,6 +25,3 @@ export const apiRoot = bodyApiRoot
 const bodyLocale = getDataWithDefault('applocale', import.meta.env.VITE_I18N_LOCALE)
 console.debug('Locale is', bodyLocale)
 export const locale = bodyLocale
-
-// Extract the version and codename
-export const appVersion = version

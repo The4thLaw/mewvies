@@ -23,7 +23,7 @@ const normalizedIconName = computed(() => {
 	if (!Array.isArray(props.icon)) {
 		return props.icon
 	}
-	return props.icon.filter(i => !!i).at(0)
+	return props.icon.find(i => !!i)
 })
 
 const icons: Record<string, string> = {
