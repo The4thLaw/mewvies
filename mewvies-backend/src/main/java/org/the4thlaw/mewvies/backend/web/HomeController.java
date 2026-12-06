@@ -30,6 +30,9 @@ public class HomeController {
 	@Value("${mewvies.application.buildTime}")
 	private String buildTime;
 
+	@Value("${mewvies.application.locale}")
+	private String appLocale;
+
 	@PostConstruct
 	private void init() {
 		appJsFilename = assertAndGetResource(appJs, "index-*.js");
@@ -45,6 +48,7 @@ public class HomeController {
 		model.addAttribute("appJsFilename", appJsFilename);
 		model.addAttribute("appCssFilename", appCssFilename);
 		model.addAttribute("buildTime", buildTime);
+		model.addAttribute("appLocale", appLocale);
 		// Needed for proper PWA usage: we need to know if the app files change
 		response.addHeader("Cache-Control", "no-cache");
 		return "index";

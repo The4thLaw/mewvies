@@ -33,7 +33,8 @@
   "less.validate": false,
   "stylelint.validate": ["vue"],
 
-  "i18n-ally.localesPaths": "mewvies-frontend/src/locales",
+  "i18n-ally.enabledFrameworks": ["vue", "vue-sfc"],
+  "i18n-ally.localesPaths": ["mewvies-frontend/src/locales"],
 
   "[java][json]": {
     "editor.formatOnSave": true
@@ -61,5 +62,6 @@
   ],
   "json.format.keepLines": true,
   "js/ts.format.semicolons": "remove",
-  "prettier.semi": false
+  "prettier.semi": false,
+  "i18n-ally.keystyle": "nested"
 }

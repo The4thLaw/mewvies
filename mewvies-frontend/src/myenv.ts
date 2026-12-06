@@ -21,13 +21,10 @@ const bodyApiRoot = getDataWithDefault('apiroot', import.meta.env.VITE_API_FALLB
 console.debug('API root is', bodyApiRoot)
 export const apiRoot = bodyApiRoot
 
-// Configure the default and fallback languages
-let navigatorLanguage = navigator.language.replace(/[-_].*/, '')
-if (navigatorLanguage !== 'en' && navigatorLanguage !== 'fr') {
-	// We only support those two at the moment. By the time we support more, this code will have been removed
-	navigatorLanguage = 'en'
-}
-export const defaultLanguage = navigatorLanguage
+// Configure the locale
+const bodyLocale = getDataWithDefault('applocale', import.meta.env.VITE_I18N_LOCALE)
+console.debug('Locale is', bodyLocale)
+export const locale = bodyLocale
 
 // Extract the version and codename
 export const appVersion = version

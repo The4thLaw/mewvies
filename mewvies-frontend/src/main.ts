@@ -11,11 +11,12 @@ import { fullscreenImagePlugin } from 'vue-3-fullscreen-image-directive-plugin'
 import 'vue-3-fullscreen-image-directive-plugin/style.css'
 import App from './App.vue'
 import MdiIcon from './components/MdiIcon.vue'
+import { locale } from './myenv'
 import router from './router'
 
 const i18n = createI18n({
-	locale: import.meta.env.VITE_I18N_LOCALE,
-	fallbackLocale: import.meta.env.VITE_I18N_FALLBACK_LOCALE,
+	locale,
+	fallbackLocale: locale === 'fr' ? 'en' : 'fr',
 	messages: mergedMessages
 })
 

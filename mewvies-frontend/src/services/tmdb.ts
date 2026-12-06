@@ -1,11 +1,14 @@
+import { locale } from '@/myenv'
 import { useSettingsStore } from '@/stores/settings'
 import { TMDB, type Language, type VideoItem } from '@lorenzopant/tmdb'
+
+const language = locale as Language
 
 export function useTmdb() {
 	const settingsStore = useSettingsStore()
 
 	const tmdb = computed(() => new TMDB(settingsStore.settings.tmdbKey, {
-		language: import.meta.env.VITE_TMDB_LANGUAGE
+		language
 	}));
 
 	async function getTrailers(id: number, language: string) {
@@ -14,10 +17,10 @@ export function useTmdb() {
 	}
 
 	async function loadTrailers(movieId: number): Promise<Trailers> {
-		const trailers = await getTrailers(movieId, import.meta.env.VITE_TMDB_LANGUAGE)
+		const trailers = await getTrailers(movieId, language)
 		let elligibleTrailers = trailers
 
-		if (import.meta.env.VITE_TMDB_LANGUAGE === 'fr') {
+		if (language === 'fr') {
 			// Try to filter only the VOST trailers
 			elligibleTrailers = trailers.filter((t) => t.name.match(/.*vost.*/i))
 
@@ -41,8 +44,8 @@ export function useTmdb() {
 	return {api: tmdb, loadTrailers}
 }
 
-const imgLang = [import.meta.env.VITE_TMDB_LANGUAGE]
-if (!import.meta.env.VITE_TMDB_LANGUAGE.startsWith('en')) {
+const imgLang = [language]
+if (!language.startsWith('en')) {
 	imgLang.push('en')
 }
 export const imageLanguages = imgLang

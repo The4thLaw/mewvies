@@ -1,6 +1,4 @@
 {
-  "app.titleTemplate": "%s — Films",
-
   "index.numMatches": "{0} films correspondants aux critères",
 
   "field.movie.favouriteOf": "Un favori de",
@@ -58,7 +56,6 @@
   "field.watcher.avatar.value": "Modèle",
   "field.watcher.avatar.value.new": "Nouveau modèle",
 
-  "nav.top.home": "Accueil",
   "nav.top.images": "Jaquettes",
   "nav.top.text": "Titre",
   "nav.top.add": "Ajouter",
@@ -80,9 +77,6 @@
   "button.movie.addWatch": "Marquer comme 'à voir'",
   "button.movie.removeWatch": "Marquer comme vu",
 
-  "button.grouping.add": "Ajouter",
-  "button.grouping.cancel": "Annuler",
-
   "filter.filter.button": "Filtrer",
   "filter.apply.button": "Appliquer",
   "filter.reset.button": "Réinitialiser",
@@ -103,11 +97,12 @@
   "tmdb.search.wizard": "Rechercher sur TMDB",
   "tmdb.search.criteria": "Titre",
   "tmdb.search.cancel": "Annuler",
+  "tmdb.search.poster.for": "Jaquette pour {title}",
   "tmdb.wizard.search": "Recherche",
   "tmdb.wizard.cover": "Jaquette",
   "tmdb.wizard.backdrop": "Image de fond",
   "tmdb.wizard.next": "Suivant",
   "tmdb.wizard.confirm": "Valider",
-  "tmdb.info.getKey": "Pour obtenir une clé d'API, rendez vous sur:",
+  "tmdb.info.getKey": "Pour obtenir une clé d'API, rendez vous sur :",
   "tmdb.warning.noKey": "Aucune clé d'API TMDB n'a été mentionnée. Les fonctionnalités de l'application sont limitées"
 }

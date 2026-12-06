@@ -39,6 +39,7 @@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core"%>
   <body
     data-contextRoot="${pageContext.request.contextPath}/"
     data-apiRoot="${pageContext.request.contextPath}/api/"
+    data-appLocale="${appLocale}"
   >
     <div id="app"></div>
   </body>
