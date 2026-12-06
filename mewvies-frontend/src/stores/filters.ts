@@ -55,10 +55,18 @@ export const useMovieFilters = defineStore('filters', () => {
 
 	const availableMedia = computed(() => {
 		const media = []
-		if (deferredFilters.value.mediumBD) media.push('Blu-Ray')
-		if (deferredFilters.value.mediumDVD) media.push('DVD')
-		if (deferredFilters.value.mediumDVDRip) media.push('DVD Rip')
-		if (deferredFilters.value.mediumFile) media.push('AVI')
+		if (deferredFilters.value.mediumBD) {
+			media.push('Blu-Ray')
+		}
+		if (deferredFilters.value.mediumDVD) {
+			media.push('DVD')
+		}
+		if (deferredFilters.value.mediumDVDRip) {
+			media.push('DVD Rip')
+		}
+		if (deferredFilters.value.mediumFile) {
+			media.push('AVI')
+		}
 		return media
 	})
 

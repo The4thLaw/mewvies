@@ -31,11 +31,7 @@
 							<figure class="image">
 							<img
 								:src="`https://image.tmdb.org/t/p/w342/${searchResult.poster_path}`"
-								:alt="$t('tmdb.search.poster.for', {title:
-									props.type === 'MOVIE' ?
-										(searchResult as MovieResultItem).title :
-										(searchResult as TVSeriesResultItem).name
-								})"
+								:alt="$t('tmdb.search.poster.for', {title: movie.localTitle})"
 							/>
 							</figure>
 						</div>
@@ -84,7 +80,10 @@
 							:for="`poster_${i}`"
 							@click="activeStep++"
 						>
-							<img :src="`https://image.tmdb.org/t/p/w300/${poster.file_path}`">
+							<img
+								:src="`https://image.tmdb.org/t/p/w300/${poster.file_path}`"
+								:alt="$t('tmdb.search.backdrop.for', {title: movie.localTitle})"
+							>
 						</label>
 					</div>
 				</div>

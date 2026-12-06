@@ -14,7 +14,6 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.servlet.ModelAndView;
 
 @Controller
 public class HomeController {
@@ -44,7 +43,6 @@ public class HomeController {
 			"/movies/**" // View / edit / add URLs (for deep linking to pages managed by Vue, else you get a 404)
 	})
 	public String index(Model model, HttpServletResponse response) {
-		ModelAndView v;
 		model.addAttribute("appJsFilename", appJsFilename);
 		model.addAttribute("appCssFilename", appCssFilename);
 		model.addAttribute("buildTime", buildTime);

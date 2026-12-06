@@ -85,6 +85,9 @@
 				</b-notification>
 
 				<h1 class="v-MovieDetails__title">{{ movie.localTitle }}</h1>
+
+
+
 				<h2 v-if="movie.type === 'MOVIE' && (actualYear || movie.duration > 0)" class="v-MovieDetails__details">
 					({{ actualYear }}<template v-if="actualYear && movie.duration">, </template>
 					<template v-if="movie.duration">{{ humanDuration }}</template>)
@@ -267,12 +270,12 @@ const otherTrailers = ref<VideoItem[] | undefined>(undefined)
 
 const backdropColor = computed(() => {
 	// Set backdrop color
-	let backdropColor = movie.value?.coverSignificantColor
-	if (!backdropColor) {
+	let color = movie.value?.coverSignificantColor
+	if (!color) {
 		// Use the cover color as fallback
-		backdropColor = movie.value?.backdropSignificantColor
+		color = movie.value?.backdropSignificantColor
 	}
-	return backdropColor
+	return color
 })
 
 useHead({
@@ -345,22 +348,22 @@ const versions = computed(() => {
 	if (!movie.value) {
 		return undefined
 	}
-	const versions = []
+	const vers = []
 	if (movie.value.originalVersion) {
-		versions.push(t('field.movie.versions.value.original'))
+		vers.push(t('field.movie.versions.value.original'))
 
 		if (movie.value.subtitled) {
-			versions.push(t('field.movie.versions.value.subtitled.alt'))
+			vers.push(t('field.movie.versions.value.subtitled.alt'))
 		}
 	}
 	if (movie.value.translated) {
-		versions.push(t('field.movie.versions.value.translated'))
+		vers.push(t('field.movie.versions.value.translated'))
 	}
-	return versions.join(', ')
+	return vers.join(', ')
 })
 
 const topCast = computed(() => {
-	if (tmdbCredits.value && tmdbCredits.value.cast) {
+	if (tmdbCredits.value?.cast) {
 		return tmdbCredits.value.cast.slice(0, 5)
 	}
 	return []
@@ -370,7 +373,7 @@ const directors = computed(() => {
 	if (movie.value?.type !== 'MOVIE') {
 		return []
 	}
-	if (tmdbCredits.value && tmdbCredits.value.crew) {
+	if (tmdbCredits.value?.crew) {
 		return (tmdbCredits.value as MovieCredits).crew.filter(person => person.job === 'Director')
 	}
 	return []

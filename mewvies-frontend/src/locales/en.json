@@ -98,6 +98,7 @@
   "tmdb.search.criteria": "Title",
   "tmdb.search.cancel": "Cancel",
   "tmdb.search.poster.for": "Cover for {title}",
+  "tmdb.search.backdrop.for": "Backdrop for {title}",
   "tmdb.wizard.search": "Search",
   "tmdb.wizard.cover": "Cover",
   "tmdb.wizard.backdrop": "Backdrop",

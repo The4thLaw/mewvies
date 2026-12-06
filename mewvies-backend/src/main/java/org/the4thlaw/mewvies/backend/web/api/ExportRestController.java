@@ -20,11 +20,19 @@ import org.the4thlaw.commons.exception.CommonException;
 import org.the4thlaw.commons.services.exporting.ExportOutput;
 import org.the4thlaw.commons.services.exporting.IExportService;
 
+/**
+ * REST controller handling the export of the library?
+ */
 @RestController
 @RequestMapping("/api/manage/export")
 public class ExportRestController {
 	private final IExportService exportService;
 
+	/**
+	 * Default constructor.
+	 * 
+	 * @param exportService The export service instance.
+	 */
 	public ExportRestController(IExportService exportService) {
 		this.exportService = exportService;
 	}
@@ -35,7 +43,8 @@ public class ExportRestController {
 	 * @param format The export format.
 	 * @param withResources Whether to include resources in the export.
 	 * @throws IOException In case of error during download.
-	 * @return The
+	 * @throws CommonException In case of error during export.
+	 * @return The export file
 	 */
 	@GetMapping
 	public HttpEntity<Resource> exportFile() throws CommonException, IOException {

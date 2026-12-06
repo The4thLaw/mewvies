@@ -7,6 +7,7 @@ import org.springframework.core.io.Resource;
 import org.springframework.http.CacheControl;
 import org.springframework.http.MediaTypeFactory;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -23,7 +24,7 @@ public class ImageController {
 		this.service = service;
 	}
 
-	@RequestMapping("/covers/{name}")
+	@GetMapping("/covers/{name}")
 	public ResponseEntity<Resource> getCover(@PathVariable String name,
 			@RequestParam(name = "w", required = false) Optional<Integer> width) {
 		Resource res = service.getCover(name, width);
@@ -32,7 +33,7 @@ public class ImageController {
 				.contentType(MediaTypeFactory.getMediaType(res).get()).body(res);
 	}
 
-	@RequestMapping("/backdrops/{name}")
+	@GetMapping("/backdrops/{name}")
 	public ResponseEntity<Resource> getBackdrop(@PathVariable String name,
 			@RequestParam(name = "w", required = false) Optional<Integer> width) {
 		Resource res = service.getBackdrop(name, width);

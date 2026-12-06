@@ -1,7 +1,5 @@
 package org.the4thlaw.mewvies.backend.service.importing;
 
-import javax.sql.DataSource;
-
 import org.xml.sax.Attributes;
 import org.xml.sax.SAXException;
 
@@ -14,7 +12,7 @@ public class XmlHandler extends BaseXmlHandler<IDatabaseDao, RelationsHolder> {
 	/**
 	 * Initializes structures for the handler.
 	 */
-	public XmlHandler(IDatabaseDao databaseDao, DataSource dataSource) {
+	public XmlHandler(IDatabaseDao databaseDao) {
 		super(databaseDao, new RelationsHolder());
 	}
 
@@ -25,6 +23,7 @@ public class XmlHandler extends BaseXmlHandler<IDatabaseDao, RelationsHolder> {
 		switch (localName) {
 			case "watcher":
 				watcherId = attributes.getValue("id");
+				// fallthrough
 			case "movie":
 				createLine(localName + "s", attributes);
 				break;
@@ -40,10 +39,5 @@ public class XmlHandler extends BaseXmlHandler<IDatabaseDao, RelationsHolder> {
 			default:
 				// Do nothing
 		}
-	}
-
-	@Override
-	public void endElement(String uri, String localName, String qName) throws SAXException {
-		super.endElement(uri, localName, qName);
 	}
 }

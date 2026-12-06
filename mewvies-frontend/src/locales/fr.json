@@ -98,6 +98,7 @@
   "tmdb.search.criteria": "Titre",
   "tmdb.search.cancel": "Annuler",
   "tmdb.search.poster.for": "Jaquette pour {title}",
+  "tmdb.search.backdrop.for": "Image de fond pour {title}",
   "tmdb.wizard.search": "Recherche",
   "tmdb.wizard.cover": "Jaquette",
   "tmdb.wizard.backdrop": "Image de fond",

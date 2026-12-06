@@ -13,11 +13,19 @@ import org.the4thlaw.commons.exception.CommonErrorCode;
 import org.the4thlaw.commons.exception.CommonException;
 import org.the4thlaw.commons.services.importing.IImportService;
 
+/**
+ * REST controller handling the import of collections.
+ */
 @RestController
 @RequestMapping("/api/manage/import")
 public class ImportRestController {
 	private final IImportService importService;
 
+	/**
+	 * Default constructor.
+	 * 
+	 * @param importService The import service instance.
+	 */
 	public ImportRestController(IImportService importService) {
 		this.importService = importService;
 	}

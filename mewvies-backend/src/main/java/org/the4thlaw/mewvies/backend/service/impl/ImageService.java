@@ -81,7 +81,7 @@ public class ImageService implements IImageService {
 				movie.setCoverDominantColor(null);
 				movie.setCoverSignificantColor(null);
 			}
-		} catch (IOException | ImageProcessingException e) {
+		} catch (IOException | URISyntaxException | ImageProcessingException e) {
 			LOGGER.warn("Failed to download and process the cover at {}", movie.getCoverUrl(), e);
 			movie.setCoverUrl(null);
 			movie.setCoverDominantColor(null);
@@ -100,7 +100,7 @@ public class ImageService implements IImageService {
 				movie.setBackdropDominantColor(null);
 				movie.setBackdropSignificantColor(null);
 			}
-		} catch (IOException | ImageProcessingException e) {
+		} catch (IOException | URISyntaxException | ImageProcessingException e) {
 			LOGGER.warn("Failed to download and process the backdrop at {}", movie.getCoverUrl(), e);
 			movie.setBackdropUrl(null);
 			movie.setBackdropDominantColor(null);

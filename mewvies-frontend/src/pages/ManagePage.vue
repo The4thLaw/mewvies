@@ -97,7 +97,7 @@ async function importDb() {
 				'Content-Type': 'multipart/form-data'
 			}
 		})
-		if (response.status != 200) {
+		if (response.status !== 200) {
 			console.warn('Failed to import:', {
 				status: response.status,
 				text: response.statusText
