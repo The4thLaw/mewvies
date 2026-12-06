@@ -2,7 +2,8 @@ package org.the4thlaw.mewvies.backend.service.impl;
 
 import java.awt.image.BufferedImage;
 import java.io.IOException;
-import java.net.MalformedURLException;
+import java.net.URI;
+import java.net.URISyntaxException;
 import java.net.URL;
 import java.net.URLConnection;
 import java.nio.channels.Channels;
@@ -162,10 +163,14 @@ public class ImageService implements IImageService {
 		for (int[] color : palette) {
 			int min = Math.min(color[0], Math.min(color[1], color[2]));
 			int max = Math.max(color[0], Math.max(color[1], color[2]));
-			LOGGER.debug("Palette color: {}", createRGBHexString(color));
+			if (LOGGER.isDebugEnabled()) {
+				LOGGER.debug("Palette color: {}", createRGBHexString(color));
+			}
 			LOGGER.trace("min = {}, max = {}", min, max);
 			if (max - min > tolerance) {
-				LOGGER.debug("Optimal color with tolerance {} is {}", tolerance, createRGBHexString(color));
+				if (LOGGER.isDebugEnabled()) {
+					LOGGER.debug("Optimal color with tolerance {} is {}", tolerance, createRGBHexString(color));
+				}
 				return color;
 			}
 		}
@@ -187,16 +192,16 @@ public class ImageService implements IImageService {
 	}
 
 	private static Path downloadImage(Movie movie, String urlStr, Path targetDirectory)
-			throws MalformedURLException, IOException {
+			throws URISyntaxException, IOException {
 		if (urlStr != null && urlStr.matches("^https?://.*$")) {
 			deleteImages(targetDirectory, movie.getId());
 
-			URL url = new URL(urlStr);
+			URL url = new URI(urlStr).toURL();
 			ReadableByteChannel srcChannel = Channels.newChannel(url.openStream());
 
 			String contentType = URLConnection.guessContentTypeFromName(urlStr);
 			LOGGER.debug("Content type for '{}' is '{}'", urlStr, contentType);
-			String extension = ".dat";
+			String extension;
 			switch (contentType) {
 				case MediaType.IMAGE_JPEG_VALUE:
 					extension = ".jpg";
@@ -310,7 +315,7 @@ public class ImageService implements IImageService {
 		try {
 			Files.list(root)//
 					.filter(path -> pathMatcherRaw.matches(path) || pathMatcherTHumb.matches(path))//
-					.forEach(path -> deleteImage(path));
+					.forEach(ImageService::deleteImage);
 		} catch (IOException e) {
 			LOGGER.warn("Failed to delete an image or list images to delete", e);
 		}

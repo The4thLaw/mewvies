@@ -32,7 +32,7 @@ public class DbConfig {
 	@Value("${mewvies.h2.cacheDirectoryName:#{null}}")
 	private String h2CacheDirectoryName;
 
-	private boolean requiresRepair = false;
+	private boolean requiresRepair;
 
 	private final IDirectoryService directoryService;
 
@@ -41,7 +41,7 @@ public class DbConfig {
 	}
 
 	@Bean(DS_BEAN_NAME)
-	DataSource dataSource() throws SQLException {
+	DataSource dataSource() {
 		Path dataDirectory = directoryService.getDataDirectory();
 		String dataDirectoryName = dataDirectory.toAbsolutePath().toString();
 		Path databaseFile = dataDirectory.resolve("mewvies.mv.db");

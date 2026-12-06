@@ -7,7 +7,7 @@ import org.the4thlaw.commons.services.io.DirectoryServiceFactory;
 import org.the4thlaw.commons.services.io.IDirectoryService;
 
 @Configuration
-public class BaseConfig {
+public class CoreConfig {
 	@Bean
 	IDirectoryService directoryService() {
 		return new DirectoryServiceFactory()
