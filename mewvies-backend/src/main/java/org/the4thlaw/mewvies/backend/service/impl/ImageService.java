@@ -15,6 +15,7 @@ import java.nio.file.Path;
 import java.nio.file.PathMatcher;
 import java.nio.file.StandardOpenOption;
 import java.util.Optional;
+import java.util.regex.Pattern;
 
 import javax.imageio.ImageIO;
 
@@ -43,6 +44,8 @@ import de.androidpit.colorthief.ColorThief;
 public class ImageService implements IImageService {
 
 	private static final Logger LOGGER = LoggerFactory.getLogger(ImageService.class);
+
+	private static final Pattern HTTP_URL_PATTERN = Pattern.compile("^https?://.*$");
 
 	private static final int CT_QUALITY = 1;
 	private static final int CT_NUM_COLORS = 5;
@@ -193,7 +196,7 @@ public class ImageService implements IImageService {
 
 	private static Path downloadImage(Movie movie, String urlStr, Path targetDirectory)
 			throws URISyntaxException, IOException {
-		if (urlStr != null && urlStr.matches("^https?://.*$")) {
+		if (urlStr != null && HTTP_URL_PATTERN.matcher(urlStr).matches()) {
 			deleteImages(targetDirectory, movie.getId());
 
 			URL url = new URI(urlStr).toURL();
@@ -282,7 +285,7 @@ public class ImageService implements IImageService {
 				// Ensure we don't store invalid contents
 				try {
 					Files.delete(resizedPath);
-				} catch (IOException e1) {
+				} catch (IOException _) {
 					// Do nothing
 				}
 				throw new ImageProcessingException("Failed to save " + resizedPath, e);
@@ -326,7 +329,7 @@ public class ImageService implements IImageService {
 		LOGGER.debug("Deleting image {}", file);
 		try {
 			Files.delete(file);
-		} catch (IOException e) {
+		} catch (IOException _) {
 			LOGGER.warn("Failed to delete {}, you could have cache issues", file);
 		}
 	}

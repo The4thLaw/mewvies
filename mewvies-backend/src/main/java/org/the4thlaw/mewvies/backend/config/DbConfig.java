@@ -2,7 +2,6 @@ package org.the4thlaw.mewvies.backend.config;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.sql.SQLException;
 
 import javax.sql.DataSource;
 
@@ -88,7 +87,7 @@ public class DbConfig {
 
 	@Bean(initMethod = "migrate")
 	@DependsOn(DS_BEAN_NAME)
-	Flyway flyway() throws SQLException {
+	Flyway flyway() {
 		Flyway flyway = Flyway.configure()
 				.dataSource(dataSource())
 				.locations("classpath:db/migration")

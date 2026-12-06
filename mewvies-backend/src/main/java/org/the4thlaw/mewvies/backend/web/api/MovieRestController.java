@@ -43,7 +43,7 @@ public class MovieRestController {
 	/**
 	 * Saves the provided movie.
 	 * 
-	 * @param m The movie to save..
+	 * @param movie The movie to save..
 	 * @return The saved movie (includes the ID)
 	 */
 	@PostMapping(value = "/", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
@@ -65,7 +65,8 @@ public class MovieRestController {
 	/**
 	 * Updates the provided movie.
 	 * 
-	 * @param m The movie to update.
+	 * @param id The movie ID.
+	 * @param movie The movie to update.
 	 * @return The saved movie.
 	 */
 	@PutMapping(value = "/{id}", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
