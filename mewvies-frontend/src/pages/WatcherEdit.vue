@@ -84,7 +84,7 @@ async function saveWatcher() {
 	const isNew = watcher.value.id === undefined
 	watcher.value.id = await watcherService.save(watcher.value)
 	if (isNew) {
-		watcherStore.selectWatcher(watcher.value as Watcher)
+		await watcherStore.selectWatcher(watcher.value as Watcher)
 		void router.push('/')
 	} else {
 		void router.push('/login')

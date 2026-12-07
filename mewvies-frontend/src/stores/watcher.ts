@@ -19,30 +19,30 @@ export const useWatcherStore = defineStore('watcher', () => {
 	const fromLocalStorage = JSON.parse(localStorage.getItem('mewvies.watcher') ?? '{}')
 	if (!fromLocalStorage?.id) {
 		// Safeguard but should never happen
-		router.push('/login')
+		void router.push('/login')
 	}
 	watcher.value = fromLocalStorage as Watcher
 
 	async function revalidate() {
 		if (!watcher.value.id) {
 			console.warn('Watcher from local storage is no longer valid (no ID), requesting new selection')
-			router.push('/login')
+			await router.push('/login')
 			return
 		}
 		try {
 			const loaded = await watcherService.findById(watcher.value.id)
 			watcher.value = loaded
-			loadWatchers()
+			await loadWatchers()
 		} catch (e: any) {
 			console.warn('Watcher from local storage is no longer valid, requesting new selection')
-			router.push('/login')
+			await router.push('/login')
 		}
 	}
 
-	function selectWatcher(w: Watcher) {
+	async function selectWatcher(w: Watcher) {
 		watcher.value = w
 		localStorage.setItem('mewvies.watcher', JSON.stringify(w))
-		revalidate()
+		await revalidate()
 		filters.resetFilters()
 	}
 

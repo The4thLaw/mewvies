@@ -36,11 +36,11 @@ export const useSettingsStore = defineStore('settings', () => {
 		autoSaveHandle = watchDebounced(settings, save, {deep: true, debounce: 500})
 	}
 
-	function save() {
-		settingsService.save(settings.value)
+	async function save() {
+		await settingsService.save(settings.value)
 	}
 
-	load()
+	void load()
 
 	return { settings, load }
 })

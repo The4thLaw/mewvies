@@ -62,8 +62,8 @@ async function handleClick(watcher: Watcher) {
 			void setup()
 		}
 	} else {
-		watcherStore.selectWatcher(watcher)
-		void 	router.push('/')
+		await watcherStore.selectWatcher(watcher)
+		void router.push('/')
 	}
 }
 

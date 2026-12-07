@@ -22,7 +22,7 @@ export function useTmdb() {
 
 		if (language === 'fr') {
 			// Try to filter only the VOST trailers
-			elligibleTrailers = trailers.filter((t) => t.name.match(/.*vost.*/i))
+			elligibleTrailers = trailers.filter((t) => t.name.toLowerCase().includes('vost'))
 
 			if (!elligibleTrailers.length) {
 				// If there is no VOST, add all English as fallback and keep the French

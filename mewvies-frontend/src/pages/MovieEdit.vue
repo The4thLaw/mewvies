@@ -162,7 +162,7 @@ async function saveMovie() {
 	ui.loading  = true
 	const id = await movieService.save(movie.value)
 	await movieStore.loadMovies()
-	router.push(`/movies/${id}/view`)
+	await router.push(`/movies/${id}/view`)
 	ui.loading  = false
 }
 

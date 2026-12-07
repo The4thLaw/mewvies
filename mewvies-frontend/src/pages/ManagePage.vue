@@ -113,7 +113,7 @@ async function importDb() {
 		await watcherStore.revalidate()
 		void settingsStore.load()
 		await movies.loadMovies()
-		return hasError
 	}
+	return hasError
 }
 </script>

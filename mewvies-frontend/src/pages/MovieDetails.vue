@@ -407,7 +407,7 @@ async function loadData() {
 		return
 	}
 
-	loadFromTMDB()
+	await loadFromTMDB()
 
 	// TODO: use the significant color if contrasted enough
 	//const backdropContrast = (backdropColor !== undefined && isDarkColor(backdropColor)) ? '#fff' : '#000'

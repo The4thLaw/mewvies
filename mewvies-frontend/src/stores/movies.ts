@@ -27,7 +27,7 @@ export const useMovieStore = defineStore('movies', () => {
 		}, {})
 	)
 
-	loadMovies()
+	void loadMovies()
 
 	const groupings = computed(() => [
 		...new Set(movieList.value.filter((m) => !!m.groupingName).map((m) => m.groupingName))
