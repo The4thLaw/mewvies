@@ -26,6 +26,6 @@ CMD java -Xmx${JAVA_HEAP_SIZE} \
 	-Dmewvies.data.directory=/home/mewvies/data \
 	-Dmewvies.logging.level.core=${LOG_LEVEL_CORE} \
 	-Dmewvies.logging.level.3rdParty=${LOG_LEVEL_3RD_PARTY} \
-	-jar mewvies-backend-*.war --server.port=8080 --mewvies.application.locale=${APP_LOCALE}
+	-jar mewvies-backend-*.jar --server.port=8080 --mewvies.application.locale=${APP_LOCALE}
 
 EXPOSE 8080

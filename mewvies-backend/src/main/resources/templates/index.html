@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <!--/* The lang attribute will be adjusted by the frontend */-->
+
+  <head>
+    <meta charset="utf-8" />
+
+    <link rel="icon" th:href="@{/favicon.ico}" />
+    <link rel="mask-icon" th:href="@{/icon-mask.svg}" color="#8237cd" />
+
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="application-name" content="Mewvies" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Mewvies" />
+    <meta name="msapplication-starturl" th:content="@{/}" />
+
+    <title>Mewvies</title>
+
+    <!--/* In case someone exposes it publicly by mistake */-->
+    <meta name="robots" content="noindex,nofollow" />
+    <!--/* Don't send info to linked sites, this is supposed to be a private application */-->
+    <meta name="referrer" content="never" />
+
+    <script
+      type="module"
+      crossorigin
+      th:src="@{/assets/{js}(js=${appJsFilename})}"
+    ></script>
+    <link
+      rel="stylesheet"
+      crossorigin
+      th:href="@{/assets/{css}(css=${appCssFilename})}"
+    />
+    <link
+      rel="manifest"
+      th:href="@{/manifest.webmanifest?v={version}(version=${buildTime})}"
+    />
+    <script
+      id="vite-plugin-pwa:register-sw"
+      th:src="@{/registerSW.js}"
+    ></script>
+  </head>
+  <body
+    th:data-contextRoot="@{/}"
+    th:data-apiRoot="@{/api/}"
+    th:data-appLocale="${appLocale}"
+  >
+    <noscript>
+      <strong
+        >We're sorry but the Vue frontend to Mewvies doesn't work properly
+        without JavaScript enabled. Please enable it to continue.</strong
+      >
+    </noscript>
+    <div id="app"></div>
+  </body>
+</html>

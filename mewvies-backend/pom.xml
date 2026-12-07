@@ -10,8 +10,6 @@
 	</parent>
 
 	<artifactId>mewvies-backend</artifactId>
-	<!-- Must be packaged as WAR to work with JSP -->
-	<packaging>war</packaging>
 
 	<name>SPA Movie Manager backend</name>
 	<description>This is a Spring Boot backend for the SPA Movie Manager</description>
@@ -30,7 +28,10 @@
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-webmvc</artifactId>
-			<version>${org.springframework.boot.version}</version>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-thymeleaf</artifactId>
 		</dependency>
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
@@ -55,7 +56,6 @@
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-flyway</artifactId>
-			<version>${org.springframework.boot.version}</version>
 		</dependency>
 
 		<dependency>
@@ -75,15 +75,6 @@
 			<scope>provided</scope>
 		</dependency>
 
-		<!-- The following 2 dependencies are needed for JSP processing -->
-		<dependency>
-			<groupId>org.apache.tomcat.embed</groupId>
-			<artifactId>tomcat-embed-jasper</artifactId>
-		</dependency>
-		<dependency>
-			<groupId>org.glassfish.web</groupId>
-			<artifactId>jakarta.servlet.jsp.jstl</artifactId>
-		</dependency>
 		<dependency>
 			<groupId>jakarta.validation</groupId>
 			<artifactId>jakarta.validation-api</artifactId>
@@ -112,7 +103,6 @@
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-webmvc-test</artifactId>
-			<version>${org.springframework.boot.version}</version>
 			<scope>test</scope>
 		</dependency>
 		<dependency>
@@ -136,6 +126,11 @@
 			<plugin>
 				<groupId>org.springframework.boot</groupId>
 				<artifactId>spring-boot-maven-plugin</artifactId>
+				<configuration>
+					<additionalClasspathElements>
+						<additionalClasspathElements>../mewvies-frontend/target/classes</additionalClasspathElements>
+					</additionalClasspathElements>
+				</configuration>
 			</plugin>
 			<plugin>
 				<groupId>org.apache.maven.plugins</groupId>
