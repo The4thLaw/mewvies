@@ -3,7 +3,7 @@
 		<nav id="nav">
 			<div class="c-App__logo">
 				<div class="c-App__logoIcon">
-					<MewviesLogo  />
+					<MewviesLogo />
 				</div>
 				<div class="c-App__logoText">mewvies</div>
 			</div>
@@ -27,7 +27,7 @@
 			<div class="App__watcher">
 				<WatcherAvatar :data="watcherStore.watcher.avatar" :size="isMobile ? 'small' : 'medium'" to="/login" />
 			</div>
-			<DarkModeSwitch  />
+			<DarkModeSwitch />
 			<span class="App__version">v{{ appVersion }}</span>
 		</nav>
 		<main id="main">
@@ -50,19 +50,19 @@ import { useMediaQuery } from '@vueuse/core'
 
 const ui = useUiStore()
 const watcherStore = useWatcherStore()
-watcherStore.revalidate()
+void watcherStore.revalidate()
 
 const isMobile = useMediaQuery('(max-width: 450px)')
 
 useHead({
-	titleTemplate: (title) => !title ? 'Mewvies' : `${title} – Mewvies`
+	titleTemplate: (title) => (!title ? 'Mewvies' : `${title} – Mewvies`)
 })
 </script>
 
 <style lang="scss">
 #l-DefaultLayout {
 	display: grid;
-	grid-template-areas: "app-navigation app-content";
+	grid-template-areas: 'app-navigation app-content';
 	grid-template-columns: auto 1fr;
 	height: 100vh;
 }
@@ -91,7 +91,7 @@ useHead({
 		.c-App__logoText {
 			font-variant: small-caps;
 			font-weight: bold;
-			letter-spacing: .3em;
+			letter-spacing: 0.3em;
 		}
 
 		.c-App__logoIcon {
@@ -124,7 +124,7 @@ useHead({
 			height: 16px;
 			color: var(--backdrop-color, var(--mew-default-color));
 			transition: color 1s ease;
-			margin-right: .5em;
+			margin-right: 0.5em;
 		}
 
 		.nav__linkText {
@@ -157,8 +157,8 @@ useHead({
 		grid-template-rows: 1fr auto;
 		grid-template-columns: auto;
 		grid-template-areas:
-			"app-content"
-			"app-navigation";
+			'app-content'
+			'app-navigation';
 	}
 
 	#nav {
@@ -187,7 +187,10 @@ useHead({
 			display: none;
 		}
 
-		.c-App__logo, .nav__linkText, .App__spacer, .App__version {
+		.c-App__logo,
+		.nav__linkText,
+		.App__spacer,
+		.App__version {
 			color: var(--mew-menu-fg-color);
 			display: none;
 			font-size: 200%;

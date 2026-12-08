@@ -19,7 +19,7 @@ const i18n = createI18n({
 	fallbackLocale: locale === 'fr' ? 'en' : 'fr',
 	messages: mergedMessages
 })
-document.documentElement.setAttribute('lang', locale.replace(/_/g, ' '))
+document.documentElement.setAttribute('lang', locale.replaceAll('_', '-'))
 
 const app = createApp(App)
 
