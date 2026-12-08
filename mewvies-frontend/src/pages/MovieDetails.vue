@@ -107,7 +107,7 @@
 				<blockquote v-if="movie.type === 'MOVIE' && tmdbMovieData?.tagline">{{ tmdbMovieData.tagline }}</blockquote>
 
 				<div
-					v-if="watcherStore.watchersWhoFavourited(movie).length"
+					v-if="watcherStore.watchersWhoFavourited(movie)?.length"
 					class="v-MovieDetails__field v-MovieDetails__favourite"
 				>
 					<label>{{ $t('field.movie.favouriteOf') }}</label>
@@ -314,7 +314,6 @@ useHead({
 
 const coverUrl = computed(() => {
 	if (!movie.value?.coverUrl) {
-		console.log('no cover url')
 		return undefined
 	}
 	const ctx = contextRoot === '/' ? '' : contextRoot
@@ -467,7 +466,6 @@ useSwipe(swipeTarget, {
 		}
 	},
 })
-
 
 async function deleteMovie() {
 	if (movie.value && confirm(t('button.movie.delete.confirm'))) {

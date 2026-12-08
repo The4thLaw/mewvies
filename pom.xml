@@ -27,6 +27,9 @@
 		<js.frontend-maven-plugin.version>1.15.4</js.frontend-maven-plugin.version>
 		<js.node.version>v24.18.0</js.node.version>
 		<org.the4thlaw.commons.version>1.5.0</org.the4thlaw.commons.version>
+
+		<project.rootdir>${project.basedir}</project.rootdir>
+		<sonar.coverage.jacoco.xmlReportPaths>${project.rootdir}/*/target/site/jacoco*/jacoco.xml</sonar.coverage.jacoco.xmlReportPaths>
 	</properties>
 
 	<modules>
@@ -78,6 +81,81 @@
 			</plugins>
 		</pluginManagement>
 	</build>
+
+	<profiles>
+		<profile>
+			<id>coverage</id>
+			<build>
+				<pluginManagement>
+					<plugins>
+						<plugin>
+							<groupId>org.jacoco</groupId>
+							<artifactId>jacoco-maven-plugin</artifactId>
+							<version>0.8.16</version>
+							<configuration>
+								<excludes>
+									<exclude>com.*</exclude>
+								</excludes>
+							</configuration>
+							<executions>
+								<execution>
+									<id>prepare-agent-for-ut</id>
+									<goals>
+										<goal>prepare-agent</goal>
+									</goals>
+									<configuration>
+										<destFile>${project.build.directory}/jacoco-ut.exec</destFile>
+									</configuration>
+								</execution>
+								<execution>
+									<id>prepare-agent-for-it</id>
+									<goals>
+										<goal>prepare-agent-integration</goal>
+									</goals>
+								</execution>
+								<execution>
+									<id>merge-ut-it-reports</id>
+									<phase>post-integration-test</phase>
+									<goals>
+										<goal>merge</goal>
+									</goals>
+									<configuration>
+										<fileSets>
+											<fileSet>
+												<directory>${project.build.directory}</directory>
+												<includes>
+													<include>*.exec</include>
+												</includes>
+											</fileSet>
+										</fileSets>
+									</configuration>
+								</execution>
+								<execution>
+									<id>report</id>
+									<goals>
+										<goal>report</goal>
+									</goals>
+								</execution>
+								<execution>
+									<id>report-aggregate</id>
+									<phase>verify</phase>
+									<goals>
+										<goal>report-aggregate</goal>
+									</goals>
+								</execution>
+							</executions>
+						</plugin>
+					</plugins>
+				</pluginManagement>
+				<plugins>
+					<plugin>
+						<groupId>org.jacoco</groupId>
+						<artifactId>jacoco-maven-plugin</artifactId>
+					</plugin>
+				</plugins>
+			</build>
+		</profile>
+	</profiles>
 
 	<repositories>
 		<repository>

@@ -14,6 +14,10 @@
 	<name>SPA Movie Manager backend</name>
 	<description>This is a Spring Boot backend for the SPA Movie Manager</description>
 
+	<properties>
+		<project.rootdir>${project.basedir}/..</project.rootdir>
+	</properties>
+
 	<dependencies>
 		<dependency>
 			<groupId>org.the4thlaw</groupId>
