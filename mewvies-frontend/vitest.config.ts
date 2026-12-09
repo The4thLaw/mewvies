@@ -5,7 +5,9 @@ import viteConfig from './vite.config'
 export default defineConfig(
 	mergeConfig(viteConfig, {
 		test: {
-			setupFiles: ['tests/unit.setup.ts'],
+			setupFiles: [
+				'tests/unit.setup.ts',
+				'tests/services.setup.ts'],
 			environment: 'jsdom',
 
 			coverage: {

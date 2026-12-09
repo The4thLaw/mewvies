@@ -8,10 +8,7 @@ export const useMovieStore = defineStore('movies', () => {
 
 	async function loadMovies() {
 		ui.loading = true
-		console.log('YYYY')
 		movieList.value = await movieService.findAll()
-		console.log('BBBBB')
-		console.log('ZZZZ', movieList.value)
 		ui.loading = false
 	}
 

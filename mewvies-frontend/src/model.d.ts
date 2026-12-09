@@ -3,8 +3,8 @@ interface Movie {
 	localTitle: string
 	sortTitle: string
 	originalTitle: string
-	groupingName: string
-	groupingNumber: number
+	groupingName?: string
+	groupingNumber?: number
 	orderString: string
 	type: 'MOVIE' | 'TV'
 	duration: number
