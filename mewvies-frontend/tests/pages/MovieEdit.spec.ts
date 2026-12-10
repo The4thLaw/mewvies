@@ -9,6 +9,8 @@ vi.mock('vue-router', () => ({
 	useRouter: vi.fn(),
 }))
 
+vi.mock('@/services/movie-service', async () => (await import('@/../tests/__mocks__/services')).movieServiceMock)
+
 describe('MovieEdit.vue', () => {
 	const movieStore = useMovieStore(createTestingPinia({createSpy: vi.fn}))
 

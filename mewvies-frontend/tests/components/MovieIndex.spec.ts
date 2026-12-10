@@ -4,6 +4,8 @@ import { createTestingPinia } from '@pinia/testing'
 import { mount } from '@vue/test-utils'
 import { describe, expect, test, vi } from 'vitest'
 
+vi.mock('@/services/movie-service', async () => (await import('@/../tests/__mocks__/services')).movieServiceMock)
+
 describe('MovieIndex.vue', () => {
 	const movieStore = useMovieStore(createTestingPinia({createSpy: vi.fn}))
 

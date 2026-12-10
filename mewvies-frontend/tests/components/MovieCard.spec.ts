@@ -1,9 +1,11 @@
+import { movieList } from '@/../tests/__data__/movies'
 import MovieCard from '@/components/MovieCard.vue'
 import { useMovieStore } from '@/stores/movies'
 import { createTestingPinia } from '@pinia/testing'
 import { shallowMount } from '@vue/test-utils'
 import { describe, expect, test, vi } from 'vitest'
-import { movieList } from '../__data__/movies'
+
+vi.mock('@/services/movie-service', async () => (await import('@/../tests/__mocks__/services')).movieServiceMock)
 
 describe('MovieCard.vue', () => {
 	const movieStore = useMovieStore(createTestingPinia({createSpy: vi.fn}))

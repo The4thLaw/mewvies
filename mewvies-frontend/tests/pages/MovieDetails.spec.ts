@@ -10,8 +10,11 @@ vi.mock('vue-router', () => ({
 	onBeforeRouteLeave: vi.fn()
 }))
 
+vi.mock('@/services/movie-service', async () => (await import('@/../tests/__mocks__/services')).movieServiceMock)
+
 describe('MovieDetails.vue', () => {
-	const movieStore = useMovieStore(createTestingPinia({createSpy: vi.fn}))
+	const movieStore = useMovieStore(createTestingPinia({ createSpy: vi.fn }))
+
 
 	test('Render a movie', async () => {
 		const wrapper = shallowMount(MovieDetails)
