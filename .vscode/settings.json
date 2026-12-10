@@ -63,5 +63,6 @@
   "json.format.keepLines": true,
   "js/ts.format.semicolons": "remove",
   "prettier.semi": false,
-  "i18n-ally.keystyle": "nested"
+  "i18n-ally.keystyle": "nested",
+  "js/ts.preferences.quoteStyle": "single"
 }
