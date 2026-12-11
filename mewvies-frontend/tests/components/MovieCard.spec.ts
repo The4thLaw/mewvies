@@ -16,8 +16,8 @@ describe('MovieCard.vue', () => {
 				movie: movieList[0]!
 			}
 		})
-		expect(wrapper.text()).toContain('Casino Royale')
-		expect(wrapper.text()).toContain('2006')
-		expect(wrapper.text()).toContain('"hours":2,"minutes":18')
+		expect(wrapper.find('.c-MovieCard__title').text()).toBe('Casino Royale')
+		expect(wrapper.find('.c-MovieCard__year').text()).toBe('2006')
+		expect(wrapper.find('.c-MovieCard__duration').text()).toBe('2h 18min')
 	})
 })

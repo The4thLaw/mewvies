@@ -1,5 +1,24 @@
 import { minutesToHM } from '@/helpers/time'
-import { describe, expect, test } from 'vitest'
+import { describe, expect, test, vi } from 'vitest'
+
+const tMock = (tKey: string, args: Record<string, any>) => JSON.stringify({
+	key: tKey,
+	...args
+})
+
+vi.mock('vue-i18n', () => {
+	return {
+		useI18n: () => ({
+			t: tMock
+		})
+	}
+})
+
+/*
+config.global.mocks = {
+	$t: tMock
+}
+*/
 
 describe('minutesToHM', () => {
 	test('Test with minutes', () => {

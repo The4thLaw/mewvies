@@ -1,25 +1,18 @@
+import mergedMessages from '@intlify/unplugin-vue-i18n/messages'
 import { config } from "@vue/test-utils"
-import { vi } from 'vitest'
-
-const tMock = (tKey: string, args: Record<string, any>) => JSON.stringify({
-	key: tKey,
-	...args
-})
-
-vi.mock('vue-i18n', () => {
-	return {
-		useI18n: () => ({
-			t: tMock
-		})
-	}
-})
-
 import buefy from 'buefy'
-config.global.mocks = {
-	$t: tMock
-}
+import { vi } from 'vitest'
+import { createI18n } from 'vue-i18n'
+
+// Use the actual i18n messages in component tests
+const i18n = createI18n({
+	locale: 'en',
+	messages: mergedMessages
+})
+
+
 config.global.plugins = [
-	buefy
+	buefy, i18n
 ]
 
 vi.mock('@unhead/vue', () => ({
