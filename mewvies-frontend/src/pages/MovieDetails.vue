@@ -110,7 +110,7 @@
 					v-if="watcherStore.watchersWhoFavourited(movie)?.length"
 					class="v-MovieDetails__field v-MovieDetails__favourite"
 				>
-					<label>{{ $t('field.movie.favouriteOf') }}</label>
+					<div class="field-label">{{ $t('field.movie.favouriteOf') }}</div>
 					<div class="v-MovieDetails__value">
 						<b-tooltip
 							v-for="w in watcherStore.watchersWhoFavourited(movie)" :key="w.id"
@@ -121,29 +121,29 @@
 				</div>
 
 				<div class="v-MovieDetails__field">
-					<label>{{ $t('field.movie.originalTitle') }}</label>
+					<div class="field-label">{{ $t('field.movie.originalTitle') }}</div>
 					<div class="v-MovieDetails__value">{{ movie.originalTitle }}</div>
 				</div>
 
 				<div class="v-MovieDetails__field" v-if="movie.groupingName">
-					<label>{{ $t('field.movie.groupingName') }}</label>
+					<div class="field-label">{{ $t('field.movie.groupingName') }}</div>
 					<div class="v-MovieDetails__value">{{ movie.groupingName }}</div>
 				</div>
 
 				<div class="v-MovieDetails__field">
-					<label>{{ $t('field.movie.medium') }}</label>
+					<div class="field-label">{{ $t('field.movie.medium') }}</div>
 					<div class="v-MovieDetails__value" v-if="movie.medium !== 'AVI'">{{ movie.medium }}</div>
 					<div class="v-MovieDetails__value" v-else>{{ $t('field.movie.medium.value.AVI') }}</div>
 
 				</div>
 
 				<div v-if="versions" class="v-MovieDetails__field">
-					<label>{{ $t('field.movie.versions') }}</label>
+					<div class="field-label">{{ $t('field.movie.versions') }}</div>
 					<div class="v-MovieDetails__value">{{ versions }}</div>
 				</div>
 
 				<div class="v-MovieDetails__field">
-					<label>{{ $t('field.movie.viewed') }}</label>
+					<div class="field-label">{{ $t('field.movie.viewed') }}</div>
 					<div class="v-MovieDetails__value">
 						<span>
 							{{ $t(`field.movie.viewed.value.${!watcherStore.isInWatchListOfCurrentWatcher(movie)}`) }}
@@ -152,19 +152,19 @@
 				</div>
 
 				<div v-if="movie.comment" class="v-MovieDetails__field">
-					<label>{{ $t('field.movie.comment') }}</label>
+					<div class="field-label">{{ $t('field.movie.comment') }}</div>
 					<div class="v-MovieDetails__value">{{ movie.comment }}</div>
 				</div>
 
 				<div v-if="movie.loanedTo && movie.loanDate" class="v-MovieDetails__field">
-					<label>{{ $t('field.movie.loan') }}</label>
+					<div class="field-label">{{ $t('field.movie.loan') }}</div>
 					<div class="v-MovieDetails__value">
 						{{ $t('field.movie.loan.value', { loanedTo: movie.loanedTo, loanDate: movie.loanDate }) }}
 					</div>
 				</div>
 
 				<div v-if="directors.length > 0" class="v-MovieDetails__field">
-					<label>{{ $t('field.movie.directing') }}</label>
+					<div class="field-label">{{ $t('field.movie.directing') }}</div>
 					<div class="v-MovieDetails__value">
 						<span v-for="(director, index) in directors" :key="index">
 							{{ director.name }}<template v-if="index != directors.length - 1">, </template>
@@ -173,7 +173,7 @@
 				</div>
 
 				<div v-if="topCast.length > 0" class="v-MovieDetails__field">
-					<label>{{ $t('field.movie.actors') }}</label>
+					<div class="field-label">{{ $t('field.movie.actors') }}</div>
 					<div class="v-MovieDetails__value">
 						<span v-for="(actor, index) in topCast" :key="index">
 							{{ actor.name }}
@@ -185,30 +185,32 @@
 				</div>
 
 				<div v-if="tmdbMovieData?.budget" class="v-MovieDetails__field">
-					<label>{{ $t('field.movie.budget') }}</label>
+					<div class="field-label">{{ $t('field.movie.budget') }}</div>
 					<div class="v-MovieDetails__value">
 						{{ n(tmdbMovieData.budget) }} $
 					</div>
 				</div>
 
 				<div v-if="tmdbData?.overview" class="v-MovieDetails__field">
-					<label>{{ $t('field.movie.overview') }}</label>
+					<div class="field-label">{{ $t('field.movie.overview') }}</div>
 					<p class="v-MovieDetails__value">
 						{{ tmdbData.overview }}
 					</p>
 				</div>
 
 				<div v-if="mainTrailer" class="v-MovieDetails__field">
-					<label>{{ $t('field.movie.mainTrailer') }}</label>
+					<div class="field-label">{{ $t('field.movie.mainTrailer') }}</div>
 					<div>
-						<iframe class="v-MovieDetails__trailer" type="text/html"
+						<iframe
+							class="v-MovieDetails__trailer" type="text/html"
+							:title="$t('field.movie.mainTrailer')"
 							:src="`https://www.youtube.com/embed/${mainTrailer.key}?autoplay=0&cc_lang_pref=fr&cc_load_policy=1&rel=0`"
-							frameborder="0"></iframe>
+							></iframe>
 					</div>
 				</div>
 
 				<div v-if="otherTrailers?.length" class="v-MovieDetails__field">
-					<label>{{ $t('field.movie.otherTrailers') }}</label>
+					<div class="field-label">{{ $t('field.movie.otherTrailers') }}</div>
 					<ul>
 						<li v-for="t in otherTrailers" :key="t.key">
 							<a :href="`https://www.youtube.com/watch?v=${t.key}`" class="link" target="_blank">
@@ -578,7 +580,8 @@ body {
 	&__field {
 		margin-bottom: 1em;
 
-		label {
+		.field-label {
+			text-align: left;
 			font-weight: bold;
 		}
 	}

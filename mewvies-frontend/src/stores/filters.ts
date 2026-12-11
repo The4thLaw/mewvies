@@ -87,8 +87,8 @@ export const useMovieFilters = defineStore('filters', () => {
 			if (
 				f.title &&
 				!(
-					(movie.localTitle && movie.localTitle.toLocaleLowerCase().includes(f.title.toLocaleLowerCase())) ||
-					(movie.originalTitle && movie.originalTitle.toLocaleLowerCase().includes(f.title.toLocaleLowerCase()))
+					(movie?.localTitle.toLocaleLowerCase().includes(f.title.toLocaleLowerCase())) ||
+					(movie?.originalTitle.toLocaleLowerCase().includes(f.title.toLocaleLowerCase()))
 				)
 			) {
 				return false
@@ -127,7 +127,7 @@ export const useMovieFilters = defineStore('filters', () => {
 		})
 
 		// Doubly-link the list. Note that this corrupts the main movie list but it's not a problem
-		if (filtered.length == 1) {
+		if (filtered.length === 1) {
 			filtered[0]!.next = undefined
 			filtered[0]!.previous = undefined
 		} else if (filtered.length > 1) {
