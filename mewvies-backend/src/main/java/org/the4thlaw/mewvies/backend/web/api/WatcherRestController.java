@@ -13,6 +13,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import org.the4thlaw.mewvies.backend.exception.NoSuchWatcherException;
 import org.the4thlaw.mewvies.backend.model.Watcher;
 import org.the4thlaw.mewvies.backend.service.IWatcherService;
 
@@ -24,33 +25,69 @@ import org.the4thlaw.mewvies.backend.service.IWatcherService;
 public class WatcherRestController {
 	private final IWatcherService service;
 
+	/**
+	 * Default constructor.
+	 * 
+	 * @param service The watcher service.
+	 */
 	public WatcherRestController(IWatcherService service) {
 		this.service = service;
 	}
 
+	/**
+	 * Finds all watchers.
+	 * 
+	 * @return the watchers.
+	 */
 	@GetMapping(value = { "", "/" }, produces = MediaType.APPLICATION_JSON_VALUE)
 	public Iterable<Watcher> listWatchers() {
 		return service.findAll();
 	}
 
+	/**
+	 * Saves the provided watcher.
+	 * 
+	 * @param watcher The watcher to save.
+	 * @return The saved watcher (includes the ID for new watchers)
+	 */
 	@PostMapping(value = "/", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
 	public Watcher saveNewWatcher(@RequestBody Watcher watcher) {
 		return service.save(watcher);
 	}
 
+	/**
+	 * Finds a watcher based on their ID.
+	 * 
+	 * @param id The watcher identifier.
+	 * @return The found watcher.
+	 * @throws NoSuchWatcherException if the watcher isn't found.
+	 */
 	@GetMapping(value = "/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
-	public Watcher getWatcher(@PathVariable("id") Long id) {
+	public Watcher getWatcher(@PathVariable Long id) {
 		return service.findById(id);
 	}
 
+	/**
+	 * Updates the provided watcher.
+	 * 
+	 * @param id The watcher identifier.
+	 * @param watcher The watcher to update.
+	 * @return The saved watcher
+	 */
 	@PutMapping(value = "/{id}", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
-	public Watcher saveExistingWatcher(@PathVariable("id") Long id, @RequestBody Watcher watcher) {
+	public Watcher saveExistingWatcher(@PathVariable Long id, @RequestBody Watcher watcher) {
 		service.assertWatcherExists(id);
 		return service.save(watcher);
 	}
 
+	/**
+	 * Deletes a watcher.
+	 * 
+	 * @param id The identifier of the watcher to delete.
+	 * @throws NoSuchWatcherException if the watcher isn't found.
+	 */
 	@DeleteMapping(value = "/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
-	public void deleteWatcher(@PathVariable("id") Long id) {
+	public void deleteWatcher(@PathVariable Long id) {
 		service.delete(id);
 	}
 
