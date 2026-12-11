@@ -1,8 +1,9 @@
 package org.the4thlaw.mewvies.backend.model;
 
 import java.text.Normalizer;
-import java.util.Date;
+import java.time.LocalDate;
 import java.util.Locale;
+import java.util.regex.Pattern;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -40,6 +41,8 @@ import lombok.Data;
 @Entity
 @Table(name = "MOVIES")
 public class Movie {
+	private static final Pattern MARKERS_PATTERN = Pattern.compile("\\p{M}");
+
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	@Column
@@ -95,7 +98,7 @@ public class Movie {
 
 	@Column(name = "loan_date")
 	@JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd")
-	private Date loanDate;
+	private LocalDate loanDate;
 
 	@Column(name = "cover_url")
 	private String coverUrl;
@@ -126,7 +129,9 @@ public class Movie {
 		if (input == null) {
 			return null;
 		}
-		return Normalizer.normalize(input, Normalizer.Form.NFKD).replaceAll("\\p{M}", "");
+		return MARKERS_PATTERN
+				.matcher(Normalizer.normalize(input, Normalizer.Form.NFKD))
+				.replaceAll("");
 	}
 
 	public String getOrderString() {

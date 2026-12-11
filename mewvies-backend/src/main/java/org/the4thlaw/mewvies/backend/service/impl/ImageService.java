@@ -47,6 +47,7 @@ public class ImageService implements IImageService {
 	private static final Logger LOGGER = LoggerFactory.getLogger(ImageService.class);
 
 	private static final Pattern HTTP_URL_PATTERN = Pattern.compile("^https?://.*$");
+	private static final Pattern FILENAME_PATTERN = Pattern.compile("^(.+)(\\.[a-z]+)$");
 
 	private static final int CT_QUALITY = 1;
 	private static final int CT_NUM_COLORS = 5;
@@ -242,7 +243,6 @@ public class ImageService implements IImageService {
 		return getImage(backdropPath, name, width);
 	}
 
-	// TODO: add logs
 	private Resource getImage(Path directory, String name, Optional<Integer> width) {
 		Path imagePath = directory.resolve(name);
 		if (!Files.isReadable(imagePath)) {
@@ -253,7 +253,7 @@ public class ImageService implements IImageService {
 		if (width.isPresent()) {
 			int desiredWidth = width.get();
 
-			String resizedFilename = name.replaceAll("^(.+)(\\.[a-z]+)$", "$1@" + width.get() + "$2");
+			String resizedFilename = FILENAME_PATTERN.matcher(name).replaceAll("$1@" + width.get() + "$2");
 			Path thumbDir = directoryService.getThumbnailsDirectory()
 					.resolve(directory.getFileName());
 			try {
@@ -281,6 +281,7 @@ public class ImageService implements IImageService {
 			try {
 				String extension = name.substring(name.lastIndexOf('.') + 1);
 				ImageIO.write(buffThumb, extension, resizedPath.toFile());
+				LOGGER.debug("Thumbnail written to {}", resizedPath);
 				return new FileSystemResource(resizedPath);
 			} catch (IOException e) {
 				// Ensure we don't store invalid contents
