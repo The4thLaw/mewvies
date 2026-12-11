@@ -2,8 +2,8 @@
 	<div>
 		<b-tabs v-model="activeTab">
 			<b-tab-item :label="$t('manage.settings.tab')">
-				<b-field :label="$t('manage.settings.tmdbKey')">
-					<b-input v-model="settingsStore.settings.tmdbKey" />
+				<b-field :label="$t('manage.settings.tmdbKey')" label-for="tmdbKey">
+					<b-input v-model="settingsStore.settings.tmdbKey" id="tmdbKey"/>
 				</b-field>
 				<b-notification
 					type="is-info"
@@ -14,8 +14,8 @@
 					<a href="https://www.themoviedb.org/settings/api" class="link" target="_blank">https://www.themoviedb.org/settings/api</a>
 				</b-notification>
 
-				<b-field :label="$t('manage.settings.colorMode')">
-					<b-select v-model="settingsStore.settings.colorMode">
+				<b-field :label="$t('manage.settings.colorMode')" label-for="colorMode">
+					<b-select v-model="settingsStore.settings.colorMode" id="colorMode">
 						<option value="auto">{{ $t(`manage.settings.colorMode.auto.${isBrowserDark?'dark':'light'}`) }}</option>
 						<option value="light">{{ $t('manage.settings.colorMode.light') }}</option>
 						<option value="dark">{{ $t('manage.settings.colorMode.dark') }}</option>

@@ -1,7 +1,7 @@
 <template>
 	<div class="c-DarkModeSwitch">
 		<MdiIcon :path="mdiBrightness5" />
-		<b-switch v-model="isSelectedDark" size="is-small" />
+		<b-switch v-model="isSelectedDark" size="is-small" :aria-label="$t('manage.settings.colorMode')"/>
 		<MdiIcon :path="mdiBrightness2" />
 	</div>
 </template>

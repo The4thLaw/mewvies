@@ -1,13 +1,13 @@
 <template>
 	<div class="v-WatcherEdit">
 		<form ref="form" @submit.prevent="saveWatcher">
-			<b-field :label="$t('field.watcher.name')">
-				<b-input v-model="watcher.name" required />
+			<b-field :label="$t('field.watcher.name')" label-for="watcher-name">
+				<b-input v-model="watcher.name" required id="watcher-name" />
 			</b-field>
 
 			<h2>{{ $t('field.watcher.avatar') }}</h2>
-			<b-field :label="$t('field.watcher.avatar.style')">
-				<b-select v-model="avatarStyleName" required>
+			<b-field :label="$t('field.watcher.avatar.style')" label-for="avatar-style-name">
+				<b-select v-model="avatarStyleName" required id="avatar-style-name">
 					<option value="bottts-neutral">Bottts Neutral</option>
 					<option value="clay">Clay</option>
 					<option value="critters">Critters</option>

@@ -18,41 +18,52 @@
 			/>
 
 			<template v-if="!isWizardActive">
-				<b-field :label="$t('field.movie.localTitle')">
-					<b-input v-model="movie.localTitle" required />
+				<b-field :label="$t('field.movie.localTitle')" label-for="movie-localTitle">
+					<b-input v-model="movie.localTitle" required id="movie-localTitle" />
 				</b-field>
 
-				<b-field :label="$t('field.movie.originalTitle')">
-					<b-input v-model="movie.originalTitle" required />
+				<b-field :label="$t('field.movie.originalTitle')" label-for="movie-originalTitle">
+					<b-input v-model="movie.originalTitle" required id="movie-originalTitle"/>
 				</b-field>
 
-				<b-field :label="$t('field.movie.sortTitle')">
-					<b-input v-model="movie.sortTitle" />
+				<b-field :label="$t('field.movie.sortTitle')" label-for="movie-sortTitle">
+					<b-input v-model="movie.sortTitle" id="movie-sortTitle" />
 				</b-field>
 
-				<b-field :label="$t('field.movie.groupingName')">
+				<b-field :label="$t('field.movie.groupingName')" label-for="movie-groupingName">
 					<b-autocomplete
 						v-model="movie.groupingName"
 						ref="autocomplete"
 						:data="movieStore.groupings"
 						:open-on-focus="true"
+						id="movie-groupingName"
 					/>
 				</b-field>
 
-				<b-field :label="$t('field.movie.groupingNumber')" v-if="movie.groupingName">
-					<b-numberinput v-model="movie.groupingNumber" :required="!!movie.groupingName" />
+				<b-field
+					v-if="movie.groupingName"
+					:label="$t('field.movie.groupingNumber')"
+					label-for="movie-groupingNumber"
+				>
+					<b-numberinput
+						v-model="movie.groupingNumber" :required="!!movie.groupingName"
+						id="movie-groupingNumber"
+					/>
 				</b-field>
 
-				<b-field v-if="movie.type === 'MOVIE'" :label="$t('field.movie.duration.edit')">
-					<b-numberinput v-model="movie.duration" />
+				<b-field
+					v-if="movie.type === 'MOVIE'"
+					:label="$t('field.movie.duration.edit')" label-for="movie-duration"
+				>
+					<b-numberinput v-model="movie.duration" id="movie-duration" />
 				</b-field>
 
-				<b-field :label="$t('field.movie.year')">
-					<b-numberinput v-model="movie.year" />
+				<b-field :label="$t('field.movie.year')" label-for="movie-year">
+					<b-numberinput v-model="movie.year" id="movie-year" />
 				</b-field>
 
-				<b-field :label="$t('field.movie.medium')">
-					<b-select v-model="movie.medium" required>
+				<b-field :label="$t('field.movie.medium')" label-for="movie-medium">
+					<b-select v-model="movie.medium" required id="movie-medium">
 							<option>Blu-Ray</option>
 							<option>DVD</option>
 							<option>DVD Rip</option>
@@ -66,17 +77,18 @@
 					<b-checkbox v-model="movie.subtitled">{{ $t('field.movie.versions.value.subtitled') }}</b-checkbox>
 				</b-field>
 
-				<b-field :label="$t('field.movie.comment')">
-					<b-input v-model="movie.comment" />
+				<b-field :label="$t('field.movie.comment')" label-for="movie-comment" >
+					<b-input v-model="movie.comment" id="movie-comment" />
 				</b-field>
 
-				<b-field :label="$t('field.movie.loanedTo')">
-					<b-input v-model="movie.loanedTo" />
+				<b-field :label="$t('field.movie.loanedTo')" label-for="movie-loanedTo">
+					<b-input v-model="movie.loanedTo" id="movie-loanedTo" />
 				</b-field>
 
-				<b-field :label="$t('field.movie.loanDate')">
+				<b-field :label="$t('field.movie.loanDate')" label-for="movie-loanDate">
 					<b-datepicker
 						v-model="movie.loanDate"
+						id="movie-loanDate"
 						:show-week-number="false"
 						locale="fr"
 						icon="calendar-today"

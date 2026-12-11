@@ -17,8 +17,8 @@
 			:has-navigation="false"
         >
             <b-step-item step="1" :label="$t('tmdb.wizard.search')" :clickable="false">
-                <b-field :label="$t('tmdb.search.criteria')">
-					<b-input v-model="searchInput" @input="searchTMDB" />
+                <b-field :label="$t('tmdb.search.criteria')" label-for="tmdb-searchInput ">
+					<b-input v-model="searchInput" @input="searchTMDB" id="tmdb-searchInput"/>
 				</b-field>
 
 				<div v-if="tmdbSearchResults?.length" class="c-TmdbWizard__searchResults">

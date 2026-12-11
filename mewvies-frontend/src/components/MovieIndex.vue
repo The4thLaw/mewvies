@@ -10,11 +10,11 @@
             <div class="card c-MovieIndex__filterCard">
                 <div class="card-content">
                     <div class="content">
-						<b-field :label="$t('field.movie.localTitle')">
-							<b-input v-model="filters.title" />
+						<b-field :label="$t('field.movie.localTitle')" label-for="filters-title">
+							<b-input v-model="filters.title" id="filters-title" />
 						</b-field>
-						<b-field :label="$t('field.movie.groupingName')">
-							<b-select v-model="filters.groupingName">
+						<b-field :label="$t('field.movie.groupingName')" label-for="filters-groupingName">
+							<b-select v-model="filters.groupingName" id="filters-groupingName">
 								<option value=""></option>
 								<option v-for="g in movieStore.groupings" :key="g" :value="g">
 									{{ g }}
@@ -24,18 +24,30 @@
 						<b-field :label="$t('field.movie.duration')">
 							<div class="c-MovieIndex__fieldGroup">
 								<span class="label">{{ $t('field.movie.duration.filter.between') }}</span>
-								<b-numberinput v-model="filters.minDuration" />
+								<b-numberinput
+									v-model="filters.minDuration"
+									:aria-label="$t('field.movie.duration.filter.min')"
+								/>
 								<span class="label">{{ $t('field.movie.duration.filter.and') }}</span>
-								<b-numberinput v-model="filters.maxDuration" />
+								<b-numberinput
+									v-model="filters.maxDuration"
+									:aria-label="$t('field.movie.duration.filter.max')"
+								/>
 								<span class="label">{{ $t('field.movie.duration.filter.minutes') }}</span>
 							</div>
 						</b-field>
 						<b-field :label="$t('field.movie.year')">
 							<div class="c-MovieIndex__fieldGroup">
 								<span class="label">{{ $t('field.movie.year.filter.between') }}</span>
-								<b-numberinput v-model="filters.minYear" />
+								<b-numberinput
+									v-model="filters.minYear"
+									:arial-label="$t('field.movie.year.filter.min')"
+								/>
 								<span class="label">{{ $t('field.movie.year.filter.and') }}</span>
-								<b-numberinput v-model="filters.maxYear" />
+								<b-numberinput
+									v-model="filters.maxYear"
+									:arial-label="$t('field.movie.year.filter.max')"
+								/>
 							</div>
 						</b-field>
 						<b-field :label="$t('field.movie.medium')">

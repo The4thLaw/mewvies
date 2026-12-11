@@ -30,7 +30,8 @@ app.use(router)
 app.use(i18n)
 app.use(buefy, {
 	defaultIconComponent: 'mdi-icon',
-	defaultIconPack: undefined
+	defaultIconPack: undefined,
+	defaultCompatFallthrough: false
 })
 app.use(createHead())
 app.use(fullscreenImagePlugin)
