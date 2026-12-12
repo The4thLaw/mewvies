@@ -181,6 +181,12 @@
 									<artifactId>h2</artifactId>
 									<version>2.4.240</version>
 								</artifactItem>
+								<!-- v1.6 -->
+								<artifactItem>
+									<groupId>com.h2database</groupId>
+									<artifactId>h2</artifactId>
+									<version>2.5.252</version>
+								</artifactItem>
 							</artifactItems>
 							<outputDirectory>${project.build.directory}/legacy-h2-versions</outputDirectory>
 							<overWriteReleases>true</overWriteReleases>
