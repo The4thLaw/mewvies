@@ -5,7 +5,9 @@ import { describe, expect, test, vi } from 'vitest'
 vi.mock('axios', () => ({
 	default: {
 		get: () => Promise.resolve({data: {}}),
+		// eslint-disable-next-line @typescript-eslint/no-explicit-any
 		post: (url: string, data: any) => Promise.resolve({data}),
+		// eslint-disable-next-line @typescript-eslint/no-explicit-any
 		put: (url: string, data: any) => Promise.resolve({data}),
 		delete: () => Promise.resolve({data: {}}),
 	}

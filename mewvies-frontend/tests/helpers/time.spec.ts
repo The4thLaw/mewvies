@@ -1,6 +1,7 @@
 import { minutesToHM } from '@/helpers/time'
 import { describe, expect, test, vi } from 'vitest'
 
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 const tMock = (tKey: string, args: Record<string, any>) => JSON.stringify({
 	key: tKey,
 	...args

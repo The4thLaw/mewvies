@@ -8,7 +8,8 @@ import { describe, expect, test, vi } from 'vitest'
 vi.mock('@/services/movie-service', async () => (await import('@/../tests/__mocks__/services')).movieServiceMock)
 
 describe('MovieCard.vue', () => {
-	const movieStore = useMovieStore(createTestingPinia({createSpy: vi.fn}))
+	// Init the movie store mock
+	useMovieStore(createTestingPinia({createSpy: vi.fn}))
 
 	test('Render a card', async () => {
 		const wrapper = shallowMount(MovieCard, {

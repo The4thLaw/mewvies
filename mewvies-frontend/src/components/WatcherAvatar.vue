@@ -47,7 +47,7 @@ const avatarStyleName = computed(() => !props.data || props.data === '+' ? undef
 const avatarSeed = computed(() => !props.data || props.data === '+' ? undefined : props.data.split(':')[1])
 
 const avatarStyleObject = computed(() => avatarStyleName.value ? new Style(styles[avatarStyleName.value]) : undefined)
-const avatarObject = computed(() => avatarStyleName.value ? new Avatar(avatarStyleObject.value, {
+const avatarObject = computed(() => avatarStyleName.value ? new Avatar(avatarStyleObject.value!, {
   seed: avatarSeed.value,
   borderRadius: 50,
   translateY: avatarStyleName.value === 'clay' ? -6 : 0,

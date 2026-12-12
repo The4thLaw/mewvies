@@ -12,9 +12,9 @@
     "test:ui": "vitest --ui",
     "test:ci": "vitest run --coverage --no-file-parallelism",
     "type-check": "vue-tsc --build",
-    "lint": "run-s \"lint:*\"",
+    "lint": "run-s 'lint:*'",
     "lint:oxlint": "oxlint . --fix",
-    "lint:eslint": "eslint . --fix --cache",
+    "lint:eslint": "eslint . --fix --cache --ignore-pattern 'dev-dist/**'",
     "format": "prettier --write --experimental-cli src/",
     "sync-pom-version": "sync-pom-version"
   },
