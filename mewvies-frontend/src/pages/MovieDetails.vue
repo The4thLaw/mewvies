@@ -63,6 +63,7 @@
 						withDownload: false,
 						maxHeight: '100vh'
 					}"
+					:alt="$t('tmdb.search.poster.for', {title: movie.localTitle})"
 				>
 				<div v-if="!coverUrl" class="v-MovieDetails__defaultCover">
 					<MdiIcon :path="mdiMovieOpen" />
@@ -579,11 +580,6 @@ body {
 
 	&__field {
 		margin-bottom: 1em;
-
-		.field-label {
-			text-align: left;
-			font-weight: bold;
-		}
 	}
 
 	&__favourite &__value {

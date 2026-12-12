@@ -26,6 +26,7 @@
 						v-for="(searchResult) in tmdbSearchResults" :key="searchResult.id"
 						class="card"
 						@click="selectMovie(searchResult.id)"
+						@keyup.enter="selectMovie(searchResult.id)"
 					>
 						<div class="card-image">
 							<figure class="image">
@@ -79,10 +80,11 @@
 						<label
 							:for="`poster_${i}`"
 							@click="activeStep++"
+							@keyup.enter="activeStep++"
 						>
 							<img
 								:src="`https://image.tmdb.org/t/p/w300/${poster.file_path}`"
-								:alt="$t('tmdb.search.backdrop.for', {title: movie.localTitle})"
+								:alt="$t('tmdb.search.poster.for', {title: movie.localTitle})"
 							>
 						</label>
 					</div>
@@ -104,7 +106,10 @@
 						<label
 							:for="`backdrop_${i}`"
 						>
-							<img :src="`https://image.tmdb.org/t/p/w342/${backdrop.file_path}`">
+							<img
+								:src="`https://image.tmdb.org/t/p/w342/${backdrop.file_path}`"
+								:alt="$t('tmdb.search.backdrop.for', {title: movie.localTitle})"
+							>
 						</label>
 					</div>
 				</div>

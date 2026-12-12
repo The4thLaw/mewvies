@@ -180,6 +180,11 @@ html {
 	.b-numberinput {
 		width: 12em;
 	}
+
+	.field-label {
+		text-align: left;
+		font-weight: bold;
+	}
 }
 
 a {
