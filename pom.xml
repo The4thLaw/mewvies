@@ -84,6 +84,29 @@
 
 	<profiles>
 		<profile>
+			<id>check-deps</id>
+			<!-- Run with e.g. mvn site -Pdev,check-deps -DskipTests -U -->
+			<reporting>
+				<plugins>
+					<plugin>
+						<groupId>org.codehaus.mojo</groupId>
+						<artifactId>versions-maven-plugin</artifactId>
+						<version>2.26.0</version>
+						<reportSets>
+							<reportSet>
+								<reports>
+									<report>dependency-updates-report</report>
+									<report>plugin-updates-report</report>
+									<report>property-updates-report</report>
+								</reports>
+							</reportSet>
+						</reportSets>
+					</plugin>
+				</plugins>
+			</reporting>
+		</profile>
+
+		<profile>
 			<id>coverage</id>
 			<build>
 				<pluginManagement>

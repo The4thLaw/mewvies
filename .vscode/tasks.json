@@ -40,7 +40,7 @@
     {
       "label": "Maven check dependencies",
       "type": "shell",
-      "command": "./mvnw -B site check-deps '-Dstyle.color=always' -DskipTests",
+      "command": "./mvnw -B site -Pcheck-deps '-Dstyle.color=always' -DskipTests -U",
       "group": "build"
     },
     {
