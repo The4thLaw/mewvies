@@ -24,7 +24,7 @@
 
 	<properties>
 		<java.version>25</java.version>
-		<js.frontend-maven-plugin.version>1.15.4</js.frontend-maven-plugin.version>
+		<js.frontend-maven-plugin.version>2.0.2</js.frontend-maven-plugin.version>
 		<js.node.version>v24.18.0</js.node.version>
 		<org.the4thlaw.commons.version>1.5.0</org.the4thlaw.commons.version>
 
@@ -43,7 +43,7 @@
 			<plugin>
 				<groupId>org.openrewrite.maven</groupId>
 				<artifactId>rewrite-maven-plugin</artifactId>
-				<version>6.43.0</version>
+				<version>6.46.1</version>
 				<configuration>
 					<exportDatatables>true</exportDatatables>
 					<activeRecipes>
@@ -55,12 +55,12 @@
 					<dependency>
 						<groupId>org.openrewrite.recipe</groupId>
 						<artifactId>rewrite-migrate-java</artifactId>
-						<version>3.39.0</version>
+						<version>3.42.1</version>
 					</dependency>
 					<dependency>
 						<groupId>org.openrewrite.recipe</groupId>
 						<artifactId>rewrite-spring</artifactId>
-						<version>6.34.0</version>
+						<version>6.37.1</version>
 					</dependency>
 				</dependencies>
 			</plugin>
@@ -70,7 +70,7 @@
 				<plugin>
 					<groupId>org.apache.maven.plugins</groupId>
 					<artifactId>maven-release-plugin</artifactId>
-					<version>2.5.3</version>
+					<version>3.3.1</version>
 			        <configuration>
 						<tagNameFormat>v@{project.version}</tagNameFormat>
 						<pushChanges>false</pushChanges>
@@ -83,29 +83,6 @@
 	</build>
 
 	<profiles>
-		<profile>
-			<id>check-deps</id>
-			<!-- Run with e.g. mvn site -Pdev,check-deps -DskipTests -U -->
-			<reporting>
-				<plugins>
-					<plugin>
-						<groupId>org.codehaus.mojo</groupId>
-						<artifactId>versions-maven-plugin</artifactId>
-						<version>2.26.0</version>
-						<reportSets>
-							<reportSet>
-								<reports>
-									<report>dependency-updates-report</report>
-									<report>plugin-updates-report</report>
-									<report>property-updates-report</report>
-								</reports>
-							</reportSet>
-						</reportSets>
-					</plugin>
-				</plugins>
-			</reporting>
-		</profile>
-
 		<profile>
 			<id>coverage</id>
 			<build>
