@@ -77,9 +77,7 @@ export const useWatcherStore = defineStore('watcher', () => {
 	}
 
 	function addTo(list: Ref<ParsedWatcherList>, m: Movie) {
-		if (list.value[watcher.value.id] === undefined) {
-			list.value[watcher.value.id] = new Set()
-		}
+		list.value[watcher.value.id] ??= new Set()
 		list.value[watcher.value.id]!.add(m.id)
 	}
 
@@ -109,10 +107,7 @@ export const useWatcherStore = defineStore('watcher', () => {
 		return isInList(watchList, m)
 	}
 
-	function isInList(list: Ref<ParsedWatcherList>, m: Movie, w?: Watcher): boolean {
-		if (w === undefined) {
-			w = watcher.value
-		}
+	function isInList(list: Ref<ParsedWatcherList>, m: Movie, w: Watcher = watcher.value): boolean {
 		return list.value[w.id]?.has(m.id) ?? false
 	}
 

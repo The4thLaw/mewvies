@@ -82,7 +82,7 @@ export const useMovieFilters = defineStore('filters', () => {
 	})
 
 	const filteredMovieList = computed(() => {
-		const filtered = movieStore.movieList.filter((movie: Movie) => {
+		const filtered: Movie[] = movieStore.movieList.filter((movie: Movie) => {
 			const f = deferredFilters.value
 			if (
 				f.title &&
@@ -138,7 +138,7 @@ export const useMovieFilters = defineStore('filters', () => {
 				filtered[i]!.previous = prev
 				prev = filtered[i]!
 			}
-			filtered[filtered.length - 1]!.next = undefined
+			filtered.at(-1)!.next = undefined
 		}
 
 		return filtered

@@ -11,8 +11,8 @@ export function useTmdb() {
 		language
 	}));
 
-	async function getTrailers(id: number, language: string) {
-		const results = (await tmdb.value.movies.videos({ movie_id: id, language: language as Language })).results
+	async function getTrailers(id: number, lang: string) {
+		const results = (await tmdb.value.movies.videos({ movie_id: id, language: lang as Language })).results
 		return results.filter((t) => t.type === 'Trailer' && t.site === 'YouTube')
 	}
 

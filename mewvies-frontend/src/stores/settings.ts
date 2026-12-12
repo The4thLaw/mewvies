@@ -6,20 +6,20 @@ import type { WatchHandle } from 'vue'
 const html = document.querySelector('html')!
 const body = document.body
 
+function setColorMode(mode: SettingsColorMode) {
+	html.classList.remove('mew-prefers-light-mode', 'mew-prefers-dark-mode')
+	delete body.dataset['theme']
+	if (mode !== 'auto') {
+		html.classList.add(`mew-prefers-${mode}-mode`)
+		body.dataset['theme'] = mode
+	}
+}
+
 export const useSettingsStore = defineStore('settings', () => {
 	const settings = useStorage<Settings>('mewvies.settings', {
 		tmdbKey: '',
 		colorMode: 'auto'
 	})
-
-	function setColorMode(mode: SettingsColorMode) {
-		html.classList.remove('mew-prefers-light-mode', 'mew-prefers-dark-mode')
-		delete body.dataset['theme']
-		if (mode !== 'auto') {
-			html.classList.add(`mew-prefers-${mode}-mode`)
-			body.dataset['theme'] = mode
-		}
-	}
 
 	setColorMode(settings.value.colorMode)
 	watch(() => settings.value.colorMode, setColorMode)
