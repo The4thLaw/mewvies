@@ -16,6 +16,7 @@
 
 	<properties>
 		<project.rootdir>${project.basedir}/..</project.rootdir>
+		<argLine>-Dmewvies.data.directory=target/data-directory</argLine>
 	</properties>
 
 	<dependencies>
@@ -184,6 +185,18 @@
 							<outputDirectory>${project.build.directory}/legacy-h2-versions</outputDirectory>
 							<overWriteReleases>true</overWriteReleases>
 						</configuration>
+					</execution>
+				</executions>
+			</plugin>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-failsafe-plugin</artifactId>
+				<executions>
+					<execution>
+						<goals>
+							<goal>integration-test</goal>
+							<goal>verify</goal>
+						</goals>
 					</execution>
 				</executions>
 			</plugin>

@@ -22,21 +22,22 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 @SpringBootTest(classes = MewviesBackendApplication.class)
 @AutoConfigureMockMvc
-@Transactional
+@Transactional(readOnly = true)
 class MovieRestControllerIT {
 	@Autowired
 	private MockMvc mvc;
 
 	@Test
 	void listMovies() throws Exception {
-		// TODO: check ordering
 		mvc.perform(get("/api/movies/")//
 				.contentType(MediaType.APPLICATION_JSON))
 
 				.andExpect(status().isOk())//
 				.andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_JSON))
-				.andExpect(jsonPath("$[0].id", is(1)))//
-				.andExpect(jsonPath("$[0].originalTitle", is("Despicable Me")));
+				.andExpect(jsonPath("$[0].id", is(1)))
+				.andExpect(jsonPath("$[0].originalTitle", is("Casino Royale")))
+				.andExpect(jsonPath("$[1].id", is(3)))
+				.andExpect(jsonPath("$[1].originalTitle", is("Quantum of Solace")));
 	}
 
 	@Test
@@ -47,13 +48,14 @@ class MovieRestControllerIT {
 				.andExpect(status().isOk())//
 				.andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_JSON))
 				.andExpect(jsonPath("$.id", is(1)))//
-				.andExpect(jsonPath("$.originalTitle", is("Despicable Me")));
+				.andExpect(jsonPath("$.originalTitle", is("Casino Royale")));
 	}
 
 	@Test
 	void notFoundHandlers() throws Exception {
 		mvc.perform(get("/api/movies/42")//
 				.contentType(MediaType.APPLICATION_JSON))//
+				.andExpect(r -> r.getResponse().getContentAsString().equals("sdfsfsdfsdf"))
 				.andExpect(status().isNotFound());
 
 		mvc.perform(delete("/api/movies/42"))//
@@ -95,21 +97,28 @@ class MovieRestControllerIT {
 
 	@Test
 	void updateMovie() throws Exception {
-		mvc.perform(put("/api/movies/2").contentType(MediaType.APPLICATION_JSON).content(//
-				"{ \"id\": 2, \"originalTitle\": \"Pacific Rim 2\", \"localTitle\": \"Pacific Rim 2\", \"type\": \"MOVIE\" }"))
+		mvc.perform(put("/api/movies/1").contentType(MediaType.APPLICATION_JSON).content(//
+				"""
+						{
+							"id": 1,
+							"originalTitle": "Pacific Rim 2",
+							"localTitle": "Pacific Rim 2",
+							"type": "MOVIE",
+							"version": 1
+						}"""))
 
 				.andExpect(status().isOk())//
 				.andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_JSON))
-				.andExpect(jsonPath("$.id", is(2)))//
+				.andExpect(jsonPath("$.id", is(1)))
 				.andExpect(jsonPath("$.originalTitle", is("Pacific Rim 2")));
 	}
 
 	@Test
 	void deleteMovie() throws Exception {
-		mvc.perform(delete("/api/movies/2"))//
+		mvc.perform(delete("/api/movies/3"))//
 				.andExpect(status().isOk());
 
-		mvc.perform(get("/api/movies/2")//
+		mvc.perform(get("/api/movies/3")//
 				.contentType(MediaType.APPLICATION_JSON))//
 				.andExpect(status().isNotFound());
 	}
