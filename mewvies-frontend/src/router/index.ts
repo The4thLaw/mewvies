@@ -93,7 +93,7 @@ const router = createRouter({
 
 router.beforeEach((to) => {
 	if (to.path === '/login' || /^\/watchers\/.*/.test(to.path)) {
-		return
+		return undefined
 	}
 
 	const watcher = localStorage.getItem('mewvies.watcher')
@@ -101,6 +101,8 @@ router.beforeEach((to) => {
 		console.debug('No watcher selected, redirecting to the login page')
 		return '/login'
 	}
+
+	return undefined
 })
 
 export default router

@@ -34,6 +34,7 @@ export const useWatcherStore = defineStore('watcher', () => {
 			watcher.value = loaded
 			await loadWatchers()
 		} catch (e: any) {
+			// For any error, ask the user to select anew
 			console.warn('Watcher from local storage is no longer valid, requesting new selection')
 			await router.push('/login')
 		}

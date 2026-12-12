@@ -129,7 +129,6 @@ const route = useRoute()
 
 const ITEMS_PER_PAGE = 10
 const infinitePage = ref([] as Movie[])
-// TODO: reset infinite on page change (covers -> scroll -> text -> covers)
 const canLoadMore = computed(() => infinitePage.value.length < filteredMovieList.value.length)
 
 onMounted(() => {
