@@ -32,25 +32,21 @@ import org.springframework.http.MediaType;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import org.the4thlaw.commons.services.image.BaseImageService;
 import org.the4thlaw.commons.services.io.IDirectoryService;
 import org.the4thlaw.mewvies.backend.exception.ImageProcessingException;
 import org.the4thlaw.mewvies.backend.exception.NoSuchImageException;
 import org.the4thlaw.mewvies.backend.model.Movie;
 import org.the4thlaw.mewvies.backend.service.IImageService;
 
-import de.androidpit.colorthief.ColorThief;
-
 @Service
 @Transactional(readOnly = true)
-public class ImageService implements IImageService {
+public class ImageService extends BaseImageService implements IImageService {
 
 	private static final Logger LOGGER = LoggerFactory.getLogger(ImageService.class);
 
 	private static final Pattern HTTP_URL_PATTERN = Pattern.compile("^https?://.*$");
 	private static final Pattern FILENAME_PATTERN = Pattern.compile("^(.+)(\\.[a-z]+)$");
-
-	private static final int CT_QUALITY = 1;
-	private static final int CT_NUM_COLORS = 5;
 
 	@Value("${server.servlet.context-path:}")
 	private String contextRoot;
@@ -125,75 +121,6 @@ public class ImageService implements IImageService {
 	private void clearThumbnails(Movie movie) {
 		deleteImages(directoryService.getThumbnailsDirectory().resolve(coverPath.getFileName()), movie.getId());
 		deleteImages(directoryService.getThumbnailsDirectory().resolve(backdropPath.getFileName()), movie.getId());
-	}
-
-	/**
-	 * Returns the dominant and significant colors for an image.
-	 * 
-	 * @param imagePath The image to process.
-	 * @return An array of two colors: the first one is the dominant and the second one is the significant.
-	 */
-	private static String[] getColors(Path imagePath) {
-		BufferedImage img = null;
-		try {
-			img = loadImage(imagePath);
-
-			int[][] palette = ColorThief.getPalette(img, CT_NUM_COLORS, CT_QUALITY, false);
-
-			int[] significant = getSignificantFromPalette(palette, 40);
-			if (significant == null) {
-				// Be a bit more gentle
-				significant = getSignificantFromPalette(palette, 10);
-			}
-			if (significant == null) {
-				// Too bad, take the first one.
-				significant = palette[0];
-			}
-
-			String significantColorHex = createRGBHexString(significant);
-			String dominantColorHex = createRGBHexString(palette[0]);
-
-			LOGGER.info("Colors for {} are: dominant={}, significant={}", imagePath, dominantColorHex,
-					significantColorHex);
-
-			return new String[] { dominantColorHex, significantColorHex };
-		} finally {
-			if (img != null) {
-				img.flush();
-			}
-		}
-	}
-
-	private static int[] getSignificantFromPalette(int[][] palette, int tolerance) {
-		for (int[] color : palette) {
-			int min = Math.min(color[0], Math.min(color[1], color[2]));
-			int max = Math.max(color[0], Math.max(color[1], color[2]));
-			if (LOGGER.isDebugEnabled()) {
-				LOGGER.debug("Palette color: {}", createRGBHexString(color));
-			}
-			LOGGER.trace("min = {}, max = {}", min, max);
-			if (max - min > tolerance) {
-				if (LOGGER.isDebugEnabled()) {
-					LOGGER.debug("Optimal color with tolerance {} is {}", tolerance, createRGBHexString(color));
-				}
-				return color;
-			}
-		}
-		LOGGER.debug("No optimal color with tolerance {}", tolerance);
-		return null;
-	}
-
-	// Also taken from ColorThief
-	private static String createRGBHexString(int[] rgb) {
-		String rgbHex = Integer.toHexString(rgb[0] << 16 | rgb[1] << 8 | rgb[2]);
-
-		// Left-pad with 0s
-		int length = rgbHex.length();
-		if (length < 6) {
-			rgbHex = "00000".substring(0, 6 - length) + rgbHex;
-		}
-
-		return "#" + rgbHex;
 	}
 
 	private static Path downloadImage(Movie movie, String urlStr, Path targetDirectory)
@@ -297,14 +224,6 @@ public class ImageService implements IImageService {
 			}
 		} else {
 			return new FileSystemResource(imagePath);
-		}
-	}
-
-	private static BufferedImage loadImage(Path imagePath) {
-		try {
-			return ImageIO.read(imagePath.toFile());
-		} catch (IOException e) {
-			throw new ImageProcessingException("Failed to load " + imagePath, e);
 		}
 	}
 
