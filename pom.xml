@@ -26,7 +26,7 @@
 		<java.version>25</java.version>
 		<js.frontend-maven-plugin.version>2.0.2</js.frontend-maven-plugin.version>
 		<js.node.version>v24.18.0</js.node.version>
-		<org.the4thlaw.commons.version>1.5.0</org.the4thlaw.commons.version>
+		<org.the4thlaw.commons.version>1.6.0-SNAPSHOT</org.the4thlaw.commons.version>
 
 		<project.rootdir>${project.basedir}</project.rootdir>
 		<sonar.coverage.jacoco.xmlReportPaths>${project.rootdir}/*/target/site/jacoco*/jacoco.xml</sonar.coverage.jacoco.xmlReportPaths>

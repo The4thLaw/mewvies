@@ -10,7 +10,7 @@
     {
       "label": "Maven clean install (skip tests)",
       "type": "shell",
-      "command": "./mvnw -B clean install '-Dstyle.color=always' -DskipTests",
+      "command": "./mvnw -B clean install '-Dstyle.color=always' -DskipTests -U",
       "group": "build"
     },
     {
