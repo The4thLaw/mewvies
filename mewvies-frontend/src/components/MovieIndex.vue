@@ -206,13 +206,9 @@ onMounted(() => {
 
 .c-MovieIndex__card-list {
 	display: grid;
-	grid-template-columns: repeat(auto-fill, 200px);
-	gap: 2rem;
+	grid-template-columns: repeat(auto-fill, clamp(100px, 40vw, 200px));
+	gap: clamp(1rem, 1vw, 2rem);
 	justify-content: space-around;
-
-	@media screen and (max-width: 451px) {
-		gap: 1.5rem;
-	}
 }
 
 .c-MovieIndex__text-list ul {

@@ -91,7 +91,9 @@ watch(() => settingsStore.settings.colorMode, setCardTextColor)
 	--mew-movie-card-width: 200px;
 	--mew-movie-card-radius: var(--mew-card-radius);
 
+	min-width: 100px;
 	width: var(--mew-movie-card-width);
+	max-width: 40vw;
 	height: fit-content;
 	border-radius: var(--mew-movie-card-radius);
 	box-shadow: 0px 4px 6px -1px var(--mew-card-shadow-color);
