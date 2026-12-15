@@ -7,26 +7,26 @@
 </template>
 
 <script setup lang="ts">
-import { useSettingsStore } from '@/stores/settings'
+import { useWatcherStore } from '@/stores/watcher'
 import { mdiBrightness2, mdiBrightness5 } from '@mdi/js'
 import { usePreferredDark } from '@vueuse/core'
 
-const settingsStore = useSettingsStore()
+const watcherStore = useWatcherStore()
 const isPrefDark = usePreferredDark()
 const isSelectedDark = ref(true)
 
 function setSelectedDark() {
-	isSelectedDark.value = settingsStore.settings.colorMode === 'dark'
-		|| settingsStore.settings.colorMode === 'auto' && isPrefDark.value
+	isSelectedDark.value = watcherStore.watcher.colorMode === 'dark'
+		|| watcherStore.watcher.colorMode === 'auto' && isPrefDark.value
 }
 setSelectedDark()
 watch(isPrefDark, setSelectedDark)
-watch(() => settingsStore.settings.colorMode, setSelectedDark)
+watch(() => watcherStore.watcher.colorMode, setSelectedDark)
 watch(isSelectedDark, (isDark) => {
 	if ((isDark && isPrefDark.value) || (!isDark && !isPrefDark.value)) {
-		settingsStore.settings.colorMode = 'auto'
+		watcherStore.watcher.colorMode = 'auto'
 	} else {
-		settingsStore.settings.colorMode = isDark ? 'dark' : 'light'
+		watcherStore.watcher.colorMode = isDark ? 'dark' : 'light'
 	}
 })
 </script>

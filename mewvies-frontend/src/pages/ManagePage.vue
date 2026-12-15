@@ -15,7 +15,7 @@
 				</b-notification>
 
 				<b-field :label="$t('manage.settings.colorMode')" label-for="colorMode">
-					<b-select v-model="settingsStore.settings.colorMode" id="colorMode">
+					<b-select v-model="watcherStore.watcher.colorMode" id="colorMode">
 						<option value="auto">{{ $t(`manage.settings.colorMode.auto.${isBrowserDark?'dark':'light'}`) }}</option>
 						<option value="light">{{ $t('manage.settings.colorMode.light') }}</option>
 						<option value="dark">{{ $t('manage.settings.colorMode.dark') }}</option>
@@ -27,7 +27,7 @@
 				<form ref="export-form" method="get" :action="`${apiRoot}manage/export`">
 					<b-button
 						type="is-primary" icon-left="export"
-						@click="exportDb"
+						@click.prevent="exportDb"
 					>
 						{{ $t('manage.export.start') }}
 					</b-button>
@@ -79,6 +79,7 @@ const isBrowserDark = usePreferredDark()
 
 function exportDb() {
 	exportForm.value?.submit()
+	return false
 }
 
 async function importDb() {

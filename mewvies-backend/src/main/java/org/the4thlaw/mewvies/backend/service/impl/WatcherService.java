@@ -5,6 +5,7 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
+import org.apache.commons.lang3.StringUtils;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -46,6 +47,9 @@ public class WatcherService implements IWatcherService {
 	@Override
 	@Transactional(readOnly = false, rollbackFor = Exception.class)
 	public Watcher save(Watcher w) {
+		if (StringUtils.isBlank(w.getColorMode())) {
+			w.setColorMode("auto");
+		}
 		return repo.save(w);
 	}
 

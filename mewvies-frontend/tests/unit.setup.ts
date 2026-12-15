@@ -22,5 +22,6 @@ vi.mock('@unhead/vue', () => ({
 localStorage.setItem('mewvies.watcher', JSON.stringify({
 	id: 42,
 	name: 'Me',
-	avatar: 'foo:bar'
+	avatar: 'foo:bar',
+	colorMode: 'auto'
 } satisfies Watcher))

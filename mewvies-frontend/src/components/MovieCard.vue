@@ -24,7 +24,6 @@
 <script setup lang="ts">
 import { minutesToHM } from '@/helpers/time'
 import { contextRoot } from '@/myenv'
-import { useSettingsStore } from '@/stores/settings'
 import { useWatcherStore } from '@/stores/watcher'
 import { mdiHeart, mdiMovieOpen } from '@mdi/js'
 import { useMediaQuery } from '@vueuse/core'
@@ -75,8 +74,7 @@ setCardTextColor()
 watch(props.movie, setCardTextColor)
 const preferDarkMedia = useMediaQuery('(prefers-color-scheme: dark)')
 watch(preferDarkMedia, setCardTextColor)
-const settingsStore = useSettingsStore()
-watch(() => settingsStore.settings.colorMode, setCardTextColor)
+watch(() => watcherStore.colorMode, setCardTextColor)
 
 </script>
 

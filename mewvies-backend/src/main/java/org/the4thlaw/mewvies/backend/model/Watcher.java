@@ -35,6 +35,10 @@ public class Watcher {
 	@NotBlank
 	private String avatar;
 
+	@Column(name = "COLOR_MODE")
+	@NotBlank
+	private String colorMode;
+
 	@JsonIgnore
 	@ManyToMany(fetch = FetchType.LAZY)
 	@JoinTable(name = "watchers_favourite_movies", joinColumns = @JoinColumn(name = "watcher_id"), //

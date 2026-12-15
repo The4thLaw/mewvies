@@ -6,6 +6,17 @@ import { useUiStore } from './ui'
 
 type ParsedWatcherList = Record<number, Set<number>>
 
+const html = document.querySelector('html')!
+const body = document.body
+function setColorMode(mode: SettingsColorMode) {
+	html.classList.remove('mew-prefers-light-mode', 'mew-prefers-dark-mode')
+	delete body.dataset['theme']
+	if (mode !== 'auto') {
+		html.classList.add(`mew-prefers-${mode}-mode`)
+		body.dataset['theme'] = mode
+	}
+}
+
 export const useWatcherStore = defineStore('watcher', () => {
 	const router = useRouter()
 	const ui = useUiStore()
@@ -15,6 +26,14 @@ export const useWatcherStore = defineStore('watcher', () => {
 	const watchers = ref<Watcher[]>([])
 	const favourites = ref<ParsedWatcherList>({})
 	const watchList = ref<ParsedWatcherList>({})
+
+	const colorMode = computed(() => watcher.value.colorMode ?? 'auto')
+	setColorMode(colorMode.value)
+	watch(() => watcher.value.colorMode, (newCM: SettingsColorMode) => {
+		setColorMode(newCM)
+		localStorage.setItem('mewvies.watcher', JSON.stringify(watcher.value))
+		watcherService.save(watcher.value)
+	})
 
 	const fromLocalStorage = JSON.parse(localStorage.getItem('mewvies.watcher') ?? '{}')
 	if (!fromLocalStorage?.id) {
@@ -123,7 +142,7 @@ export const useWatcherStore = defineStore('watcher', () => {
 	}
 
 	return {
-		watcher, watchers, revalidate, selectWatcher,
+		watcher, watchers, revalidate, selectWatcher, colorMode,
 		addToFavourites, removeFromFavourites, isFavouriteOfCurrentWatcher,
 		addToWatchList, removeFromWatchList, isInWatchListOfCurrentWatcher,
 		favourites, watchList,

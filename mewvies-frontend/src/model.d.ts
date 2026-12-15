@@ -32,6 +32,7 @@ interface Watcher {
 	id: number
 	name: string
 	avatar: string
+	colorMode: SettingsColorMode
 }
 
 type WatcherList = Record<number, number[]>
@@ -57,5 +58,4 @@ type SettingsColorMode = 'auto' | 'light' | 'dark'
 
 interface Settings {
 	tmdbKey: string
-	colorMode: SettingsColorMode
 }

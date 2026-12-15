@@ -9,16 +9,12 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 public class Settings {
 	private String tmdbKey;
-	private String colorMode;
 
 	public Settings(Iterable<Setting> settings) {
 		settings.forEach(s -> {
 			switch (s.getKey()) {
 				case TMDB_KEY:
 					this.tmdbKey = s.getValue();
-					break;
-				case COLOR_MODE:
-					this.colorMode = s.getValue();
 					break;
 				default:
 					throw new IllegalArgumentException("Unsupported setting: " + s.getKey());
@@ -28,7 +24,6 @@ public class Settings {
 
 	public List<Setting> toEntities() {
 		return List.of(
-				new Setting(SettingKey.TMDB_KEY, tmdbKey == null ? "" : tmdbKey),
-				new Setting(SettingKey.COLOR_MODE, colorMode));
+				new Setting(SettingKey.TMDB_KEY, tmdbKey == null ? "" : tmdbKey));
 	}
 }

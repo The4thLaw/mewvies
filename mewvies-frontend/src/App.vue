@@ -8,17 +8,17 @@
 
 <script setup lang="ts">
 import DefaultLayout from '@/layouts/DefaultLayout.vue'
+import { useWatcherStore } from '@/stores/watcher'
 import { useHead } from '@unhead/vue'
 import { usePreferredDark } from '@vueuse/core'
 import { useRoute } from 'vue-router'
-import { useSettingsStore } from './stores/settings'
 
-const settings = useSettingsStore()
+const watcherStore = useWatcherStore()
 
 useHead({
 	titleTemplate: (title) => !title ? 'Mewvies' : `${title} – Mewvies`,
 	meta() {
-		const uiMode = settings.settings.colorMode
+		const uiMode = watcherStore.colorMode
 		const dark = usePreferredDark()
 		let theme = '#dddddd'
 		if (uiMode === 'dark' || (uiMode === 'auto' && dark.value)) {
@@ -136,6 +136,8 @@ html.mew-prefers-dark-mode {
 }
 html {
 	background: var(--mew-background-color);
+	accent-color: var(--backdrop-color, var(--mew-default-color));
+	caret-color: var(--backdrop-color, var(--mew-default-color));
 }
 
 .b-checkbox {
