@@ -21,7 +21,7 @@ import org.the4thlaw.commons.services.exporting.ExportOutput;
 import org.the4thlaw.commons.services.exporting.IExportService;
 
 /**
- * REST controller handling the export of the library?
+ * REST controller handling the export of the library.
  */
 @RestController
 @RequestMapping("/api/manage/export")
